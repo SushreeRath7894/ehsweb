@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<meta http-equiv='cache-control' content='no-cache'>
+<meta http-equiv='expires' content='0'>
+<meta http-equiv='pragma' content='no-cache'>
+<head>
+
+<!-- ck editor slim selector CDN -->
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.27.0/slimselect.min.js"></script>
+<!-- <script
+	src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.27.0/slimselect.css"></script> -->
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.27.0/slimselect.js"></script>
+<!-- <script
+	src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.27.0/slimselect.min.css"></script> -->
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.27.0/slimselect.min.mjs"></script>
+
+<script src="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.js"></script>
+<style type="text/css">
+.formValidation1 {
+	font-size: 14px;
+	font-weight: 100;
+	color: #FF0000;
+	background-color: transparent;
+	position: relative;
+	top: -1px;
+	padding: 3px 0px;
+}
+.thank-you-pop{
+	width:100%;
+ 	padding:20px;
+	text-align:center;
+}
+.thank-you-pop img{
+	width:76px;
+	height:auto;
+	margin:0 auto;
+	display:block;
+	margin-bottom:25px;
+}
+
+.thank-you-pop h1{
+	font-size: 42px;
+    margin-bottom: 25px;
+	color:#5C5C5C;
+}
+.thank-you-pop p{
+	font-size: 20px;
+    margin-bottom: 27px;
+ 	color:#5C5C5C;
+}
+
+.thank-you-pop a{
+	display: inline-block;
+    margin: 0 auto;
+    padding: 9px 20px;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 14px;
+    background-color: #8BC34A;
+    border-radius: 17px;
+}
+.thank-you-pop a i{
+	margin-right:5px;
+	color:#fff;
+}
+#ignismyModal .modal-header{
+    border:0px;
+}
+.mb-20{
+margin-bottom:20px;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+
+	});
+	/* function for cancel */
+
+	function cancel() {
+		$("#oldPassword").val('');
+		$("#newPassword").val('');
+		$("#confirmPassword").val('');
+	}
+
+	/* function for confirm password */
+	var cpassValid;
+	function cpassVal() {
+
+		var password = $('#newPassword').val();
+		var confPassword = $('#confirmPassword').val();
+
+		if (confPassword != '') {
+			if (confPassword.match(password)) {
+				$("#error1").hide();
+				cpassValid = true;
+				return true;
+			} else {
+				$("#error1")
+						.html(
+								"Your password and confirmation password do not match.");
+				cpassValid = false;
+				return false;
+			}
+		} else {
+			$("#error1").html(" Confirm Password is Required");
+			cpassValid = false;
+			return false;
+		}
+
+	}
+	/* function for Password Submit */
+	function pwdSubmit() {
+		$(".formValidation").remove();
+		$('#modalSms').text('');
+		var validation = true;
+		var data = {};
+		data.name = $("#oldPassword").val();
+		data.code = $("#newPassword").val();
+		var validation = true;
+
+		if (data.name == null || data.name == "") {
+			validation = validationUpdated("Old Password Required",
+					"oldPassword");
+		}
+		if (data.code == null || data.code == "") {
+			validation = validationUpdated("New Password Required",
+					"newPassword");
+		}
+
+		cpassVal();
+		if (validation && cpassValid) {
+			$(".formValidation").remove();
+			$.ajax({
+				type : "POST",
+				url : "view-my-account-reset-password",
+				dataType : "json",
+				contentType : "application/json",
+				data : JSON.stringify(data),
+				success : function(response) {
+					$('#modalSms1').empty();
+					$('#modalSms2').empty();
+					if (response.message == "Password updated successfully") {
+						$('#modalSms1').text(response.message);
+						$("#oksms").hide();
+						$("#oksms1").show();
+						$("#myModal").modal('show');
+						$("#modal1").show();
+						$("#modal2").hide();
+					} else {
+						$('#modalSms2').text(response.message);
+						$("#oksms1").hide();
+						$("#oksms").show();
+						$("#myModal").modal('show');
+						$("#modal2").show();
+						$("#modal1").hide();
+					}
+				},
+				error : function(response) {
+					console.log(response);
+				}
+			})
+		}
+	}
+//function to close modal after message
+	function okMessage() {
+		$('#myModal').modal('hide');
+		$('#modalSms1').text('');
+		$('#modalSms2').text('');
+		cancel();
+	}
+	function okMessage1() {
+		window.location.href = '/login';
+	}
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		
+<div class="col-lg-12">
+						<div id="tab11">
+							<div class="row">
+								<div class="col-md-3" id="bttn">Change Password</div>
+							</div>
+
+							<div class="row" id="addData">
+								<div class="col-md-6 col-sm-12 col-12">
+									<div class="form-group">
+										<label>Old Password</label> <input type="text"
+											id="oldPassword" autocomplete="off"
+											placeholder="Old Password" class="form-control"
+											>
+
+									</div>
+								</div>
+
+								<div class="col-md-6 col-sm-12 col-12">
+									<div class="form-group">
+
+										<label>New Password</label> <input type="text"
+											id="newPassword" autocomplete="off"
+											placeholder="New Password" class="form-control"
+											>
+
+									</div>
+								</div>
+
+								<div class="col-md-6 col-sm-12 col-12">
+									<div class="form-group">
+
+										<label>Confirm Password</label> <input type="text"
+											id="confirmPassword" autocomplete="off"
+											placeholder="Confirm Password" class="form-control"
+											><span id="error1"
+											class="formValidation1"></span>
+
+									</div>
+								</div>
+
+
+								<button id="save" onclick="pwdSubmit()" class="btn1">Save</button>
+								<button class="btn4" id=Cancel onclick="cancel()">Cancel</button>
+
+							</div>
+
+
+						</div>
+						
+						<div id="myModal" class="modal fade" role="dialog">
+							
+							
+		<div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <!-- <button type="button" class="close" data-dismiss="modal" aria-label=""><span>×</span></button> -->
+                     </div>
+					
+                    <div class="modal-body">
+                       
+						<div class="thank-you-pop" id="modal1">
+							<img src="../../assets/eHealth/images/success.png"></img>
+							<p id="modalSms1" > </p>
+							
+ 						</div>
+ 						<div class="thank-you-pop" id="modal2">
+							<img src="../../assets/eHealth/images/fail.png"></img>
+							<p id="modalSms2" > </p>
+							
+ 						</div>
+ 						<div align="center" class="mb-20">
+ 						<button class="btn btn-success" id="oksms" onclick="okMessage()">OK</button>
+ 						<button class="btn btn-success" id="oksms1" onclick="okMessage1()">OK</button>
+ 						</div>
+                         
+                    </div>
+					
+                </div>
+            </div>
+						</div>
+
+
+					</div>
+					</div>
+				
+
+</body>
+</html>

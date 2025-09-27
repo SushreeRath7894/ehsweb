@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+	
+		
+		agGrid.simpleHttpRequest({
+			url : "fitness-vedios-view"
+			}).then(function(data) {
+				var len = data.length;
+				$('#totalCandidate').find('span').html(len);
+				gridOptions2.api.setRowData(data);
+			});
+});
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	
+});
+$(document).ready(function() {
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	 
+});
+
+function add(){
+	document.getElementById("addData").style.cssText = "width:25%; position: absolute; right:-10px; overflow: hidden; height:auto; top:109px;";
+	document.getElementById("myGrid").style.width = "75%";
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+//	
+	//$("#myGrid").hide();
+	$("#add1").hide();
+	$("#healthTipId").val("")
+	$("#title").val("");
+	$("#vediourl").val("");
+}
+ function editLiveStream(id) {
+	 
+	 document.getElementById("addData").style.cssText = "width:25%; position: absolute; right:-10px; overflow: hidden; height:auto; top:109px;";
+		document.getElementById("myGrid").style.width = "75%";
+	$("#tab11").show();
+	$("#add").show();
+	$("#demo").show();
+	$("#deletes").show();
+	$("#add1").hide();
+	agGrid.simpleHttpRequest({
+		url : 'fitness-vedios-edit?id=' + id
+	}).then(
+			function(data) {
+				console.log(data)
+				
+				$("#id").val(data.id);
+				$("#title").val(data.title);
+				$("#vediourl").val(data.vediourl);
+			
+			});
+
+}
+
+	/* Function For Save
+
+	 */
+
+ 	function addDetails(data){
+		var uploadList = [];
+		var obj = {};
+		var datas = [];
+		obj.id = $("#id").val();
+		obj.title = $("#title").val();		
+		obj.description = $("#description").val();
+		obj.vediourl = $("#vediourl").val();
+		console.log(obj)
+
+		 			var validation = true;	
+					
+					if (validation) {
+						savedata(obj)
+					}
+		}
+	 
+	function savedata(obj) {
+		console.log("innnnn adddddddddddd---------"+JSON.stringify(obj))
+		$.ajax({				
+			type : "POST",
+			url : "fitness-vedios-add",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response){
+			console.log(response);
+			if(response.code == "success"){
+				console.log(response.message);
+				
+			agGrid.simpleHttpRequest({
+				url : "fitness-vedios-view"
+				}).then(function(data) {
+					console.log("aaaaaaaaaaaaaaaaaaaaa----------",data);
+					gridOptions2.api.setRowData(data);
+				});
+			cancelEmp();
+			}
+			},error : function(data){
+			console.log(data);
+			}
+			})
+	}
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Vedio ID",
+		field : "id",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.id
+					+ '") href="javascript:void(0)">'
+					+ params.data.id + '</a>';
+		}
+	}, {
+		headerName : "Title",
+		field : "title",
+		width : 200,
+	},{
+		headerName : "Vedio Url",
+		field : "vediourl",
+		width : 200,
+	},];
+
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function viewLiveStream(url){
+	window.open(url, '_blank');
+}
+
+function cancelEmp(){
+	document.getElementById("addData").style.width = "0%"
+	document.getElementById("myGrid").style.width = "100%";
+	$('#uploadHidden_0').empty();
+	$('#imageName_0').empty();
+	$('#uploadedBillDiv_0').empty();
+	//$('#imgLoc').empty();
+	//$("#tab11").hide();
+	$("#myGrid").show();
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+	document.getElementById('imgLoc').src = '';
+}	
+
+function checkNum(fieldId) {
+	var tempVal = $("#" + fieldId).val().replace(/[^0-9.]/g, '');
+	$("#" + fieldId).val(tempVal);
+}
+
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							<div class="row">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+									<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+									<button id="add1" class="btn1" onclick="add()">NEW</button>
+								</div>
+							</div>
+							<div>
+						<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp">Health Tips</div>
+										</div>
+									</div>
+								<div id="tab11">
+									
+									<div class="row" id="addData">									
+								<input type="hidden" id="id">
+									
+										<div class="col-md-12">
+											<div class="form-group">
+												<label>Title</label> <input type="text" name="title" value=""
+													placeholder="Health Tip Title" class="form-control" id="title">
+											</div>
+										</div>
+								
+								
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Vedio Url</label>
+										<div class="input-group"> 
+											<input type="text"
+												id="vediourl" placeholder="vedio url..."
+												class="form-control">
+										</div>
+									</div>
+								</div>
+	
+							
+							</div>
+						
+				</div>
+								<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+							</div>
+						
+					</div>
+					</div>
+			
+</body>
+</html>

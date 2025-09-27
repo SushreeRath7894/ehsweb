@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+ .grn-btn{
+    background:#00a330;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+    }
+</style>
+<script>
+
+var patientId="";
+$(document).ready(function() {
+	//$('#assign').attr('disabled', true);
+	$('#vleApprove').attr('disabled', true);
+
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+
+	
+	agGrid.simpleHttpRequest({
+		url : "vle-list-view"
+	}).then(function(data) {
+		console.log(data)
+		var len = data.length;
+		$('#totalCandidate').find('span').html(len);
+		gridOptions.api.setRowData(data);
+	});
+
+});
+
+
+var columnDefs = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	} ,{
+
+		headerName : 'VLE ID',
+		field : "vleId",
+	}, {
+
+		headerName : 'VLE Name',
+		field : "vleName"
+	}, {
+
+		headerName : 'Address',
+		field : "address"
+	}, {
+
+		headerName : 'Gender',
+		field : "gender"
+	}, {
+
+		headerName : 'Country',
+		field : "country"
+	}, {
+
+		headerName : 'State',
+		field : "state"
+	}, {
+
+		headerName : 'Dist',
+		field : "dist"
+	},
+{
+		
+		headerName : 'Status',
+		field : "status",
+		
+		cellStyle : {
+			textAlign : 'center'
+		},
+			cellRenderer : function(params) {
+				
+				if (params.data.status == "1" ) {
+					
+					return '<div class ="fa fa-check-circle"  style="color:green"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top"  style="cursor:pointer" onclick=editImunization("'
+						+ params.data.slNo + '")  > </div>';
+			} else if(params.data.status == "0" ) {
+				return 'Rejected';
+			} else  {
+				return '<div class ="fa fa-times"  style="color:red"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top"  style="cursor:pointer" onclick=editImunization("'
+				+ params.data.slNo + '")  > </div>';
+			}
+			}
+		
+	},{
+		headerName : "Document",
+		field : "attachment",
+	/* 	hide:true,
+		cellRenderer : function(params) {
+			var dataimg = params.data.attachment.split(",");
+			console.log("dataimg"+dataimg)
+			var div = "";
+			for(var i = 0; i < dataimg.length; i++) {
+				var ext = dataimg[i].split(".");
+				if(ext[1] == "pdf") {
+					div = div+" "+'<div class ="fa fa-file-pdf-o"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				} else {
+					div = div+" "+'<div class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				}
+				
+			}
+			return div;
+	
+		} */
+	},
+	{
+		headerName : "Schemes",
+		field : "equipmentId",
+	 	
+	/* 	cellRenderer : function(params) {
+			var dataimg = params.data.equipmentId.split(",");
+			console.log("dataimg"+dataimg)
+			var div = "";
+			for(var i = 0; i < dataimg.length; i++) {
+				var ext = dataimg[i].split(".");
+				if(ext[1] == "pdf") {
+					div = div+" "+'<div class ="fa fa-file-pdf-o"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				} else {
+					div = div+" "+'<div class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				}
+				
+			}
+			return div;
+	
+		} */ 
+	}, {
+
+		headerName : 'Deposit Balance',
+		field : "minDepositBalance"
+	}];
+function editView(id) {
+
+	window.open("/document/document/" + id, '_blank');
+}
+var gridOptions = {
+		columnDefs : columnDefs,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		onSelectionChanged : onSelectionChanged,
+	};
+	
+
+function onSelectionChanged() {
+
+	var selectedRows = gridOptions.api.getSelectedRows();
+	var rowCount = 0;
+	selectedRows.forEach(function(selectedRow, index) {
+		rowCount = rowCount + 1;
+	});
+
+	if (rowCount > 0) {
+		
+		$('#vleApprove').attr('disabled', false);
+	} else {
+		
+		$('#vleApprove').attr('disabled', true);
+	}
+
+}
+//for Approve
+
+function vleApprove(){
+	$("#myModalApprove").modal('show');
+}
+function approveData(){
+	$(".loader").show();
+	var selectedRows = gridOptions.api.getSelectedRows();
+	var id="";
+	for (var i = 0; i < selectedRows.length; i++) {
+		
+		id = id + '' +window.btoa(selectedRows[i].vleId)+',';
+		status = status + '' +(selectedRows[i].status)+',';
+	}
+	id=id.substring(0, id.length-1);
+	status=status.substring(0, status.length-1);
+
+	$.ajax({
+		type : "GET",
+		url : "vle-list-approve?id="+id+ "&status="+status,
+		async: false,
+		success : function(response) {
+			console.log(response)
+		if (response.message == "Success") {
+			$("#myModalApprove").modal('hide');
+			agGrid.simpleHttpRequest({
+				url : "vle-list-view"
+				}).then(function(data) {
+					gridOptions.api.setRowData(data);
+				}); 
+				 
+			$(".loader").hide();
+			$('#vleApprove').attr("disabled", true);
+		  }
+		},
+		error : function(data) {
+		
+		}
+		
+	});
+
+}
+
+ 
+
+var columnDefs1 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	} ,{
+
+		headerName : 'Machine Id',
+		field : "vleId",
+		width:250,
+	}, {
+
+		headerName : 'Machine Name',
+		field : "vleName",
+		width:250,
+	}, {
+
+		headerName : 'Address',
+		field : "address",
+		width:250,
+	}];
+	
+	
+var gridOptions1 = {
+		columnDefs : columnDefs1,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		onSelectionChanged : onSelectionChanged,
+	};
+	
+	function cancelAssign(){
+		$("#myModalAssin").hide();
+		$('#assign').attr('disabled', true);
+	}
+	
+	
+	function rejectModal(){
+		$(".loader").show();
+		var selectedRows = gridOptions.api.getSelectedRows();
+		var id="";
+		for (var i = 0; i < selectedRows.length; i++) {
+			
+			id = id + '' +window.btoa(selectedRows[i].vleId)+',';
+			status = status + '' +(selectedRows[i].status)+',';
+		}
+		id=id.substring(0, id.length-1);
+		status=status.substring(0, status.length-1);
+
+		$.ajax({
+			type : "GET",
+			url : "vle-list-reject?id="+id+ "&status="+status,
+			async: false,
+			success : function(response) {
+				console.log(response)
+			if (response.message == "Success") {
+				$("#myModalApprove").modal('hide');
+				agGrid.simpleHttpRequest({
+					url : "vle-list-view"
+					}).then(function(data) {
+						gridOptions.api.setRowData(data);
+					}); 
+					 
+				$(".loader").hide();
+				$('#vleApprove').attr("disabled", true);
+			  }
+			},
+			error : function(data) {
+			
+			}
+			
+		});
+
+	}
+	
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+		<div class="panel-body">
+			<div class="row" id="main_content">
+				<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalCandidate">
+								VLE LIST (<span></span>)
+							</div>
+						</div>
+						<div class="col-md-6">
+
+							<button id="vleApprove" onclick="vleApprove()" class="btn1">APPROVE</button>
+						</div>
+					</div>
+
+					<div id="myGrid" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+			</div>
+
+
+			<div id="myModalApprove" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-confirm">
+					<div class="modal-content">
+						<div class="modal-header flex-column">
+							<button type="button" class="close" data-dismiss="modal"
+								aria-hidden="true" onclick="cancelModalBtnTestModal()">
+								<i class="ti-close modal-close"></i>
+							</button>
+						</div>
+
+						<div class="modal-body">
+
+							<p id="errormodal"></p>
+						</div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -30px;">
+
+							<button type="button" class="btn4" data-dismiss="modal"
+								onclick="rejectModal();">Reject</button>
+							<button type="button" class="btn1" onclick="approveData()"
+								id="approveData">Approve</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</body>
+</html>

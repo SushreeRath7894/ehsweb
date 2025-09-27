@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+<body>
+<!-- ======= Top Bar ======= -->
+  <div id="topbar" class="d-flex align-items-center fixed-top">
+    <div class="container d-flex justify-content-between">
+      <div class="contact-info d-flex align-items-center">
+        <i class="bi bi-envelope"></i> <a href="mailto:contact@ehealthsystems.in">contact@ehealthsystem.com</a>
+        <i class="bi bi-phone"></i> +91 20 25656552
+      </div>
+      <div class="d-none d-lg-flex social-links align-items-center">
+      	<button type="button" class="btn btn-cnt btn-sm" data-toggle="modal" data-target="#countryModal">Select Country</button>
+      	
+        <!-- <a href="#" class="twitter"><i class="bi bi-twitter"></i></a> -->
+        <a href="https://www.facebook.com/eHealthSystemTechnologies" class="facebook" target="blank"><i class="bi bi-facebook"></i></a>
+       <!--  <a href="#" class="instagram"><i class="bi bi-instagram"></i></a> -->
+        <a href="https://in.linkedin.com/in/ehealthsystem" class="linkedin" target="blank"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+	<!-- ======= Header ======= -->
+	<header id="header" class="fixed-top">
+		<div class="container d-flex align-items-center">
+
+
+			<a href="/" class="logo me-auto"><img
+				src="../index-assets/img/logo.png" alt="" class="img-fluid"></a>
+
+			<nav id="navbar" class="navbar order-last order-lg-0">
+				<ul>
+					<li><a class="nav-link scrollto" href="/about-us">About
+							Us</a></li>
+					<li class="dropdown"><a><span>Offering</span> <i
+							class="bi bi-chevron-down"></i></a>
+						<ul>
+							<li><a href="/offering-healthInformation">One
+									Health Portal Health Information Exchange Platform</a></li>
+							<li><a href="/offering-preventive-healthCheckup">Preventive
+									Health Check-up of Resident with Analytics</a></li>
+							<li><a href="/offering-mother-childTracking">Mother & Child
+									Tracking System connected to Cord Blood-Bank</a></li>
+							<li><a href="/offering-covid19">COVID-19
+									Vaccination/Quarantine Tracker with Real time Analytics</a></li>
+							<li><a href="/offering-vaccineTracker">Vaccine/
+									Immunization Tracker </a></li>
+							<li><a href="/offering-advanceStemCell">Advanced Stem Cell
+									R&D Center</a></li>
+							<li><a href="/offering-singleIdentity-digitalSmartCard">Single
+									Identity Digital Smart Card for Residents</a></li>
+							<li><a href="/offering-hivc">Health Informatics Network
+									Value Chain</a></li>
+							<li><a href="/offering-hdms">Health Data Management Solutions</a></li>
+						</ul>
+					</li>
+
+					<li><a class="nav-link scrollto" href="/leadership">Leadership</a></li>
+					<li><a class="nav-link scrollto" href="/what-we-offer">What
+							We Offer</a></li>
+					<li><a class="nav-link scrollto" href="/faq">FAQ</a></li>
+					<li><a class="nav-link scrollto" href="/news">News</a></li>
+					<li><a class="nav-link scrollto" href="/contact-us">Contact
+							Us</a></li>
+					<li class="mrg-lft"><a class="appointment-btn scrollto" data-toggle="modal"
+						data-target="#exampleModal" href="#">Register
+							Us</a></li>
+					<li><a class="appointment-btn scrollto" href="/login">Login
+							Us</a></li>
+				</ul>
+				<i class="bi bi-list mobile-nav-toggle"></i>
+			</nav>
+		</div>
+	</header>
+	<!-- End Header -->
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	$("#totalEmp1").hide();
+	$("#totalEmp").show();
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+});
+
+function add(){
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#add1").hide();
+	$("#insuranceId").val("");
+	$("#insuranceCompany").val("");
+	$("#insuranceType").val("")
+	$("#healthInsuranceType").val("");
+	$("#thirdPartyAdmin").val("");
+	$("#policyNo").val("");
+	$("#premiumAmount").val("");
+	$("#policyStartDate").val("");
+	$("#policyEndDate").val("");
+	$("#totalInsuranceAmount").val("");
+	$("#sumAssuredAmount").val("");
+	$("#premiumDueDate").val("");
+	$("#docname_").val("");
+}
+ 
+	/*Document Upload save*/
+
+	function saveMultiFile(event) {
+		var AssignItemQty = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var currentFldId = "#" + currentFldId;
+
+		var uFile = $(currentFldId)[0].files[0];
+		var fileName = event.currentTarget.value;
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var extension = fileName.split(".");
+
+		var iURL = URL.createObjectURL(uFile);
+		$("#uploadedBillDiv_" + counter).html("");
+		if (extension[1] != null && extension[1] != "") {
+			$("#uploadHidden_" + counter).val('');
+		}
+		if (extension[1] == "jpg" || extension[1] == "png"
+				|| extension[1] == "jpeg") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-picture-o'></i></a></span>";
+		} else if (extension[1] == "pdf") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-pdf-o'></i> </a></span>";
+		} else if (extension[1] == "xls" || extension[1] == "xlsx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-excel-o'></i></a></span>";
+		} else if (extension[1] == "doc" || extension[1] == "dox"
+				|| extension[1] == "docx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-word-o'></i></a></span>";
+		} else {
+			var LightImg = "<span class='uploadicon position-l '> </div>";
+		}
+		var dltImg = "<i class='ti-close position-l rmv1' onclick='openDeleteConfirm()'></i>";
+		$("#uploadedBillDiv_" + counter).html(LightImg);
+		$("#imageName_" + counter).html(fileName);
+		$("#dltImage_" + counter).html(dltImg);
+		$("#dltImage_" + counter).addClass("custom-file-delete");
+
+		$("#clickImg_" + counter).removeClass("ti-plus");
+		$("#clickImg_" + counter).addClass("ti-pencil");
+
+	}
+	function checkEmpty() {
+		var infofileName = true;
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyData > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			addMore1()
+		}
+	}
+
+	/*
+	 * save Multiple Document Upload
+	 */
+
+
+	/* Function For Save
+
+	 */
+
+	
+	function addDetails() {
+		$(".formValidation").remove();
+		var validation= true;
+		//var rowCount = gridOptions22.api.getDisplayedRowCount();
+		var uploadList = [];
+		
+		var obj = {};
+	
+
+		 obj.patientId = $("#uHIdNo").val();
+		 obj.file = $("#fileUpload").val();		
+		
+	
+		if (validation) {
+			saveAllInsurance(obj);
+			}
+	}
+	
+	function saveAllInsurance(obj) {
+		console.log("Aaaaaaaaaaaaaaaaaa----------",JSON.stringify(obj))
+		$('.loader').show();
+		setTimeout(function() {
+		$.ajax({
+			type : "POST",
+			url : "test-stress-quantification-add",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response) {
+				$('.loader').hide();
+				if (response.message == "Success") {
+					$("body").removeClass("overlay");
+					$("#messageParagraph").text("Data Saved Successfully");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					//$(".btn-hs").show();
+					
+				} else {
+					$('.loader').hide();
+					$("#messageParagraph").text("Something Went Wrong");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+				
+					gridOptions2.api.setRowData();
+				}
+			},
+			error : function(data) {
+				$('.loader').hide();
+			}
+		
+		})
+		}, 1000)
+
+	}	
+	
+$(document).ready(function() {
+	
+	 agGrid.simpleHttpRequest({
+			url : "test-stress-quantification-view"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions2.api.setRowData(data);
+		}); 
+	 
+	 
+});
+
+
+
+
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Patient ID",
+		field : "patientId",
+		
+	},{
+		headerName : "Attachment",
+		field : "file",
+		width: 200,
+	      cellRenderer: function(params) {
+	    	  s = "";
+		      
+		         s = ' <a href="#" class="grn-btn" onclick="editView(\''+params.data.file+'\')"><i class="ti ti-download"></i> View</a>';
+		      	   
+		        
+		        return s;
+		      },
+
+	      cellStyle : {
+				textAlign : 'center'
+			}
+	}];
+	
+	function editView(id) {
+		window.open(id, '_blank');
+	}
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function getUhidNoList() {
+	
+	var search = $("#uHIdNo").val();
+	
+	if(search == ""){
+		$("#suggesstion-box1_").hide();
+	}
+	
+	if (search) {
+		
+		$
+				.ajax({
+					type : "POST",
+					url : "test-stress-quantification-autosearch",
+					dataType : 'json',
+					contentType : 'application/json',
+					data : search,
+					success : function(response) {
+						if (response.message == "success") {
+							if (response.body.length != 0) {
+								$("#search").css("background", "#FFF");
+								var content = '<ul id="autocomplete-list1" style="margin-left:0px;font-weight:100;font-size:14px;color:#ccc;">';
+								for (var i = 0; i < response.body.length; i++) {
+									content += '<li class="autocompletedata cp" onClick="selectAutocompleteValue1(\''
+											+ response.body[i].patientId
+											+ '\',\''
+											+ response.body[i].state
+											+ '\',\''
+											+ response.body[i].eGender
+											+ '\',\''
+											+ response.body[i].mobileNo
+											+ '\')">'
+											+ response.body[i].patientId
+											+ '</li>';
+								}
+								content += '</ul>';
+								$("#suggesstion-box1_").show();
+								$("#suggesstion-box1_").html(content);
+
+							} else {
+								$("#search").css("background", "#FFF");
+								var content = '<div id="autocomplete-list1">';
+								content += '<div onClick="selectAutocompleteValue()">'
+										+ "No Data Found" + '</div>';
+								content += '</div>';
+								$("#suggesstion-box1_").show();
+								$("#suggesstion-box1_").html(content);
+							}
+						}
+					},
+					error : function(data) {
+						console.log(data);
+					}
+				})
+	}
+
+}
+function selectAutocompleteValue1(patientId,state,eGender,mobileNo) {
+
+	if (uHIdNo) {
+		$("#tab11").show();
+		$("#uHIdNo").val(patientId);
+		$("#search").val(patientId);
+		$("#search").attr('data-procat', uHIdNo);
+		$("#suggesstion-box1_").hide();
+
+	} else {
+		$("#uHIdNo").val("");
+		$("#search").val("");
+		$("#search").attr('data-procat', "");
+		$("#suggesstion-box1_").hide();
+
+	}
+}
+function saveFile() {
+	var uFile = $('#fileUpload')[0].files[0];
+	var fileName = $('#fileUpload').val();
+	var iURL = URL.createObjectURL(uFile);
+	var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class=''></i></a></div>";
+	$("#uploadedBillDocDiv_").html(LightImg);
+	var lastIndex = fileName.lastIndexOf("\\");
+	if (lastIndex >= 0) {
+		fileName = fileName.substring(lastIndex + 1);
+	}
+	var iURL = URL.createObjectURL(uFile);
+
+	$('#imgLoc').attr('src', '');
+	$('#imgLoc').attr('src', iURL);
+
+	var fileData = new FormData();
+	fileData.append('file', uFile);
+	fileData.append('path', 'none');
+
+	$.ajax({
+		type : "POST",
+		url : "test-stress-quantification-upload-file",
+		enctype : "multipart/form-data",
+		contentType : false,
+		data : fileData,
+		processData : false,
+		cache : false,
+		success : function(response) {
+
+		},
+		error : function(e) {
+
+		}
+	});
+	
+}
+
+
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+	
+		<div class="row">
+
+			<div class="col-md-6  btn-hs">
+				<div class="font-design" id="totalEmp">Stress Quantification</div>
+				<div class="font-design" id="totalEmp1">Stress DETAILS</div>
+			</div>
+			
+	
+			<div class="col-md-6 buttonsec btn-hs">
+				<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+				<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+				<button id="add1" class="btn1" onclick="add()">NEW</button>
+			</div>
+		</div>
+		<div id="myGrid" style="width: 100%; height: 500px;"
+			class="ag-theme-alpine"></div>
+
+
+
+		<div id="adityaTab11">
+			<div id="tab11">
+
+				<div class="row" id="addData">
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>PatientId</label> 
+								<input type="text" id="uHIdNo"
+													class="form-control" onkeyup='getUhidNoList()'
+													placeholder="Enter UHID No..." autocomplete="off">
+												<div id="suggesstion-box1_" class="sugg-cls"></div>
+						</div>
+					</div>
+					
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Document</label> 
+							<table id="docTbl">
+												
+												<tbody id="doctbodyData">
+
+													
+													<td><div class="form-group">															
+															<img th:src="${profile}" id="imgLoc"
+																style="height: 50px; weight: 50px"></img>
+														</div>
+													</td>
+
+													<td>
+														<div class="control-group position-r">
+															<label class="custom-file-upload" for="fileUpload"
+																id="uploadFor_0">
+																<a class="btn btn-primary" style="color:#FFF!important;"> <i id="clickImg_0"
+																class="ti ti-plus"></i> Add </a>
+																<div id="uploadedBillDiv_" align="center"
+																	class="uploadedBillCls">
+																	<div class=""></div>
+																</div>
+															</label>
+															<div class="controls">
+
+																<input type="file" id="fileUpload" name="userImage"
+																	accept="image/*" onchange="saveFile()" /
+																	onblur="removeValid(event)">
+
+															</div>
+														</div> <input type="hidden" id="uploadHidden_0"
+														class="uploadHidCls">
+														<div id="uploadedBillDiv_0" align="center"
+															class="uploadedBillCls"></div>
+														<div id="imageName_0" class="imageName"></div>
+														<div id="dltImage_0"></div>
+													</td>
+												</tbody>
+											</table>
+						</div>
+					</div>
+
+
+				</div>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+</body>
+</html>

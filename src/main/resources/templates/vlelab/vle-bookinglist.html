@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+ .grn-btn{
+    background:#00a330;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+    }
+</style>
+<script>
+
+var patientId="";
+$(document).ready(function() {
+	   $('#generateBill').attr('disabled', true);
+
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+
+var patientId = $("#eid").val();
+//alert(patientId)
+	
+	agGrid.simpleHttpRequest({
+		url : "booking-list-patient-names?patientId="+patientId,
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalCandidate').find('span').html(len);
+		gridOptions.api.setRowData(data);
+	});
+	gridOptions.api.setRowData();
+});
+
+
+	
+	var columnDefs = [ {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, {
+		headerName : "Patient Id",
+		field : "patientId",
+		cellRenderer : function(params) {
+			return '<a id="" onclick=testLists("' + params.data.bookingId
+			+ '") href="javascript:void(0)">'
+			+ params.data.patientId + '</a>';
+	}
+		
+	},{
+		headerName : "Patient Name",
+		field : "patientName",
+		
+	}, {
+		headerName : "Booking Id",
+		field : "bookingId",
+		
+	}, {
+		headerName : "Booking Date",
+		field : "bookingDate",
+		width:200,
+		
+	}, {
+		headerName : 'Booking Time',
+		field : "bookingTime",
+		width:200
+	} ,
+	, {
+		headerName : 'Total Price',
+		field : "totalprice",
+		width:300
+	}, {
+		headerName : 'Status',
+		field : "status",
+		width:300,
+		hide:true
+	}];
+	
+var gridOptions = {
+		columnDefs : columnDefs,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		rowSelection : 'single',
+		onSelectionChanged : openBillBtn,
+		
+	};
+	
+
+var columnDefs3 = [ {
+	headerName : "Booking Id",
+	field : "bookingId",	
+	hide:true
+	
+	
+},{
+	headerName : "Test Name",
+	field : "testName",
+	width:450,
+},{
+	headerName : "package/test",
+	field : "testWise",
+	width:450,
+},{
+	headerName : "Package Id",
+	field : "packageId",
+	width:450,
+	hide:true
+}];
+
+var gridOptions3 = {
+	columnDefs : columnDefs3,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10,
+		
+	},
+	
+	suppressRowClickSelection: true,
+	
+
+};
+	function openBillBtn(){
+		  var selectedRows = gridOptions.api.getSelectedRows();
+		    var rowCount = 0;
+		    selectedRows.forEach(function(selectedRow, index) {
+		        rowCount = rowCount + 1;
+		        
+		    });
+		    
+
+		    if (rowCount > 0) {
+		        $('#generateBill').attr('disabled', false);
+		    } else {
+		        $('#generateBill').attr('disabled', true);
+		    }
+		    
+		   
+		    
+	}
+	
+	function generateBill(){
+		
+		 var selectedRows = gridOptions.api.getSelectedRows();
+		
+for (var i = 0; i < selectedRows.length; i++) {
+	
+	var discountStatus = selectedRows[i].discountStatus;
+	if (discountStatus =="0"){
+		$("#myModaldiscountBill").modal('show');
+		   var pricee = selectedRows[i].totalprice;
+		   var discount = selectedRows[i].minimumSchemeDiscount;
+	    	$("#totalbillprice").val(pricee);
+	    	$("#minimumSchemeDiscount").val(discount);
+		    
+	}else{
+		$("#myModaldiscountBill").modal('hide');
+		finalGenerateBill();
+	}
+		 
+	    	
+	 }
+	}
+	
+	 
+	
+	
+	function finalGenerateBill(){
+		  var selectedRows = gridOptions.api.getSelectedRows();
+		    var patientId1 = '';
+		    var bookingId1 = '';
+		    var bookingDate1 = '';
+		    var status1 = '';
+		    var totalprice1 = '';
+		    
+		    var patientId = '';
+		    var bookingId = '';
+		    var bookingDate = '';
+		    var status = '';
+		    var totalprice1 = '';
+		    var patientIdd = '';
+		    var bokkingid = '';
+		    var discountStatus1 ='';
+		    selectedRows.forEach(function(selectedRow, index) {
+		        if (index > 0) {
+		        	patientId += ',';
+		        	bookingId += ',';
+		        	bookingDate += ',';
+		        	status += ',';
+		        }
+		        patientId1 += selectedRow.patientId;
+		        bookingId1 += selectedRow.bookingId;
+		        bookingDate1 += selectedRow.bookingDate;
+		        status1 += selectedRow.status;
+		        discountStatus1 += selectedRow.discountStatus;
+		        
+		      //calculate discount bill
+
+	    		var schmeamnt=parseInt($("#minimumSchemeDiscount").val());
+	    		var labamnt=parseInt($("#billDiscount").val());
+	    		
+	    		if (discountStatus1 =="0"){
+	    			
+	    			if (labamnt<=schmeamnt){
+	    			
+		    	    	var item1={};
+		    	    	  //item1.totalbillprice = $("#totalbillprice").val();
+		    	    	  item1.billDiscount = $("#billDiscount").val();
+		    	    	  item1.patientId = patientId1;
+						  item1.bookingId = bookingId1;
+						  
+		    	    	  console.log('item1',item1)
+		    	    	  
+		    	    	
+	                  $.ajax({
+								type : "POST",
+								url : "booking-list-calculate-discount-price",
+								dataType : "json",
+								contentType : "application/json",
+								data : JSON.stringify(item1),
+								success : function(response) {
+									if (response.message == "Success") {
+										 $("#myModaldiscountBill").modal('hide');
+										 if(status1=='1'){
+												
+											  patientId = window.btoa(patientId1);
+											  bookingId = window.btoa(bookingId1);
+											  bookingDate = window.btoa(bookingDate1);
+											//  alert(totalprice1)
+											window.open("/vlelab/booking-list-billing-prescription?patientId="
+													+ patientId + "&bookingId=" + bookingId+ "&bookingDate=" + bookingDate); 
+											
+											  patientIdd = patientId1;
+											  bokkingid=bookingId1;
+											  var item1={};
+											  
+											  item1.patientId = patientIdd;
+											  item1.totalprice = bookingId1;
+											 // item1.packageList = selectedRowsprice;
+											 console.log('item1',item1)
+											
+											  $.ajax({
+											      type: "POST",
+											      url: "booking-list-debit-price",
+											      dataType: "json",
+											      contentType: "application/json",
+											      data: JSON.stringify(item1),
+											      success: function(response) {
+											          if (response.message == "Success") {
+											        	  window.location.reload(true);
+											          }
+											      },
+											      error: function(response) {
+											          console.log(response);
+											      }
+											  })
+										
+									} else {
+										patientId = window.btoa(patientId1);
+										bookingId = window.btoa(bookingId1);
+										bookingDate = window.btoa(bookingDate1);
+										status1 += selectedRow.status;
+										window
+												.open("/vlelab/booking-list-billing-prescription?patientId="
+														+ patientId
+														+ "&bookingId="
+														+ bookingId
+														+ "&bookingDate=" + bookingDate);
+										 window.location.reload(true);
+									}
+									}
+								},
+								error : function(response) {
+									console.log(response);
+								}
+							})
+
+						} else {
+							$("#error9").html("Please enter the BillDiscount percentage which is lesser than Scheme Discount Percentage");
+							$("#error9").show();
+
+						}
+				     
+	    		}else {
+					patientId = window.btoa(patientId1);
+					bookingId = window.btoa(bookingId1);
+					bookingDate = window.btoa(bookingDate1);
+					status1 += selectedRow.status;
+					window
+							.open("/vlelab/booking-list-billing-prescription?patientId="
+									+ patientId
+									+ "&bookingId="
+									+ bookingId
+									+ "&bookingDate=" + bookingDate);
+					 window.location.reload(true);
+	    		}
+	    		 
+	    	    
+				});
+	}
+	function testLists(id) {
+		$("#myModalTestLists").modal('show');
+
+		$("#myGridPackageTestLists").empty();
+		var myGridTestListss = document
+				.querySelector('#myGridPackageTestLists');
+		new agGrid.Grid(myGridTestListss, gridOptions3);
+		gridOptions3.api.setRowData();
+
+		agGrid.simpleHttpRequest({
+			url : "booking-list-test-list?bookId=" + id,
+		}).then(function(data) {
+
+			gridOptions3.api.setRowData(data);
+
+			console.log(data)
+		});
+
+	}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+		<div class="panel-body">
+			<div class="row" id="main_content">
+				<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+								Booking List
+								<input type="hidden" id ="eid" th:value="${session.PATIENT_ID}">
+							</div>
+						</div>
+					 <div class="col-md-6">
+							<button id="generateBill" onclick="generateBill()" class="btn1">Generate Bill</button>
+
+						</div> 
+					</div>
+
+					<div id="myGrid" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+			</div>
+
+			<div id="myModalAssin" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">ASSIGN
+											EQUIPMENT</div>
+									</div>
+									<div class="col-md-6">
+										<button class="btn1" id="submitAssign"
+											onclick="submitAssign();">Save</button>
+										<button class="btn4" id="cancelAssign"
+											onclick="cancelAssign();">Cancel</button>
+									</div>
+								</div>
+								<div id="myGridassign" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			
+			<div id="myModalAssinged" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalBtnTestModal()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+				
+					<div class="modal-body">
+							
+						<p>Assigned Successfully</p>	
+					</div>
+					
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -30px;">
+					</div>
+				</div>
+			</div>
+		</div>
+		
+        <div id="myModalTestLists" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div id="myGridPackageTestLists" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<div id="myModaldiscountBill" class="modal fade show" aria-modal="true">
+					<div class="modal-dialog modal-lg">
+						<div class="modal-content-md">
+
+						<div align="right">
+
+							<button id="finalGenerateBill" onclick="finalGenerateBill()"
+								class="btn1">Final Generate Bill</button>
+
+						</div>
+
+						<div class="row">
+								<div class="col-md-12">
+									<div>Total Bill Price</div>
+									<input type="text" class="form-control"
+										placeholder="Total Bill Price" id="totalbillprice"
+										autocomplete="off" onblur="removeValid(event)"disabled="disabled">
+								</div>
+								<div class="col-md-12">
+									<div>Maximum Scheme Discount</div>
+									<input type="text" placeholder="Minimum Scheme Discount"
+										class="form-control" id="minimumSchemeDiscount" autocomplete="off"
+										onblur="removeValid(event)"disabled="disabled">
+								</div>
+								
+								<div class="col-md-12">
+									<div>Actual Bill Discount</div>
+									<input type="text" placeholder="Bill Discount"
+										class="form-control" id="billDiscount" autocomplete="off"
+										onblur="removeValid(event)">
+										<span id="error9" class="formValidation1"></span>
+								</div>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			
+			
+			 
+
+		</div>
+	</div>
+</body>
+</html>

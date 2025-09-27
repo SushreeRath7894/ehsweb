@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<!-- plugins:css -->
+
+
+<style>
+</style>
+
+<script type="text/javascript">
+$(document).ready(function() {
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+	
+	gridOptions.api.setRowData();
+	  agGrid.simpleHttpRequest({
+		url : 'view-scheme-apply-scheme-list',
+	}).then(function(data) {
+		console.log(data)
+			gridOptions.api.setRowData(data);
+	})  
+
+});
+const columnDefs = [
+
+	 {
+
+		headerName : 'Scheme Name',
+		field : "schemeName",
+	
+		cellRenderer : function(params) {
+			return '<a onclick=editScheme("'
+					+ params.data.schemeId
+					+ '") href="javascript:void(0)">'
+					+ params.data.schemeName + '</a>';
+		}
+	}, {
+
+		headerName : 'Scheme Type',
+		field : "schemeType"
+	}, {
+
+		headerName : 'From Date',
+		field : "fromDate"
+	}, {
+
+		headerName : 'To Date',
+		field : "toDate"
+	}, {
+
+		headerName : 'Price',
+		field : "price"
+	}, {
+
+		headerName : 'Discount Price',
+		field : "discountPrice"
+	}, {
+
+		headerName : 'Coupon Code',
+		field : "couponcode"
+	},{
+			headerName : 'Status',
+			field : "status",
+			
+			cellStyle : {
+				textAlign : 'center'
+			},
+				 
+		
+	} ];
+const gridOptions = {
+columnDefs : columnDefs,
+defaultColDef : {
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 300,
+	height : 10
+},
+//rowSelection : 'multiple',
+//suppressRowClickSelection : true,
+getRowNodeId : function(data) {
+	return data.opdId;
+}
+};
+</script>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		
+
+						
+							<div class="maincontentsec">
+								
+									<div class="col-md-12">
+										<div class="row">
+
+											<div>Scheme List</div>
+											
+										</div>
+
+
+									</div>
+									<div id="main_content">
+										<div id="myGrid" style="width: 100%; height: 550px;"
+											class="ag-theme-alpine"></div>
+
+										
+									</div>
+								</div>
+							</div>
+						
+
+
+					
+	
+
+</body>
+</head>
+</html>

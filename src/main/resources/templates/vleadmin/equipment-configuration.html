@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.mt-14{
+    margin-top: 14px;
+    }
+.top-sec {
+    box-shadow:0 1px 6px 0 rgb(25 27 30 / 20%);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+.icon_view {
+    font-size: 16px;
+    color: #006ce2;
+    cursor: pointer;
+    margin: 0px 10px;
+}
+    </style>
+    
+<script>
+$(document).ready(function() {
+	$('#assignvendor').attr('disabled', true);
+	$("#main_content1").hide();
+    $("#collapsefour").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsetwo").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsethree").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsefour").collapse({
+        toggle: false
+    }).collapse('show');
+    $("#myGridtest1").hide();
+    var gridDiv = document.querySelector('#myGrid');
+    new agGrid.Grid(gridDiv, gridOptions);
+
+    agGrid.simpleHttpRequest({
+        url: "equipment-configuration-total-list"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalReq').find('span').html(len);
+        gridOptions.api.setRowData(data);
+    });
+
+    gridOptions.api.setRowData();
+    $('#myGrid').show();
+    $('#addData').hide();
+
+
+
+});
+const columnDefs = [{
+        headerCheckboxSelection: true,
+        headerCheckboxSelectionFilteredOnly: true,
+        checkboxSelection: true,
+        width: 10,
+        sortable: false,
+        filter: false,
+        resizable: true
+
+    }, , {
+
+        headerName: 'Vle Id',
+        field: "vleId",
+       
+    },
+    {
+
+        headerName: 'Scheme Name',
+        field: "schemeid",
+        width: 300
+
+      
+    }, {
+
+        headerName: 'Package Name',
+        field: "packageId",
+        width: 300
+    }, {
+
+        headerName: 'Package Id',
+        field: "vendorId",
+        width: 300,
+        hide:true
+    },{
+		
+		  headerName : "Vendor Details",
+	      field : "packageId",
+	      width: 350,
+	      cellRenderer: function(params) {
+	        s = "";
+	        s = ' <i onclick=vendorDetails("' + params.data.vendorId
+			+ '") class="ti ti-file icon_view">';
+	        return s;
+	      }
+	    }
+];
+
+const gridOptions = {
+    columnDefs: columnDefs,
+    defaultColDef: {
+        rowSelection: 'single',
+        groupSelectsChildren: true,
+        suppressRowClickSelection: true,
+        suppressAggFuncInHeader: true,
+        rowHeight: 40,
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 295,
+        height: 10
+    },
+
+};
+
+function vendorDetails(packageId){
+	
+	  $("#myModalGridTest").modal('show');
+	$("#myGridtestDetails").empty();
+    var gridDivTestDetails = document.querySelector('#myGridtestDetails');
+    new agGrid.Grid(gridDivTestDetails, gridOptionsTestDetails);
+
+
+    agGrid.simpleHttpRequest({
+        url: 'equipment-configuration-wise-testlist?packageId=' + packageId,
+    }).then(function(data) {
+    	gridOptionsTestDetails.api.setRowData(data);
+    });
+}
+
+
+var columnDefsTestDetails = [
+    {
+        headerName: "Test Name",
+        field: "vendorId",
+        width: 380,
+    }
+,
+    {
+        headerName: "Vendor Name",
+        field: "testName",
+        width: 380,}
+];
+
+var gridOptionsTestDetails = {
+    columnDefs: columnDefsTestDetails,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10
+    },
+    rowSelection: 'multiple',
+    suppressRowClickSelection: true,
+
+};
+function Cancel() {
+    $('#new').show();
+    $('#addData').hide();
+    //$('#myGrid').empty();
+    $('#myGrid').show();
+    $('#totalReq').show();
+    $("#location").val("");
+    $("#myGridtest").hide();
+    $("#myGrid5").hide();
+	$("#assignvendor").hide();
+    $("#myModalAssignVendor").hide();
+    $("#assinlists").show();
+    $("#addAssign").hide();
+}
+
+function addNewData() {
+	$("#addAssign").show();
+	$("#assinlists").hide();
+    $('#new').hide();
+    $("#createpckg").hide();
+    $('#addData').show();
+    $('#myGrid').hide();
+    $('#totalReq').hide();
+    $("#myGridtest").show();
+    $("#myGridtest").empty();
+    $("#myGrid5").empty();
+    $("#makePackage").hide();
+    $("#packageList").hide();
+    $("#myGridtest1").hide();
+    $("#myGrid5").show();
+    $("#myGridPackage").empty();
+   $("#vleId").val("");
+   $("#schemeid").val("");
+   $("#packageId").val("");
+   $("#vendorList").hide();
+
+  
+}
+var columnDefs6 = [{
+        headerCheckboxSelection: true,
+        headerCheckboxSelectionFilteredOnly: true,
+        checkboxSelection: true,
+        width: 10,
+        sortable: false,
+        filter: false,
+        resizable: true
+
+    },
+    {
+        headerName: "Test Id",
+        field: "testId",
+        width: 600,
+        hide: true
+    }, {
+        headerName: "Generic TestName",
+        field: "testName",
+        width: 450
+    }, {
+        headerName: "TestName For Scheme",
+        field: "genericTestName",
+        width: 450,
+    }, {
+        headerName: "Equipment Name",
+        field: "vendorId",
+        width: 450,
+    }
+];
+
+function assignVendor() {
+
+	var selectedRows = gridOptions6.api.getSelectedRows();
+	var rowCount = 0;
+	selectedRows.forEach(function(selectedRow, index) {
+		rowCount = rowCount + 1;
+	});
+
+	if (rowCount > 0) {
+		$('#assignvendor').attr('disabled', false);
+		
+	} else {
+		$('#assignvendor').attr('disabled', true);
+		
+	}
+
+}
+function openAssignVendor(){
+	$("#myModalAssignVendor").show();
+	$("#vendorLists").val();
+}
+var gridOptions6 = {
+    columnDefs: columnDefs6,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 410,
+        height: 20
+    },
+    rowSelection: 'multiple',
+    onSelectionChanged : assignVendor
+};
+var columnDefs2 = [	{
+	headerCheckboxSelection : true,
+	headerCheckboxSelectionFilteredOnly : true,
+	checkboxSelection : true,
+	width : 10,
+	sortable : false,
+	filter : false,
+	resizable : true
+
+} ,{
+
+	headerName : 'Machine Id',
+	field : "machineId",
+	width:430,
+}, {
+
+	headerName : 'Machine Name',
+	field : "machineName",
+	width:430,
+}, {
+
+	headerName : 'Address',
+	field : "machineAddress",
+	width:430,
+}];
+
+var gridOptions2 = {
+    columnDefs: columnDefs2,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10,
+        editable: true,
+    },
+
+    suppressRowClickSelection: true,
+    rowSelection: 'multiple',
+   
+
+};
+var columnDefstest = [{
+    headerCheckboxSelection: true,
+    headerCheckboxSelectionFilteredOnly: true,
+    checkboxSelection: true,
+    width: 10,
+    sortable: false,
+    filter: false,
+    resizable: true
+
+}, {
+    headerName: "Vle Id",
+    field: "gender",
+    hide: true
+}, {
+    headerName: "Group Id",
+    field: "country",
+    hide: true
+}, {
+    headerName: "Test Id",
+    field: "dist",
+    hide: true
+}, {
+    headerName: "EHS Generic Test Name",
+    field: "vleName",
+    width: 400
+}, {
+    headerName: 'Test Name For Scheme',
+    field: "address",
+    editable: true,
+    //editable: (params) => params.data.year == 2012
+    //singleClickEdit : true,
+    width: 400
+}, , {
+    headerName: 'Test Price',
+    field: "state",
+    //editable:true,
+    width: 400
+}];
+
+var gridOptionstest = {
+    columnDefs: columnDefstest,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10,
+        editable: true,
+    },
+
+    suppressRowClickSelection: true,
+    rowSelection: 'multiple',
+    onSelectionChanged: saveSchemePackage
+
+};
+//get Scheme list on change of Vle
+function getSchemeList() {
+    var vleId = $("#vleId").val();
+  
+    if (vleId) {
+    
+        $("#schemeid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#schemeid").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'equipment-configuration-schemelist?vleId=' + vleId,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+                    $("#schemeid").empty();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#schemeid").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#schemeid").append(option);
+                    }
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#schemeid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#schemeid").append(option);
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+
+    }
+
+}
+
+
+
+//get Package list on change of Scheme
+function getPackageList() {
+    var packageId = $("#schemeid").val();
+    $("#main_content1").hide();
+  
+    $("#assignvendor").hide();
+    if (packageId) {
+        $("#packageId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#packageId").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'equipment-configuration-packagelist?packageId=' + packageId,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+                	$("#headingone").show();
+                    $("#packageId").empty();
+                  
+                    $("#main_content1").show();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#packageId").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#packageId").append(option);
+                    }
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#packageId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#packageId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+    }
+}
+
+
+
+function getTestList(){
+	 
+		$('#assignvendor').attr('disabled', true);
+		 $("#assignvendor").show();
+    var packageId = $("#packageId").val();
+	
+	$("#myGrid5").empty();
+
+	if (packageId) {
+
+		 var gridDiv6 = document.querySelector('#myGrid5');
+		    new agGrid.Grid(gridDiv6, gridOptions6);
+
+		 agGrid.simpleHttpRequest({
+				url :"equipment-configuration-testLists?id="+packageId
+			}).then(function(data) {
+				gridOptions6.api.setRowData(data);
+				
+			}); 
+	}
+}
+
+
+function getRandomizer(bottom, top) {
+    return function() {
+        return Math.floor(Math.random() * (1 + top - bottom)) + bottom;
+    }
+}
+listItem = [];
+var rollDie = getRandomizer(1, 9);
+
+var results = ""
+for (var i = 0; i < 5; i++) {
+    results += rollDie(); //make a string filled with 9 random numbers in the range 1-9.
+}
+var str = "SCM";
+var res = str.substring(0, 3);
+var uid = res.toUpperCase();
+var scmId = uid + results;
+
+
+
+
+
+item1 = {};
+
+
+function assignVendors() {
+
+
+    var selectedRowsTestList= gridOptions6.api.getSelectedRows();
+    var validation =true;
+
+	
+	listItem = [];
+
+	if (selectedRowsTestList.length > 0) {
+		for (var i = 0; i < selectedRowsTestList.length; i++) {
+			item1 = {};
+			 item1.equipmentId = $("#equipmentId").val();;
+			 item1.vleId    = $("#vleId").val();
+			 item1.schemeid    = $("#schemeid").val();
+			 item1.packageId    = $("#packageId").val();
+			 item1.vendorId = $("#vendorLists").val();
+			item1.testName = selectedRowsTestList[i].testName;
+			listItem.push(item1)
+			console.log(item1);
+		}
+	} else {
+		item1 = {};
+		 item1.equipmentId = $("#equipmentId").val();;
+		 item1.vleId    = $("#vleId").val();
+		 item1.schemeid    = $("#schemeid").val();
+		 item1.packageId    = $("#packageId").val();
+		 item1.vendorId = $("#vendorLists").val();
+		item1.equipmentId = null;
+		listItem.push(item1)
+		console.log(listItem)
+	}
+
+	
+}
+function createVendor(){
+	$.ajax({
+		type : "POST",
+		url : "equipment-configuration-testLists-add",
+		dataType : "json",
+		contentType : "application/json",
+		data : JSON.stringify(listItem),
+		success : function(response) {
+			if (response.message == "Success") {
+				console.log(response)
+				$("#myModalAssignVendor").hide();
+				$('#myGrid').show();
+				$("#addAssign").hide();
+				$("#assinlists").show();
+				$("#main_content").show();
+				$("#new").show();
+				$("#myGrid5").hide();
+				$("#main_content1").hide();
+				   agGrid.simpleHttpRequest({
+				        url: "equipment-configuration-total-list"
+				    }).then(function(data) {
+				        var len = data.length;
+				        $('#totalReq').find('span').html(len);
+				        gridOptions.api.setRowData(data);
+				    });
+
+				    gridOptions.api.setRowData();
+			}
+		},
+		error : function(response) {
+			console.log(response);
+		}
+	})
+}
+
+function cancelAssignTestList() {
+    $("#myModalAssignScheme").hide();
+    $("#myGridtest1").hide();
+    $('#myGrid').empty();
+    $("#new").show();
+    $("#makePackage").show();
+    $('#makePackage').attr('disabled', true);
+    var gridDiv = document.querySelector('#myGrid');
+    new agGrid.Grid(gridDiv, gridOptions);
+
+    agGrid.simpleHttpRequest({
+        url: "manage-test-schemeview-through-ajax"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalReq').find('span').html(len);
+        gridOptions.api.setRowData(data);
+    });
+
+    gridOptions.api.setRowData();
+    $('#myGrid').show();
+    $('#addData').hide();
+}
+</script>
+ </head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="panel-body">
+			<div id="assinlists">
+				<div class="row" id="main_content">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="font-design" id="totalReq">
+									Configuration List (<span></span>)
+								</div>
+							</div>
+							<div class="col-md-6">
+								<button id="new" onclick="addNewData()" class="btn1">ADD
+									NEW</button>
+
+								
+							</div>
+
+						</div>
+						<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+					</div>
+				</div>
+			</div>
+			<div id="addAssign">
+				<div class="row" id="addData">
+
+					<div class="col-md-12">
+
+						<!-- <button id="add" class="btn1" onclick="createVendor()">Save</button>
+						<button id="cancel" class="btn4" onclick="Cancel()">Cancel</button> -->
+					</div>
+					<div class="col-md-12">
+						<div class="top-sec">
+							<div class="row">
+								<input type="hidden" id="equipmentId">
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Vle List:</label>
+										<div class="select">
+											<select id="vleId" onchange="getSchemeList();"
+												onblur="removeValid(event)">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${vleList}" th:value="${c.key}"
+													th:text="${c.name}" th:attr="code=${c.code}"></option>
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Scheme List:</label>
+										<div class="select">
+											<select id="schemeid" onchange="getPackageList();"
+												onblur="removeValid(event)">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${stateList}" th:value="${c.key}"
+													th:text="${c.name}" th:attr="code=${c.code}"></option>
+											</select>
+										</div>
+										
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Package List:</label>
+										<div class="select">
+											<select class="" id="packageId" onblur="removeValid(event)" onchange="getTestList();">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${distList}" th:value="${c.key}"
+													th:text="${c.name}"></option>
+											</select>
+										</div>
+									</div>
+								</div>
+
+
+								
+							</div>
+						</div>
+					
+					</div>
+				</div>
+				
+					
+			</div>
+<div id="main_content1">
+							
+										<div class="row">
+											<div class="col-md-5 buttonsec btn-hs"></div>
+											<div class="col-md-7 buttonsec btn-hs">
+												<button id="assignvendor" class="btn1"
+													onclick="openAssignVendor()">Assign Vendor</button>
+											</div>
+										</div>
+										<div id="myGrid5" style="width: 100%; height: 210px;"
+											class="ag-theme-alpine"></div>
+
+
+
+
+						</div>
+			<div id="myModalGridTest" class="modal fade show"
+				aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">Test Details</div>
+									</div>
+								</div>
+								
+									<!-- 	<div class="col-md-12">
+															<div class="form-group">
+
+																<label>Package Name :</label> <input type="text"
+																	class="form-control" id="pkgName"
+																	onblur="removeValid(event)">
+															</div>
+														</div> -->
+								<div id="myGridtestDetails" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			
+			
+			
+			<div id="myModalAssignVendor" class="modal fade show"
+				aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -29px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">Assign Vendor</div>
+									</div>
+									
+										<div class="col-md-6">
+									<button id="add" class="btn1" onclick="createVendor()">Save</button>
+						<button id="cancel" class="btn4" onclick="Cancel()">Cancel</button>
+									</div>
+								</div>
+								
+									<div class="col-md-12">
+									<div class="form-group">
+										<label>Vendor List:</label>
+										<div class="select">
+											<select id="vendorLists"
+												onblur="removeValid(event)" onchange="assignVendors();">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${vendorList}" th:value="${c.key}"
+													th:text="${c.name}" th:attr="code=${c.code}"></option>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

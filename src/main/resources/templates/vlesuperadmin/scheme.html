@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.mt-14 {
+	margin-top: 14px;
+}
+
+.top-sec {
+	box-shadow: 0 1px 6px 0 rgb(25 27 30/ 20%);
+	padding: 12px;
+	border-radius: 5px;
+	margin-bottom: 20px;
+}
+</style>
+
+<script>
+$(document).ready(function() {
+    $('#makePackage').attr('disabled', true);
+    $("#collapsefour").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsetwo").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsethree").collapse({
+        toggle: false
+    }).collapse('show');
+
+    $("#collapsefour").collapse({
+        toggle: false
+    }).collapse('show');
+    $("#myGridtest1").hide();
+    var gridDiv = document.querySelector('#myGrid');
+    new agGrid.Grid(gridDiv, gridOptions);
+
+    agGrid.simpleHttpRequest({
+        url: "schemeview-through-ajax"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalReq').find('span').html(len);
+        gridOptions.api.setRowData(data);
+    });
+
+    gridOptions.api.setRowData();
+    $('#myGrid').show();
+    $('#addData').hide();
+
+    $("#fromDateCalendar").datetimepicker({
+        format: 'd-m-Y',
+        closeOnDateSelect: true,
+        timepicker: false,
+        scrollMonth: false
+    }).on("change", function() {
+        $('#fromDate').val($(this).val());
+    })
+
+    $('#fromDate').blur(function() {
+        $("#fromDateCalendar").val($(this).val());
+    })
+
+    $("#fromDateCalendar1").datetimepicker({
+        format: 'd-m-Y',
+        closeOnDateSelect: true,
+        timepicker: false,
+        scrollMonth: false
+    }).on("change", function() {
+        $('#toDate').val($(this).val());
+    })
+
+    $('#toDate').blur(function() {
+        $("#fromDateCalendar1").val($(this).val());
+    })
+    
+    
+
+});
+const columnDefs = [{
+        headerCheckboxSelection: true,
+        headerCheckboxSelectionFilteredOnly: true,
+        checkboxSelection: true,
+        width: 10,
+        sortable: false,
+        filter: false,
+        resizable: true
+
+    }, , {
+
+        headerName: 'Sl No',
+        field: "schemeId",
+        hide: true
+    },
+    {
+
+        headerName: 'Scheme Name',
+        field: "schemeName",
+        width: 300,
+        cellRenderer: function(params) {
+            return '<a onclick=editSchemeNew("' +
+                params.data.schemeId +
+                '") href="javascript:void(0)">' +
+                params.data.schemeName + '</a>';
+        }
+
+      
+    }, {
+
+        headerName: 'Scheme Type',
+        field: "schemeType",
+        width: 300
+    }, {
+
+        headerName: 'Country',
+        field: "country",
+        width: 300
+    }, {
+
+        headerName: 'State',
+        field: "state",
+        width: 300
+    }, {
+
+        headerName: 'District',
+        field: "dist",
+        width: 300
+    }, {
+
+        headerName: 'City',
+        field: "percentage",
+        hide: true
+    }
+];
+
+const gridOptions = {
+    columnDefs: columnDefs,
+    defaultColDef: {
+        rowSelection: 'single',
+        groupSelectsChildren: true,
+        suppressRowClickSelection: true,
+        suppressAggFuncInHeader: true,
+        rowHeight: 40,
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 295,
+        height: 10
+    },
+
+    onSelectionChanged: onSelectionChanged,
+};
+
+
+function onSelectionChanged() {
+
+    var selectedRows = gridOptions.api.getSelectedRows();
+    var rowCount = 0;
+    selectedRows.forEach(function(selectedRow, index) {
+        rowCount = rowCount + 1;
+    });
+
+    if (rowCount > 0) {
+        $('#makePackage').attr('disabled', false);
+        //$('#vleApprove').attr('disabled', false);
+    } else {
+        $('#makePackage').attr('disabled', true);
+        //$('#vleApprove').attr('disabled', true);
+    }
+
+}
+
+function Cancel() {
+	$('#add1').hide();
+    $('#new').show();
+    $('#addData').hide();
+    //$('#myGrid').empty();
+    $('#myGrid').show();
+    $("#makePackage").show();
+    $('#makePackage').attr('disabled', true);
+    $('#totalReq').show();
+    $("#schemeId").val("");
+    $("#schemeName").val("");
+    $("#schemeType").val("");
+    $("#fromDate").val("");
+    $("#toDate").val("");
+    $("#price").val("");
+    $("#discountPrice").val("");
+    $("#minDeposit").val("");
+    $("#minBalance").val("");
+    $("#percentageWarning").val("");
+    $("#couponcode").val("");
+    $("#status").val("");
+    $("#address").val("");
+    $("#countrySid").val("");
+    $("#stateSid").val("");
+    $("#distId").val("");
+    $("#pin").val("");
+    $("#location").val("");
+    $("#myGridtest").hide();
+    $("#myGrid5").hide();
+
+
+}
+
+function addNewData() {
+	 $('#add1').hide();
+    $('#new').hide();
+    $("#createpckg").hide();
+    $("#addAssign").show();
+    $('#addData').show();
+    $('#myGrid').hide();
+    $('#totalReq').hide();
+    $("#myGridtest").show();
+    $("#myGridtest").empty();
+    $("#makePackage").hide();
+    $("#packageList").hide();
+    $("#myGridtest1").hide();
+    $("#myGrid5").empty();
+    $("#myGrid5").show();
+    $("#myGridPackage").empty();
+   $("#schemeName").val("");
+   $("#schemeType").val("");
+   $("#countrySid").val("");
+   $("#stateSid").val("");
+   $("#distId").val("");
+   $("#status").val("");
+   $("#masimumdiscnt").val("");
+   $("#add").show();
+    var gridDiv2 = document.querySelector('#myGridtest');
+    new agGrid.Grid(gridDiv2, gridOptions2);
+
+    agGrid.simpleHttpRequest({
+        url: "scheme-test-name"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalCandidate').find('span').html(len);
+        gridOptions2.api.setRowData(data);
+    });
+    var gridDiv6 = document.querySelector('#myGrid5');
+    new agGrid.Grid(gridDiv6, gridOptions6);
+
+    agGrid.simpleHttpRequest({
+        url: "scheme-stakeholder-view"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalCandidate').find('span').html(len);
+        gridOptions6.api.setRowData(data);
+		gridOptions6.api.forEachNode(function(rowNode, index) {
+	    	if(index <=1){
+	    		gridOptions6.api.selectNode(rowNode, true);
+	    	}
+		}); 
+    });
+    
+   
+    
+}
+var columnDefs6 = [{
+        headerCheckboxSelection: true,
+        headerCheckboxSelectionFilteredOnly: true,
+        checkboxSelection: true,
+        width: 10,
+        sortable: false,
+        filter: false,
+        resizable: true
+
+    },
+    {
+        headerName: "Stakeholder Id",
+        field: "stakeholderId",
+        width: 600,
+        hide: true
+    }, {
+        headerName: "Stakeholder",
+        field: "stkholderName",
+        width: 650
+    }, {
+        headerName: "Percentage",
+        field: "percentage",
+        //editable:true,
+        width: 650,
+        cellRenderer: function(params) {
+            return '<a onclick=editPercentage("' +
+                params.data.stakeholderId +
+                '") href="javascript:void(0)">' +
+                params.data.percentage + '</a>';
+        }
+    },
+];
+
+
+
+var gridOptions6 = {
+    columnDefs: columnDefs6,
+    //rowData: rowData,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 410,
+        height: 20
+    },
+    rowSelection: 'multiple',
+    //onSelectionChanged : saveSchemeList
+    suppressRowClickSelection: true,
+};
+
+
+var columnDefs67 = [{
+    headerCheckboxSelection: true,
+    headerCheckboxSelectionFilteredOnly: true,
+    checkboxSelection: true,
+    width: 10,
+    sortable: false,
+    filter: false,
+    resizable: true
+
+},
+{
+    headerName: "Project Id",
+    field: "key",
+    width: 600,
+    hide: true
+}, {
+    headerName: "Project Name",
+    field: "name",
+    width: 650
+}, 
+];
+
+
+
+var gridOptions67 = {
+columnDefs: columnDefs67,
+//rowData: rowData,
+defaultColDef: {
+    sortable: true,
+    filter: true,
+    resizable: true,
+    width: 410,
+    height: 20
+},
+rowSelection: 'multiple',
+//onSelectionChanged : saveSchemeList
+suppressRowClickSelection: true,
+}; 
+
+var columnDefs2 = [{
+    headerCheckboxSelection: true,
+    headerCheckboxSelectionFilteredOnly: true,
+    checkboxSelection: true,
+    width: 10,
+    sortable: false,
+    filter: false,
+    resizable: true
+
+}, {
+    headerName: "Vle Id",
+    field: "vleId",
+    hide: true
+}, {
+    headerName: "Group Id",
+    field: "groupId",
+    hide: true
+}, {
+    headerName: "Test Id",
+    field: "testId",
+    hide: true
+}, {
+    headerName: "EHS Generic Test Name",
+    field: "ehsGenericName",
+    width: 450
+}, {
+    headerName: 'Test Name For Scheme',
+    field: "testNameehs",
+    editable: true,
+
+    width: 450
+}, , {
+    headerName: 'Test Price',
+    field: "testPrice",
+
+    width: 450
+}];
+
+var gridOptions2 = {
+    columnDefs: columnDefs2,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10,
+        editable: true,
+    },
+
+    suppressRowClickSelection: true,
+    rowSelection: 'multiple',
+    onSelectionChanged: saveSchemePackage
+};
+
+/* 	
+ var columnDefstest = [{
+    
+    headerCheckboxSelection: true,
+    headerCheckboxSelectionFilteredOnly: true,
+    checkboxSelection: true,
+    width: 10,
+    sortable: false,
+    filter: false,
+    resizable: true
+
+}, {
+    headerName: "Vle Id",
+    field: "vleId",
+    hide: true
+}, {
+    headerName: "Group Id",
+    field: "groupId",
+    hide: true
+}, {
+    headerName: "Test Id",
+    field: "testId",
+    hide: true
+}, {
+    headerName: "EHS Generic Test Name",
+    field: "ehsGenericName",
+    width: 450
+}, {
+    headerName: 'Test Name For Scheme',
+    field: "testNameehs",
+    editable: true,
+
+    width: 450
+}, , {
+    headerName: 'Test Price',
+    field: "testPrice",
+
+    width: 450
+}];
+
+var gridOptionstest = {
+    columnDefs: columnDefstest,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10,
+        editable: true,
+    },
+
+    suppressRowClickSelection: true,
+    rowSelection: 'multiple',
+    onSelectionChanged: saveSchemePackage
+
+}; */ 
+//get State list on change of Country Edit
+function getStateList() {
+    var country = $("#countrySid").val();
+
+    if (country) {
+
+        $("#stateSid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#stateSid").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'schemegetStateList?country=' + country,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+                    $("#stateSid").empty();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#stateSid").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#stateSid").append(option);
+                    }
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#stateSid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#stateSid").append(option);
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+
+    }
+
+}
+function assignTestNPackage() {
+	
+	 
+	 $("#myGrid67").show();
+	  agGrid.simpleHttpRequest({
+          url: "scheme-getProjectList"
+      }).then(function(data) {
+          var len = data.length;
+          //$('#totalCandidate').find('span').html(len);
+          gridOptions67.api.setRowData(data);
+      });
+	  
+	  $("#projectModal").modal('show');
+	  
+	 
+		
+}
+
+function cancelAssignDtls() {
+	
+	 $("#projectModal").modal('hide');
+	 
+}
+function getStateListtEdit(con, st) {
+
+    var country = con;
+
+    if (country) {
+
+        $("#stateSid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#stateSid").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'schemegetStateList?country=' + country,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+                    $("#stateSid").empty();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#stateSid").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#stateSid").append(option);
+                    }
+                    $("#stateSid").val(st);
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#stateSid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#stateSid").append(option);
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+
+    }
+
+}
+
+//get Dist list on change of Country Edit
+function getDistList() {
+    var state = $("#stateSid").val();
+    if (state) {
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'schemegetDistList?state=' + state,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+
+                    $("#distId").empty();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#distId").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#distId").append(option);
+                    }
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+    }
+}
+
+function getdistListtEdit(st, dt) {
+    var state = st;
+
+    if (state) {
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $.ajax({
+            type: 'GET',
+            url: 'schemegetDistList?state=' + state,
+            contentType: false,
+            success: function(response) {
+                if (response.message == "success") {
+
+                    $("#distId").empty();
+                    var option = $("<option>--Select--</option>");
+                    $(option).val(null);
+                    $(option).html("--Select--");
+                    $("#distId").append(option);
+                    for (var i = 0; i < response.body.length; i++) {
+                        var option = $("<option></option>");
+                        $(option).val(response.body[i].key);
+                        $(option).html(response.body[i].name);
+                        $(option).attr("code", response.body[i].code);
+                        $("#distId").append(option);
+                    }
+                    $("#distId").val(dt);
+                }
+            },
+            error: function(e) {
+                console.log("error");
+            }
+        });
+    } else {
+        $("#distId").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#distId").append(option);
+        $("#citySid").empty();
+        var option = $("<option></option>");
+        $(option).val(null);
+        $(option).html("--Select--");
+        $("#citySid").append(option);
+    }
+}
+
+
+
+function editScheme(schemeId) {
+    $("#new").hide();
+    $("#addData").show();
+    $("#myGrid").hide();
+    $("#totalReq").hide();
+    $("#myGridtest").show();
+    $("#myGrid5").show();
+
+    $("#myGridtest").empty();
+    $("#myGrid5").empty();
+    var gridDiv2 = document.querySelector('#myGridtest');
+    new agGrid.Grid(gridDiv2, gridOptions2);
+
+    agGrid.simpleHttpRequest({
+        url: "view-manage-test-name"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalCandidate').find('span').html(len);
+        gridOptions2.api.setRowData(data);
+    });
+    var gridDiv6 = document.querySelector('#myGrid5');
+    new agGrid.Grid(gridDiv6, gridOptions6);
+    $.ajax({
+        type: "GET",
+        url: "schemeorganization-edit?schemeId=" + schemeId,
+        success: function(response) {
+            if (response.message == "Success") {
+                $("#schemeId").val(response.body.schemeId);
+                $("#schemeName").val(response.body.schemeName);
+                $("#schemeType").val(response.body.schemeType);
+                $("#fromDate").val(response.body.fromDate);
+                $("#toDate").val(response.body.toDate);
+                $("#price").val(response.body.price);
+                $("#discountPrice").val(response.body.discountPrice);
+                $("#couponcode").val(response.body.couponcode);
+                $("#status").val(response.body.status);
+                $("#address").val(response.body.address);
+                $("#countrySid").val(response.body.country);
+                $("#stateSid").val(response.body.state);
+                $("#distId").val(response.body.dist);
+                $("#pin").val(response.body.pin);
+                $("#location").val(response.body.location);
+                var con = response.body.country;
+                var st = response.body.state;
+                getStateListtEdit(con, st);
+
+                var dt = response.body.dist;
+                getdistListtEdit(st, dt);
+
+            }
+        }
+    });
+
+}
+
+function openNav() {
+    $('#stkholderName').val("");
+    $('#stkholderAdress').val("");
+    $('#stkholderMobNo').val("");
+    $('#stkholderDesignation').val("");
+    $('#stkholderEmail').val("");
+    $('#stkholderName').val("");
+    document.getElementById("mySidenav").style.cssText = "width: 350px; position: absolute; right:-30px; overflow: hidden; height:auto;top: 180px;";
+    document.getElementById("packageList").style.width = "72%";
+}
+
+function closeNav() {
+
+    document.getElementById("mySidenav").style.width = "0";
+    document.getElementById("packageList").style.width = "100%";
+}
+
+function saveStakeholder() {
+	var data = {};
+	var validation =true;
+	
+	    data.stakeholderId = $("#stakeholderId").val();
+	    data.stkholderName = $("#stkholderName").val();
+	    data.stkholderAdress = $("#stkholderAdress").val();
+	    data.stkholderMobNo = $("#stkholderMobNo").val();
+	    data.stkholderDesignation = $("#stkholderDesignation").val();
+	    data.stkholderEmail = $("#stkholderEmail").val();
+	    data.percentage = $("#percentage").val();
+		console.log(data)
+		
+		if (data.stkholderName == null || data.stkholderName == "") {
+			validation = validationUpdated("Stakeholder Name  Required", "stkholderName");
+		}
+		if (data.stkholderAdress == null || data.stkholderAdress == "") {
+			validation = validationUpdated("Stakeholder Address  Required", "stkholderAdress");
+		}
+		if (data.stkholderMobNo == null || data.stkholderMobNo == "") {
+			validation = validationUpdated("Stakeholder Mobile Number  Required", "stkholderMobNo");
+		}
+		if (data.stkholderDesignation == null || data.stkholderDesignation == "") {
+			validation = validationUpdated("Stakeholder Designation   Required", "stkholderDesignation");
+		}
+		if (data.stkholderEmail == null || data.stkholderEmail == "") {
+			validation = validationUpdated("Stakeholder Email  Required", "stkholderEmail");
+		}
+		if (data.percentage == null || data.percentage == "") {
+			validation = validationUpdated("Stakeholder Percentage Required", "percentage");
+		}
+	
+		
+		if(validation){
+			$.ajax({
+				type : "POST",
+				url : "scheme-stakeholder-add",
+				dataType : "json",
+				contentType : "application/json",
+				data : JSON.stringify(data),
+				success : function(response) {
+					if (response.message == "Success") {
+						  agGrid.simpleHttpRequest({
+			                    url: "scheme-stakeholder-view"
+			                }).then(function(data) {
+			                    var len = data.length;
+			                    $('#totalCandidate').find('span').html(len);
+			                    gridOptions6.api.setRowData(data);
+			                });
+			                closeNav();
+					}
+				},
+				error : function(response) {
+					console.log(response);
+				}
+  			})
+   }	
+}
+function editPercentage(stakeholderId) {
+
+    openNav();
+    $.ajax({
+        type: "GET",
+        url: "scheme-edit?stakeholderId=" + stakeholderId,
+        success: function(response) {
+            if (response.message == "Success") {
+                $("#stakeholderId").val(response.body.stakeholderId);
+                $("#stkholderName").val(response.body.stkholderName);
+                $("#stkholderAdress").val(response.body.stkholderAdress);
+                $("#stkholderMobNo").val(response.body.stkholderMobNo);
+                $("#stkholderDesignation").val(response.body.stkholderDesignation);
+                $("#stkholderEmail").val(response.body.stkholderEmail);
+                $("#percentage").val(response.body.percentage);
+
+            }
+        }
+    });
+
+}
+
+function getRandomizer(bottom, top) {
+    return function() {
+        return Math.floor(Math.random() * (1 + top - bottom)) + bottom;
+    }
+}
+listItem = [];
+var rollDie = getRandomizer(1, 9);
+
+var results = ""
+for (var i = 0; i < 5; i++) {
+    results += rollDie(); //make a string filled with 9 random numbers in the range 1-9.
+}
+var str = "SCM";
+var res = str.substring(0, 3);
+var uid = res.toUpperCase();
+var scmId = uid + results;
+
+
+
+
+
+item1 = {};
+item2 = {};
+item3 = {};
+var schemeList = [];
+var areaofinterest = [];
+var stakelist = [];
+var stakelist1 = [];
+function createScheme() {
+	
+    var selectedRowsTest = gridOptions2.api.getSelectedRows();
+    var selectedRowsStakeholder = gridOptions6.api.getSelectedRows();
+    
+    var stackpercentage=parseInt(selectedRowsStakeholder[0].percentage);
+    		
+	var maximumdiscountpercentage=parseInt($("#masimumdiscnt").val());
+	 
+    
+    if(maximumdiscountpercentage<=stackpercentage){
+    	var validation =true;
+    	  
+        item1.schemeId = scmId;
+        item1.schemeName = $("#schemeName").val();
+        item1.schemeType = $("#schemeType").val();
+        item1.status = $("#status").val();
+        item1.countrySid = $("#countrySid").val();
+        item1.stateSid = $("#stateSid").val();
+        item1.distId = $("#distId").val();
+        item1.minDeposit = $("#minDeposit").val();
+        item1.minBalance = $("#minBalance").val();
+        item1.percentageWarning = $("#percentageWarning").val();
+        item1.minimumDiscount = $("#masimumdiscnt").val();
+        item1.testList = selectedRowsTest;
+       	item1.stakelist = selectedRowsStakeholder;
+       	console.log(item1)
+       	console.log("selectedRowsTest",selectedRowsTest);
+    	if (item1.schemeName == null || item1.schemeName == "") {
+    		validation = validationUpdated("Scheme Name  Required", "schemeName");
+    	}
+    	if (item1.schemeType == null || item1.schemeType == "") {
+    		validation = validationUpdated("Scheme Type  Required", "schemeType");
+    	}
+    	if (item1.status == null || item1.status == "") {
+    		validation = validationUpdated("Status Required", "status");
+    	}
+    	if (item1.countrySid == null || item1.countrySid == "") {
+    		validation = validationUpdated("Country  Required", "countrySid");
+    	}
+    	if (item1.stateSid == null || item1.stateSid == "") {
+    		validation = validationUpdated("State  Required", "stateSid");
+    	}
+    	if (item1.distId == null || item1.distId == "") {
+    		validation = validationUpdated("Dist Required", "distId");
+    	}
+    	if (item1.minDeposit == null || item1.minDeposit == "") {
+    		validation = validationUpdated("Scheme Deposit  Required", "minDeposit");
+    	}
+    	if (item1.minBalance == null || item1.minBalance == "") {
+    		validation = validationUpdated("Ledger Balance For Service Test Required", "minBalance");
+    	}
+    	if (item1.percentageWarning == null || item1.percentageWarning == "") {
+    		validation = validationUpdated("Ledger Balance For Warning Required", "percentageWarning");
+    	}
+    	
+    	if (item1.minimumDiscount == null || item1.minimumDiscount == "") {
+    		validation = validationUpdated("Minimum Discount Required", "masimumdiscnt");
+    	}
+
+     	 if(validation){
+           $.ajax({
+            type: "POST",
+            url: "scheme-add",
+            dataType: "json",
+            contentType: "application/json",
+            data: JSON.stringify(item1),
+            success: function(response) {
+                if (response.message == "Success") {
+                	
+                    $("#addAssign").hide();
+                    $("#assinlists").show();
+                    $("#new").show();
+                    $("#makePackage").show();
+                    $('#makePackage').attr('disabled', true);
+                    $("#myGrid").show();
+                    agGrid.simpleHttpRequest({
+                        url: "schemeview-through-ajax"
+                    }).then(function(data) {
+                        var len = data.length;
+                        $('#totalReq').find('span').html(len);
+                        gridOptions.api.setRowData(data);
+                    });
+                }else{
+
+            		$("#messageParagraph").text(
+            		"select valid Scheme Name");
+            		$("#msgOkModal").removeClass("btn3");
+            		$("#msgOkModal").addClass("btn1");
+            		$("#msgModal").modal('show');
+            		$("#modelCode").val("");
+                }
+            },
+            error: function(response) {
+                console.log(response);
+            }
+        })
+    	} 
+    }else{
+    	$("#error9").html( "Please enter the percentage which is lesser than vle stackholder percentage amount");
+	 	 $("#error9").show();
+		
+    }
+    
+}
+
+function modifyScheme(){
+	item1 = {};
+	item2 = {};
+	item3 = {};
+	//var schemeList = [];
+	//var areaofinterest = [];
+	var stakelist = [];
+	//var stakelist1 = [];
+	var packageList = [];
+	var testList= [];
+    var selectedRowsTest = gridOptions2.api.getSelectedRows();
+    var selectedRowsStakeholder = gridOptions6.api.getSelectedRows();
+    var selectedRowsPackage = gridOptionsPackage.api.getSelectedRows();
+    
+    var stackpercentage=parseInt(selectedRowsStakeholder[0].percentage);
+	
+	var maximumdiscountpercentage=parseInt($("#masimumdiscnt").val());
+	if(maximumdiscountpercentage<=stackpercentage){
+		  var validation =true;
+		  
+		    item1.schemeId = $('#schemeId').val();
+		  
+		    item1.schemeName = $("#schemeName").val();
+		    item1.schemeType = $("#schemeType").val();
+		    item1.status = $("#status").val();
+		    item1.countrySid = $("#countrySid").val();
+		    item1.stateSid = $("#stateSid").val();
+		    item1.distId = $("#distId").val();
+		    item1.minDeposit = $("#minDeposit").val();
+		    item1.minBalance = $("#minBalance").val();
+		    item1.percentageWarning = $("#percentageWarning").val();
+		    item1.minimumDiscount = $("#masimumdiscnt").val();
+		    item1.testList = selectedRowsTest;
+		    
+		   	item1.stakelist = selectedRowsStakeholder;
+		    
+		    
+		   	item1.packageList = selectedRowsPackage;
+		    
+
+			if (item1.schemeName == null || item1.schemeName == "") {
+				validation = validationUpdated("Scheme Name  Required", "schemeName");
+			}
+			if (item1.schemeType == null || item1.schemeType == "") {
+				validation = validationUpdated("Scheme Type  Required", "schemeType");
+			}
+			if (item1.status == null || item1.status == "") {
+				validation = validationUpdated("Status Required", "status");
+			}
+			if (item1.countrySid == null || item1.countrySid == "") {
+				validation = validationUpdated("Country  Required", "countrySid");
+			}
+			if (item1.stateSid == null || item1.stateSid == "") {
+				validation = validationUpdated("State  Required", "stateSid");
+			}
+			if (item1.distId == null || item1.distId == "") {
+				validation = validationUpdated("Dist Required", "distId");
+			}
+			if (item1.minDeposit == null || item1.minDeposit == "") {
+				validation = validationUpdated("Scheme Deposit  Required", "minDeposit");
+			}
+			if (item1.minBalance == null || item1.minBalance == "") {
+				validation = validationUpdated("Ledger Balance For Service Test Required", "minBalance");
+			}
+			if (item1.percentageWarning == null || item1.percentageWarning == "") {
+				validation = validationUpdated("Ledger Balance For Warning Percentage  Required", "percentageWarning");
+			}
+			if (item1.minimumDiscount == null || item1.minimumDiscount == "") {
+	    		validation = validationUpdated("Minimum Discount Required", "masimumdiscnt");
+	    	}
+			
+			if(validation){
+
+		       $.ajax({
+		        type: "POST",
+		        url: "scheme-modify",
+		        dataType: "json",
+		        contentType: "application/json",
+		        data: JSON.stringify(item1),
+		        success: function(response) {
+		            if (response.message == "Success") {
+
+		                $("#addAssign").hide();
+		                $("#assinlists").show();
+		                $("#new").show();
+		                $("#makePackage").show();
+		                $('#makePackage').attr('disabled', true);
+		                $("#myGrid").show();
+		                agGrid.simpleHttpRequest({
+		                    url: "schemeview-through-ajax"
+		                }).then(function(data) {
+		                    var len = data.length;
+		                    $('#totalReq').find('span').html(len);
+		                    gridOptions.api.setRowData(data);
+		                });
+		            }
+		        },
+		        error: function(response) {
+		            console.log(response);
+		        }
+		    })
+			}
+			
+	}else{
+		$("#error9").html( "Please enter the percentage which is lesser than vle stackholder percentage amount");
+	 	$("#error9").show();
+		
+	}
+  
+}
+
+function editSchemeNew(schemeId){
+ var selectedRowsString=schemeId;
+	  $('#createpckg').attr('disabled', true);
+	  $('#add1').show();
+	    $("#openNav").hide();
+	    $("#addAssign").show();
+	    $("#createpckg").show();
+	    $('#new').hide();
+	    $('#add').hide();
+	    $('#addData').show();
+	    $('#myGrid').hide();
+	    $('#totalReq').hide();
+	    $("#myGridtest").show();
+	    $("#myGridtest").empty();
+	    $("#myGridtest1").hide();
+	    $("#myGridtest").empty();
+	    $("#myGridtest1").empty();
+	    $("#makePackage").hide();
+	    $("#packageList").show();
+	    $("#myGridtest").empty();
+	    $("#myGridPackage").empty();
+	    $("#myGrid5").empty();
+	    $("#myGrid5").show();
+	    $.ajax({
+	        type: "GET",
+	        url: "scheme-edit-details?selectedRowsString=" + selectedRowsString,
+	        success: function(response) {
+	            if (response.message == "Success") {
+	                console.log(response.body)
+	                $("#schemeId").val(response.body.stakeholderId);
+	                $("#schemeName").val(response.body.stkholderName);
+	                $("#schemeType").val(response.body.stkholderAdress);
+	                $("#status").val(response.body.percentage);
+	                
+	                $("#countrySid").val(response.body.country);
+	                $("#stateSid").val(response.body.state);
+	                $("#distId").val(response.body.address);
+	                $("#minDeposit").val(response.body.minDeposit);
+	                $("#minBalance").val(response.body.minBalance);
+	                $("#percentageWarning").val(response.body.percentageWarning);
+	                $("#masimumdiscnt").val(response.body.minimumDiscount);
+	                var con = response.body.country;
+	                var st = response.body.state;
+	                getStateListtEdit(con, st);
+
+	                var dt = response.body.address;
+	                getdistListtEdit(st, dt);
+	                
+	                var stakeId=response.body.stakeholderId1;
+	              
+	                var gridDiv6 = document.querySelector('#myGrid5');
+	                new agGrid.Grid(gridDiv6, gridOptions6);
+
+	                agGrid.simpleHttpRequest({
+	                    url: "scheme-stakeholder-view"
+	                }).then(function(data) {
+	                    var len = data.length;
+	                    $('#totalCandidate').find('span').html(len);
+	                    gridOptions6.api.setRowData(data);
+	                
+	                var selectedRowsString = schemeId;
+	                agGrid.simpleHttpRequest({
+	        	        url: 'scheme-editstakeholder?selectedRowsString=' + selectedRowsString,
+	        	    }).then(function(dataa) {
+	        	    	
+	        	    	gridOptions6.api.forEachNode(function(rowNode, index) {
+					    	
+							for (var i = 0; i < dataa.length; i++) {
+								if (rowNode.data.stakeholderId === dataa[i].stakeholderId) { 
+									gridOptions6.api.selectNode(rowNode, true);
+								}
+							}
+						}); 
+	        	    }); 
+	                }); 
+	                var gridDiv2 = document.querySelector('#myGridtest');
+	                new agGrid.Grid(gridDiv2, gridOptions2);
+
+	                agGrid.simpleHttpRequest({
+	                    url: "scheme-test-name"
+	                }).then(function(data) {
+	                    var len = data.length;
+	                    $('#totalCandidate').find('span').html(len);
+	                    gridOptions2.api.setRowData(data);
+	               
+	                
+	                var selectedRowsString = schemeId;
+	                agGrid.simpleHttpRequest({
+	                    url: 'scheme-editTest?selectedRowsString=' + selectedRowsString,
+	                }).then(function(dataas) {
+	                
+	                	gridOptions2.api.forEachNode(function(rowNode, index) {
+							for (var i = 0; i < dataas.length; i++) {
+								if (rowNode.data.testId == dataas[i].testId) { 
+									gridOptions2.api.selectNode(rowNode, true);
+								}
+							}
+						}); 
+	                	
+	                }); 
+	                });
+	                var gridDivPackage = document.querySelector('#myGridPackage');
+	        	    new agGrid.Grid(gridDivPackage, gridOptionsPackage);
+
+	        	      var selectedRowsString = schemeId;
+
+	                  agGrid.simpleHttpRequest({
+	                       	  url: 'scheme-packagelist?selectedRowsString=' + selectedRowsString,
+	                   }).then(function(data) {
+	                  	 console.log(data);
+	                       var len = data.length;
+	                       $('#totalCandidate').find('span').html(len);
+	                       gridOptionsPackage.api.setRowData(data);
+	                   });
+	        	    gridOptionsPackage.api.setRowData();
+	            }
+	        }
+	    });
+}
+
+function makePackage() {
+	  $('#createpckg').attr('disabled', true);
+	  $('#assignTestPackage').attr('disabled', true);
+    var selectedRows = gridOptions.api.getSelectedRows();
+    console.log('selectedRows',selectedRows)
+    var selectedRowsString = '';
+  
+    selectedRows.forEach(function(selectedRow, index) {
+        if (index > 0) {
+            selectedRowsString += ',';
+        }
+        selectedRowsString += selectedRow.schemeId;
+       
+    });
+    $("#add").hide();
+    $("#openNav").hide();
+    $("#addAssign").show();
+    $("#createpckg").show();
+    $('#add1').hide();
+    $('#new').hide();
+    $('#addData').show();
+    $('#myGrid').hide();
+    $('#totalReq').hide();
+    $("#myGridtest").hide();
+    $("#myGridtest1").show();
+    $("#myGridtest").empty();
+    $("#myGridtest1").empty();
+    $("#makePackage").hide();
+    $("#packageList").show();
+    $("#myGrid5").empty();
+    $("#myGridtest").empty();
+    $("#myGridPackage").empty();
+    $("#myGrid5").show();
+    $("#myGrid5").empty();
+    $("#error9").empty();
+    $("#myGrid67").hide();
+    $.ajax({
+        type: "GET",
+        url: "scheme-edit-details?selectedRowsString=" + selectedRowsString,
+        success: function(response) {
+            if (response.message == "Success") {
+                console.log(response.body)
+                $("#schemeId").val(response.body.stakeholderId);
+                $("#schemeName").val(response.body.stkholderName);
+                $("#schemeType").val(response.body.stkholderAdress);
+                $("#status").val(response.body.percentage);
+                
+                $("#countrySid").val(response.body.country);
+                $("#stateSid").val(response.body.state);
+                $("#distId").val(response.body.address);
+                $("#minDeposit").val(response.body.minDeposit);
+                $("#minBalance").val(response.body.minBalance);
+                $("#percentageWarning").val(response.body.percentageWarning);
+                $("#masimumdiscnt").val(response.body.minimumDiscount);
+                var con = response.body.country;
+                var st = response.body.state;
+                getStateListtEdit(con, st);
+
+                var dt = response.body.address;
+                getdistListtEdit(st, dt);
+
+            }
+        }
+    });
+
+  
+    
+    var gridDiv6 = document.querySelector('#myGrid5');
+    new agGrid.Grid(gridDiv6, gridOptions6);
+
+
+    agGrid.simpleHttpRequest({
+        url: 'scheme-editstakeholder?selectedRowsString=' + selectedRowsString,
+    }).then(function(data) {
+        gridOptions6.api.setRowData(data);
+    });
+
+    var gridDivtest = document.querySelector('#myGridtest1');
+    new agGrid.Grid(gridDivtest, gridOptions2);
+
+    agGrid.simpleHttpRequest({
+        url: 'scheme-editTest?selectedRowsString=' + selectedRowsString,
+    }).then(function(data) {
+    	gridOptions2.api.setRowData(data);
+    }); 
+
+   
+    var gridDivPackage = document.querySelector('#myGridPackage');
+    new agGrid.Grid(gridDivPackage, gridOptionsPackage);
+
+    
+    var gridDiv67 = document.querySelector('#myGrid67');
+    new agGrid.Grid(gridDiv67, gridOptions67);
+    
+    agGrid.simpleHttpRequest({
+       // url: "scheme-packagelist"
+        	  url: 'scheme-packagelist?selectedRowsString=' + selectedRowsString,
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalCandidate').find('span').html(len);
+        gridOptionsPackage.api.setRowData(data);
+    });
+    gridOptionsPackage.api.setRowData();
+    
+    
+}
+
+var columnDefsPackage = [{
+    headerCheckboxSelection: true,
+    headerCheckboxSelectionFilteredOnly: true,
+    checkboxSelection: true,
+    width: 10,
+    sortable: false,
+    filter: false,
+    resizable: true
+
+}, {
+    headerName: "SlNo",
+    field: "slNo",
+    hide: true
+},
+{
+    headerName: "Package Id",
+    field: "vleId",
+    hide: true
+}, {
+    headerName: "Package Name",
+    field: "groupId",
+    width:650,
+    cellRenderer: function(params) {
+        return '<a onclick=assignScheme("' +
+            params.data.vleId +
+            '") href="javascript:void(0)">' +
+            params.data.groupId + '</a>';
+    }
+}, {
+    headerName: 'Package Price',
+    field: "testPrice",
+    	 width:650
+} , {
+    headerName: "Test Name",
+    field: "testNameehs",
+    width:450,
+    hide: true
+} ];
+
+
+var gridOptionsPackage = {
+	    columnDefs: columnDefsPackage,
+	    //rowData: rowData,
+	    defaultColDef: {
+	        sortable: true,
+	        filter: true,
+	        resizable: true,
+	        width: 300,
+	        height: 10
+	    },
+	    rowSelection: 'multiple',
+	    suppressRowClickSelection: true,
+	    onSelectionChanged: saveSchemePackage1
+	};
+	
+function assignScheme(pckgId) {
+	
+    $("#myModalAssignScheme").show();
+	$("#myGridAssign").empty();
+    var gridDivAssign = document.querySelector('#myGridAssign');
+    new agGrid.Grid(gridDivAssign, gridOptionsAssign);
+
+
+    agGrid.simpleHttpRequest({
+        url: 'scheme-afterPackage?pckgId=' + pckgId,
+    }).then(function(data) {
+        gridOptionsAssign.api.setRowData(data);
+    });
+}
+
+var columnDefsAssign = [{
+    headerName: "Test Id",
+    field: "packageDiscount",
+    hide: true
+}, {
+    headerName: "Ehs Generic Test Name Name",
+    field: "address",
+    width: 350
+
+
+}, {
+    headerName: 'Test Name For Scheme',
+    field: "state",
+    width: 400
+}, {
+    headerName: "Test Price",
+    field: "pckgPrice",
+    hide: true
+}];
+
+var gridOptionsAssign = {
+    columnDefs: columnDefsAssign,
+    defaultColDef: {
+        sortable: true,
+        filter: true,
+        resizable: true,
+        width: 300,
+        height: 10
+    },
+    rowSelection: 'multiple',
+    suppressRowClickSelection: true,
+
+};
+
+function openNavPackage() {
+    $('#packageName').val("");
+    $('#pckgPrice').val("");
+    $('#packageDiscount').val("");
+  //  $('#savePackageList').attr('disabled', true);
+    document.getElementById("mySidenavPackage").style.cssText = "width: 250px; position: absolute; right:17px; overflow: hidden; height:auto; top:745px;";
+
+    document.getElementById("packageList").style.width = "80%";
+    
+    /* var selectedRows = gridOptions.api.getSelectedRows();
+    var selectedRowsString = '';
+    selectedRows.forEach(function(selectedRow, index) {
+        if (index > 0) {
+            selectedRowsString += ',';
+        }
+        selectedRowsString += selectedRow.schemeId;
+
+    });
+     */
+   var selectedRowsString = $('#schemeId').val();
+    $.ajax({
+        type: "GET",
+        url: "scheme-edit-details?selectedRowsString=" + selectedRowsString,
+        success: function(response) {
+            if (response.message == "Success") {
+                console.log(response.body)
+                $("#schemeIds").val(response.body.stakeholderId);
+                $("#schemeNames").val(response.body.stkholderName);
+            }
+        }
+    });
+}
+
+function closeNavPackage() {
+
+    document.getElementById("mySidenavPackage").style.width = "0";
+    document.getElementById("packageList").style.width = "100%";
+}
+listItem = [];
+
+
+var ehsGenericName = '';
+var testNameehs = '';
+var testPrice = '';
+
+function saveSchemePackage() {
+	 	 
+	var selectedRows = gridOptions2.api.getSelectedRows();
+	ehsGenericName = selectedRows[0].ehsGenericName;
+	testNameehs = selectedRows[0].testNameehs;
+	testPrice = selectedRows[0].testPrice;
+	
+	 $("#ehsGenericName").val(ehsGenericName);
+	 $("#testNameehs").val(testNameehs);
+	 $("#testPrice").val(testPrice);
+	
+		var rowCount = 0;
+		selectedRows.forEach(function(selectedRow, index) {
+			rowCount = rowCount + 1;
+		});
+		
+	   if(rowCount > 0) {
+	    if (rowCount == 1) {
+	        $('#assignTestPackage').attr('disabled', false);
+	        $('#createpckg').attr('disabled', true);
+	    }else if(rowCount > 1)  {
+	    	$('#assignTestPackage').attr('disabled', true);
+	        $('#createpckg').attr('disabled', false);
+	    }
+	    else  {
+		    	$('#assignTestPackage').attr('disabled', true);
+		        $('#createpckg').attr('disabled', true);
+	         }
+	   }
+	   else  {
+	    	$('#assignTestPackage').attr('disabled', true);
+	        $('#createpckg').attr('disabled', true);
+   }
+	 
+}
+
+var groupId = '';
+var testPrice1 = '';
+var vleId = '';
+function saveSchemePackage1() {
+	 
+	 var selectedRows = gridOptionsPackage.api.getSelectedRows();
+	 groupId = selectedRows[0].groupId;
+	 testPrice1 = selectedRows[0].testPrice;
+	 vleId = selectedRows[0].vleId;
+		
+		$("#groupId").val(groupId);
+		 $("#testPricePackage").val(testPrice1);
+		 $("#vleId").val(vleId);
+    var rowCount = 0;
+    selectedRows.forEach(function(selectedRow, index) {
+        rowCount = rowCount + 1;
+    });
+    if (rowCount == 1) {
+        $('#assignTestPackage').attr('disabled', false);
+        $('#createpckg').attr('disabled', true);
+    }else if(rowCount > 1)  {
+    	$('#assignTestPackage').attr('disabled', true);
+        $('#createpckg').attr('disabled', true);
+    }
+    else if(rowCount == 0){
+    	$('#assignTestPackage').attr('disabled', true);
+        $('#createpckg').attr('disabled', true);
+    	}
+    else  {
+	    	$('#assignTestPackage').attr('disabled', true);
+	        $('#createpckg').attr('disabled', true);
+    }
+ 
+}
+function saveAssignDtls() {
+	
+	var selectedRows = gridOptions67.api.getSelectedRows();
+	var projectName = selectedRows[0].name;
+	var projectId = selectedRows[0].key;
+	obj = {};
+	obj.projectId = projectId;
+	obj.projectName = projectName;
+	obj.ehsGenericName = ehsGenericName;
+	
+	obj.testNameehs = testNameehs;
+	obj.testPrice = testPrice;
+	obj.schemeId = $("#schemeId").val();
+	obj.groupId = groupId;
+	obj.vleId = vleId;
+	obj.testPricePackage = testPrice1;
+	if(vleId=='')
+	{
+		obj.type = 'test-wise';
+	}
+	else{
+		obj.type = 'package-wise';
+	}
+	
+	var validation = true;
+	if (validation) {
+		console.log(obj)
+		$('.loader').show();
+		$.ajax({
+			type : "POST",
+			url : "scheme-project-details-save",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response) {
+				if (response.message == "Success") {
+
+					$("#messageParagraph").text(
+					"Data Saved Successfully");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					
+					$('.loader').hide();
+					cancelAssignDtls();
+				}else{
+					$("#messageParagraph").text(
+					"Something went to wrong");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					$('.loader').hide();
+				}
+			},
+			error : function(data) {
+			}
+		})
+	}
+}
+
+/* function saveSchemePackage() {
+	   $('#createpckg').attr('disabled', false);
+} */
+/* 
+function saveTableData() {
+	var editPackage = $("#editPackage").val();
+	var item = {};
+	var data = 1;
+	var validation = true;
+
+	
+	if (item.packageName == null || item.packageName == "") {
+		validation = validationUpdated("Name Required", 'packageName');
+	}
+	if (item.pckgPrice == null || item.pckgPrice == "") {
+		validation = validationUpdated("Price Required", 'pckgPrice');
+	}
+	var rollDie = getRandomizer(1, 9);
+	var results = ""
+	for (var i = 0; i < 5; i++) {
+	    results += rollDie();
+	}
+	var str = "PKG";
+	var res = str.substring(0, 3);
+	var uid = res.toUpperCase();
+	var pkgId = uid + results;
+
+	if (validation) {
+		item.slNo = data;
+		gridOptionsPackage.api.forEachNode(function(rowNode, index) {
+			if (!editProduct) {
+				data = data + 1;
+				item.slNo = data;
+			}
+			else{
+				item.slNo = editPackage;
+			}
+			
+		});
+		 item.pckgId = pkgId;
+		 item.schemeId = $("#schemeIds").val();
+         item.packageName = $("#packageName").val();
+         item.pckgPrice = $("#pckgPrice").val();
+		
+	
+
+		//item.slNo = data;
+		var quot = [];
+
+		if (editPackage) {
+			var rowNode = gridOptionsPackage.api.getRowNode(editPackage);
+			rowNode.setData(item);
+		} else {
+			gridOptionsPackage.api.forEachNode(function(rowNode, index) {
+				quot.push(rowNode.data);
+			});
+			quot.push(item)
+			gridOptionsPackage.api.setRowData(quot);
+
+		}
+		closeNav();
+		$("#sku").val('');
+		$("#itemId").val('');
+		$("#itemName").val('');
+		$("#quantity").val('');
+		$("#unitPrice").val('');
+		$("#discount").val('');
+		$("#gstRate").val('');
+		$("#lineTotal").val('');
+		$("#hsnCode").val('');
+		$("#unit").val('');
+
+		$("#editPackage").val(null);
+	}
+
+} */
+
+function savePackageList() {
+	var rollDie = getRandomizer(1, 9);
+	var results = ""
+	for (var i = 0; i < 5; i++) {
+	    results += rollDie();
+	    //make a string filled with 9 random numbers in the range 1-9.
+	}
+	var str = "PKG";
+	var res = str.substring(0, 3);
+	var uid = res.toUpperCase();
+	var pkgId = uid + results;
+	
+
+    var selectedRows = gridOptions2.api.getSelectedRows();
+    
+    console.log("testlist===== "+selectedRows)
+    if (selectedRows.length > 0) {
+        for (var i = 0; i < selectedRows.length; i++) {
+            item1 = {};
+            //item1.schemeId = $("#schemeId").val();
+            item1.pckgId = pkgId;
+            item1.schemeId = $("#schemeIds").val();
+            item1.packageName = $("#packageName").val();
+            item1.pckgPrice = $("#pckgPrice").val();
+         //   item1.packageDiscount = $("#packageDiscount").val();
+            item1.ehsGenericName = selectedRows[i].ehsGenericName;
+            item1.testNameScheme = selectedRows[i].testNameehs;
+            
+            listItem.push(item1)
+            console.log("listItem"+listItem)
+        }
+    }
+    console.log(listItem)
+    $.ajax({
+        type: "POST",
+        url: "scheme-testname-adds",
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify(listItem),
+        success: function(response) {
+            if (response.message == "Success") {
+           /* 	 var selectedRows = gridOptions.api.getSelectedRows();
+        	    console.log('selectedRows',selectedRows)
+        	    var selectedRowsString = '';
+        	  
+        	    selectedRows.forEach(function(selectedRow, index) {
+        	        if (index > 0) {
+        	            selectedRowsString += ',';
+        	        }
+        	        selectedRowsString += selectedRow.schemeId;
+        	       
+        	    }); */
+        	      var selectedRowsString = $('#schemeId').val();
+                agGrid.simpleHttpRequest({
+                     	  url: 'scheme-packagelist?selectedRowsString=' + selectedRowsString,
+                 }).then(function(data) {
+                	 console.log(data);
+                     var len = data.length;
+                     $('#totalCandidate').find('span').html(len);
+                     gridOptionsPackage.api.setRowData(data);
+                 });
+                closeNavPackage()
+               window.location.reload(true);
+            }
+        },
+        error: function(response) {
+            console.log(response);
+        }
+    })
+}
+function cancelAssignTestList() {
+    $("#myModalAssignScheme").hide();
+    $("#myGridtest1").hide();
+    $('#myGrid').empty();
+    $("#new").show();
+    $("#makePackage").show();
+    $('#makePackage').attr('disabled', true);
+    var gridDiv = document.querySelector('#myGrid');
+    new agGrid.Grid(gridDiv, gridOptions);
+
+    agGrid.simpleHttpRequest({
+        url: "schemeview-through-ajax"
+    }).then(function(data) {
+        var len = data.length;
+        $('#totalReq').find('span').html(len);
+        gridOptions.api.setRowData(data);
+    });
+
+    gridOptions.api.setRowData();
+    $('#myGrid').show();
+    $('#addData').hide();
+}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="panel-body">
+			<div id="assinlists">
+				<div class="row" id="main_content">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="font-design" id="totalReq">
+									Scheme List (<span></span>)
+								</div>
+							</div>
+							<div class="col-md-6">
+								<button id="new" onclick="addNewData()" class="btn1">ADD
+									NEW</button>
+
+								<button id="makePackage" onclick="makePackage()" class="btn1">MAKE
+									Package</button>
+							</div>
+
+						</div>
+						<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+					</div>
+				</div>
+			</div>
+			<div id="addAssign">
+				<div class="row" id="addData">
+
+					<div class="col-md-12">
+
+						<button id="add" class="btn1" onclick="createScheme()">Save</button>
+						<button id="cancel" class="btn4" onclick="Cancel()">Cancel</button>
+						<button id="add1" class="btn1" onclick="modifyScheme()">Save</button>
+					</div>
+					<div class="col-md-12">
+						<div class="top-sec">
+							<div class="row">
+								<input type="hidden" id="schemeId">
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Scheme Name :</label> <input type="text"
+											class="form-control" id="schemeName"
+											onblur="removeValid(event)">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Scheme Type :</label> <input type="text"
+											class="form-control" id="schemeType"
+											onblur="removeValid(event)">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Country:</label>
+										<div class="select">
+											<select id="countrySid" onchange="getStateList();"
+												onblur="removeValid(event)">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${countryList}" th:value="${c.key}"
+													th:text="${c.name}" th:attr="code=${c.code}"></option>
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>State:</label>
+										<div class="select">
+											<select id="stateSid" onchange="getDistList();"
+												onblur="removeValid(event)">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${stateList}" th:value="${c.key}"
+													th:text="${c.name}" th:attr="code=${c.code}"></option>
+											</select>
+										</div>
+										<input type="hidden" id="schemeId">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>District:</label>
+										<div class="select">
+											<select class="" id="distId" onblur="removeValid(event)">
+												<option value="">--Select--</option>
+												<option th:each="c,iter:${distList}" th:value="${c.key}"
+													th:text="${c.name}"></option>
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Status:</label>
+										<div class="select">
+											<select id="status" onblur="removeValid(event)">
+												<option value="">--Status--</option>
+												<option value="1">Active</option>
+												<option value="0">In-Active</option>
+											</select>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Scheme Deposit :</label> <input type="text"
+											class="form-control" id="minDeposit"
+											onblur="removeValid(event)"
+											placeholder="Enter Scheme Deposit">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Ledger Balance For Warning Percentage:</label> <input
+											type="text" class="form-control" id="minBalance"
+											onblur="removeValid(event)"
+											placeholder="Enter percentage for service">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Ledger Balance For Restrict Percentage:</label> <input
+											type="text" class="form-control" id="percentageWarning"
+											onblur="removeValid(event)"
+											placeholder="Enter percentage for warning">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Maximum Discount Percentage:</label> <input type="text"
+											class="form-control" id="masimumdiscnt"
+											onblur="removeValid(event)"
+											placeholder="Enter Maximum Discount Percentage"> <span
+											id="error9" class="formValidation1"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="main_content1">
+							<div class="panel-group" id="accordion" role="tablist"
+								aria-multiselectable="true">
+								<div class="panel panel-default">
+									<div class="panel-heading" role="tab" id="headingone">
+										<h1 class="panel-title">
+											<a role="button" data-toggle="collapse"
+												data-parent="#accordion1" href="#collapsefour"
+												aria-expanded="true" aria-controls="collapsefour">
+												REVENUE SHARING LIST</a>
+										</h1>
+									</div>
+									<div id="collapsefour" class="panel-collapse collapse "
+										role="tabpanel" aria-labelledby="headingone">
+										<div class="row">
+											<div class="col-md-5 buttonsec btn-hs"></div>
+											<div class="col-md-7 buttonsec btn-hs">
+												<button id="openNav" class="btn1" onclick="openNav()">Create
+												</button>
+											</div>
+										</div>
+										<div id="myGrid5" style="width: 100%; height: 210px;"
+											class="ag-theme-alpine"></div>
+
+
+										<div id="mySidenav" class="sidenav">
+											<div class="slidebox">
+												<div class="row">
+													<input type="hidden" id="stakeholderId">
+													<div class="chartbtnsec">
+														<div align="right">
+															<button class="btn4" onclick="closeNav()">CANCEL</button>
+															<button class="btn1" id="addMedication"
+																onclick="saveStakeholder()">SAVE</button>
+
+														</div>
+													</div>
+
+													<div class="col-md-12">
+														<div class="form-group">
+															<label> Name</label> <input type="text"
+																id="stkholderName" class="form-control"
+																autocomplete="off">
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label> Address</label> <input type="text"
+																id="stkholderAdress" class="form-control"
+																autocomplete="off">
+														</div>
+													</div>
+
+
+													<div class="col-md-12">
+														<div class="form-group">
+															<label>Mobile No</label> <input type="text"
+																id="stkholderMobNo" class="form-control"
+																autocomplete="off">
+														</div>
+													</div>
+
+													<div class="col-md-12">
+														<div class="form-group">
+															<label>Designation</label> <input type="text"
+																id="stkholderDesignation" class="form-control"
+																autocomplete="off">
+														</div>
+													</div>
+
+													<div class="col-md-12">
+														<div class="form-group">
+															<label>Email</label><input type="text"
+																id="stkholderEmail" class="form-control"
+																autocomplete="off">
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label>Percentage</label> <input type="text"
+																id="percentage" class="form-control" autocomplete="off">
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="panel-group" id="accordion" role="tablist"
+								aria-multiselectable="true">
+								<div class="panel panel-default">
+									<div class="panel-heading" role="tab" id="headingtwo">
+										<h1 class="panel-title">
+											<a role="button" data-toggle="collapse"
+												data-parent="#accordion1" href="#collapsetwo"
+												aria-expanded="true" aria-controls="collapsetwo"> TEST
+												LIST</a>
+										</h1>
+									</div>
+									<div id="collapsetwo" class="panel-collapse collapse "
+										role="tabpanel" aria-labelledby="headingtwo">
+										<div class="row">
+											<div class="col-md-5 buttonsec btn-hs"></div>
+											<div class="col-md-7 buttonsec btn-hs">
+												<button id="createpckg" class="btn1"
+													onclick="openNavPackage()">Create</button>
+												<button id="assignTestPackage" class="btn1"
+													onclick="assignTestNPackage()">Assign</button>
+											</div>
+										</div>
+										<div id="myGridtest" style="width: 100%; height: 210px;"
+											class="ag-theme-alpine"></div>
+										<div id="myGridtest1" style="width: 100%; height: 210px;"
+											class="ag-theme-alpine"></div>
+
+									</div>
+								</div>
+							</div>
+							<div id="packageList">
+								<div class="panel-group" id="accordion" role="tablist"
+									aria-multiselectable="true">
+									<div class="panel panel-default">
+										<div class="panel-heading" role="tab" id="headingthree">
+											<h1 class="panel-title">
+												<a role="button" data-toggle="collapse"
+													data-parent="#accordion1" href="#collapsethree"
+													aria-expanded="true" aria-controls="collapsethree">
+													PACKAGE LIST</a>
+											</h1>
+										</div>
+										<div id="collapsethree" class="panel-collapse collapse "
+											role="tabpanel" aria-labelledby="headingthree">
+
+											<div id="myGridPackage" style="width: 100%; height: 210px;"
+												class="ag-theme-alpine"></div>
+
+											<div id="mySidenavPackage" class="sidenav">
+												<div class="slidebox">
+													<div class="row">
+														<input type="hidden" id="pckgId">
+														<div class="col-md-9">
+															<div class="edit">Package</div>
+														</div>
+														<div class="col-md-3">
+															<div class="arrow">
+																<a href="javascript:void(0)" class="closebtn"
+																	onclick="closeNav()"><i class="ti-arrow-right"></i></a>
+															</div>
+														</div>
+
+														<div class="chartbtnsec1">
+															<div align="right">
+																<button class="btn4" onclick="closeNavPackage()">CANCEL</button>
+																<button class="btn1" id="savePackageList"
+																	onclick="savePackageList()">SAVE</button>
+
+															</div>
+														</div>
+														<input type="hidden" id="schemeIds">
+														<div class="col-md-12">
+															<div class="form-group">
+
+																<label>Scheme Name :</label> <input type="text"
+																	class="form-control" id="schemeNames"
+																	onblur="removeValid(event)">
+															</div>
+														</div>
+														<div class="col-md-12">
+															<div class="form-group">
+																<label>Package Name</label> <input type="text"
+																	class="form-control transparenttxtbox"
+																	placeholder="Name" id="packageName">
+															</div>
+														</div>
+														<div class="col-md-12">
+															<div class="form-group">
+																<label>Package Price</label> <input type="text"
+																	class="form-control transparenttxtbox" id="pckgPrice">
+															</div>
+														</div>
+														<!-- 
+														<div class="col-md-12">
+															<div class="form-group">
+																<label>Package Discount</label> <input type="text"
+																	class="form-control transparenttxtbox"
+																	id="packageDiscount">
+															</div>
+														</div> -->
+
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+<input type="hidden" id="testPricePackage" />
+			<div class="modal fade" id="projectModal">
+				<div class="modal-dialog modal-md"
+					style="margin-top: 130px; height: 900px;">
+					<div class="modal-content">
+
+						<!-- Modal Header -->
+						<!-- 	<div class="col-md-6 buttonsec btn-hs"> -->
+						<div class=" buttonsec btn-hs">
+
+							<h4 class="modal-title md-color">View Project Details</h4>
+							<button id="cancelAssignDtls" class="btn4"
+								onclick="cancelAssignDtls()">Cancel</button>
+							<button id="saveAssignDtls" class="btn1"
+								onclick="saveAssignDtls()">Save</button>
+
+
+						</div>
+						<!-- Modal body -->
+						<div class="modal-body d-flex" id="modifyPro">
+
+							<div id="myGrid67" style="width: 100%; height: 300px;"
+								class="ag-theme-alpine"></div>
+						</div>
+
+						<!-- Modal footer -->
+						<div class="modal-footer">
+							<div class="chartbtnsec"></div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div id="myModalAssignScheme" class="modal fade show"
+				aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">ASSIGNED
+											TEST LIST</div>
+									</div>
+									<div class="col-md-6">
+										<!-- <button class="btn1" id="submitAssign"
+											onclick="submitAssign();">Save</button> -->
+										<button class="btn4" id="cancelAssign"
+											onclick="cancelAssignTestList();">Cancel</button>
+									</div>
+								</div>
+								<div id="myGridAssign" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

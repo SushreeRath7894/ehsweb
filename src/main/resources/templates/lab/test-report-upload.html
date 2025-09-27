@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+.bgwhite_field {
+	border: none;
+	outline: none;
+	width: 150px;
+	text-align: right;
+}
+
+.ag-theme-alpine .ag-header {
+	background-color: #ffffff !important;
+	border-bottom: solid 1px;
+	border-bottom-color: #babfc7;
+	border-bottom-color: var(- -ag-border-color, #babfc7);
+}
+
+.ag-theme-alpine .ag-row {
+	height: 40px !important;
+}
+
+.ag-row {
+	min-height: 40px !important;
+}
+
+.ag-row-even {
+	height: 40px !important;
+	display: block;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+}
+
+.ag-center-cols-container {
+	height: 500px !important;
+}
+/* .ag-center-cols-viewport
+{height:500px!important;
+} */
+.ag-cell .photo {
+	border-radius: 50px !important;
+	height: 50px !important;
+	margin: 0px !important;
+}
+
+.icon_view {
+	font-size: 16px;
+	color: #006ce2;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_edit {
+	font-size: 16px;
+	color: #013064;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_delete {
+	font-size: 16px;
+	color: #ed1c24;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.ag-cell .ag-cell-not-inline-editing .ag-cell-auto-height {
+	min-height: 50px !important;
+}
+
+.ag-cell .active {
+	background: #e6f1fc;
+	color: #02356c;
+}
+
+.ag-cell span {
+	position: relative;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+}
+
+/* .ag-cell a {
+    background: #ed1c24;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+} */
+.red-btn {
+	background: #ed1c24;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.grn-btn {
+	background: #00a330;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+	color: #000 !important;
+	font-weight: 500 !important;
+}
+
+.form-group label {
+	font-size: 13px;
+	position: relative;
+	top: 0px;
+}
+
+.multiselecttxxt {
+	font-size: 16px;
+	color: #5b626b !important;
+}
+
+.formValidation1 {
+	font-size: 16px;
+	font-weight: 100;
+	color: #ff0000;
+	background-color: transparent;
+	position: relative;
+	top: -1px;
+	padding: 3px 0px;
+}
+</style>
+
+<script>
+	var pageserial = 1;
+	var patientId = "";
+	$(document)
+			.ready(
+					function() {
+						$("#secondGrid").hide();
+						$("#tab11").hide();
+						var gridDiv = document.querySelector('#myGrid');
+						new agGrid.Grid(gridDiv, gridOptions1);
+						gridOptions1.api.setRowData();
+
+						
+						
+						$('#gotoPage').hide();
+
+						//report-view
+						var pages;
+						var pageno = 1;
+						$(".loader").show();
+						agGrid
+								.simpleHttpRequest(
+										{
+											url : "test-report-viewLabTestReport?pageno="
+													+ pageno,
+										}).then(
+										function(data) {
+											$(".loader").hide();
+											gridOptions1.api.setRowData(data);
+											console.log("@@" + data)
+											var len = data.length;
+											$('#totalReq').find('span').html(
+													len);
+											if (data.length > 0) {
+												$('#gotoPage').show();
+												$('#patientId').val(
+														data[0].patientId);
+												$('#totalPageno').val(
+														data[0].totalPageno);
+												pages = data[0].totalPageno;
+
+											}
+											createPagination(pages, pageno);
+
+										});
+						$("#dBtn").show();
+						$("#tab21").hide();
+						$("#tab22").hide();
+						$("#tab23").hide();
+						$("#new").hide();
+						
+						$("#sms").attr("disabled", true);
+						$("#selectDiv").hide();
+						$("#sltBtn").attr("disabled", true);
+						$("#tab29").hide();
+						disableSelect();
+						disableSelectMachine();
+						//var dateFormat = localStorage.getItem("dateFormat");
+						$("#fromDateCalendar2").datetimepicker({
+							format : 'd-m-Y',
+							closeOnDateSelect : true,
+							timepicker : false,
+							maxDate : 0,
+							scrollMonth : false
+						}).on("change", function() {
+							$('#testDate').val($(this).val());
+						})
+
+						$('#testDate').blur(function() {
+							$("#fromDateCalendar2").val($(this).val());
+						})
+						
+						$("#testResultCalendar").datetimepicker({
+							format : dateFormat,
+							closeOnDateSelect : true,
+							timepicker : false,
+						}).on("change", function() {
+							$('#testResultDate').val($(this).val());
+						})
+
+						$('#testResultDate').blur(function() {
+							$("#testResultCalendar").val($(this).val());
+						})
+
+						$("#sltBtn")
+								.click(
+										function() {
+											//$(".groupCls").disabled= true;
+											//$(".groupCls").setAttribute('disabled', 'disabled');
+											//$('#grp_0').disabled=true;
+											 $('.groupCls').attr('disabled', true);
+											disableSelect();
+											disableSelectMachine();
+											var dataset = [];
+											var macineType = $("#macineType")
+													.val();
+											if (macineType) {
+												$("#tab23")
+														.find(
+																"input:checkbox[name=groupName]:checked")
+														.each(
+																function(j) {
+																	dataset
+																			.push($(
+																					this)
+																					.val());
+																});
+
+											} else {
+
+												$("#tab21")
+														.find(
+																"input:checkbox[name=groupName]:checked")
+														.each(
+																function(j) {
+
+																	dataset
+																			.push($(
+																					this)
+																					.closest(
+																							"div")
+																					.find(
+																							".groupCls")
+																					.val());
+																});
+											}
+											showTestName(dataset);
+
+										});
+
+					});
+
+	/* -------------------search bar for mygrid------------------------ */
+
+	function onQuickFilterChanged() {
+		gridOptions1.api
+				.setQuickFilter(document.getElementById('quickFilter').value);
+	}
+
+	function cancelBar() {
+		var id = document.getElementById("closeKey");
+		id.style.display = "block";
+
+		if ($('#quickFilter').val() == null || $('#quickFilter').val() == "") {
+			id.style.display = "none";
+		}
+	}
+	/* -------------------disable  Select------------------------ */
+	function disableSelect() {
+		document.getElementById("sltBtn").disabled = true;
+	}
+
+	function activateButton(element) {
+
+		if (element.checked) {
+			document.getElementById("sltBtn").disabled = false;
+		} else {
+			document.getElementById("sltBtn").disabled = true;
+		}
+		
+
+		if (element.unchecked) {
+			document.getElementById("sltBtn").disabled = true;
+		} else {
+			document.getElementById("sltBtn").disabled = false;
+		}
+	}
+
+	/*-----------------disable select for machine type -------------------------*/
+	function disableSelectMachine() {
+		document.getElementById("sltBtn").disabled = true;
+	}
+
+	function activateButtonMachineType(element) {
+
+		if (element.checked) {
+			document.getElementById("sltBtn").disabled = false;
+		} else {
+			document.getElementById("sltBtn").disabled = true;
+		}
+		
+		if (element.unchecked) {
+			document.getElementById("sltBtn").disabled = true;
+		} else {
+			document.getElementById("sltBtn").disabled = false;
+		}
+	}
+
+	/* -------------------ag Grid column------------------------ */
+	var columnDefs1 = [
+			{
+				headerCheckboxSelection : true,
+				headerCheckboxSelectionFilteredOnly : true,
+				checkboxSelection : true,
+				width : 10,
+				sortable : false,
+				filter : false,
+				resizable : true,
+
+			},
+			{
+				headerName : "Patient Id",
+				field : "patientId",
+			},
+			{
+				headerName : "Patient Name",
+				field : "patientName",
+			},
+			{
+				headerName : "Mobile No",
+				field : "mob",
+				cellStyle : {
+					textAlign : 'center'
+				}
+
+			},
+			{
+				headerName : "Date",
+				field : "regDt",
+				cellRenderer : function(params) {
+
+					if (params.data.reportStatus == "false") {
+						(params.data.reportStatus)
+						return '<a>' + params.data.regDt + '</a>';
+
+					} else {
+						return '<a>' + params.data.date + '</a>';
+
+					}
+
+				}
+			},
+			{
+
+				headerName : "View / Edit/ Delete",
+				field : "operation",
+
+				cellRenderer : function(params) {
+					s = "";
+					s = '<i onclick=viewPdf("' + params.data.patientId + '","'
+							+ params.data.date
+							+ '") class="ti ti-file icon_view">' + '</i>'
+							+ ' <i onclick=addTestReport("'
+							+ params.data.patientId + '","' + params.data.date
+							+ '") class="ti ti-pencil icon_edit ">' + '</i>'
+							+ '<i onclick=deleteTestReport("'
+							+ params.data.patientId + '","' + params.data.date
+							+ '") class="ti ti-trash icon_delete">' + '</i>';
+
+					return s;
+				}
+
+			},
+			{
+				headerName : "Sms Status",
+				field : "smsStatus",
+				cellRenderer : function(params) {
+					if (params.data.smsStatus == "Yes") {
+						return '<a style="color:green">'
+								+ params.data.smsStatus + '</a>';
+					} else {
+						return '<a>' + params.data.smsStatus + '</a>';
+					}
+				}
+			},{
+			      headerName : "Test Report",
+			      field : "reportStatus",
+			      cellRenderer: function(params) {
+			        s = "";
+			        if (params.data.reportStatus == "false"){
+			        	 s = ' <a href="#" class="red-btn" ><i class="ti ti-download"></i> Report</a>';
+			        	
+			        }
+			        else{
+			        	s = ' <a href="#" class="grn-btn" onclick="pdfGatePass(\''+params.data.patientId+'\',\''+params.data.date+'\')"><i class="ti ti-download"></i> Report</a>';
+			        	
+			        }
+			        return s;
+			      },
+			      width:250
+			},{
+			      headerName : "Nadi Report",
+			      field : "reportStatus",
+			      cellRenderer: function(params) {
+			        s = "";
+			        if (params.data.nadiDt == "false"){
+			        	 s = ' <a href="#" class="red-btn" ><i class="ti ti-download"></i> Report</a>';
+			        	
+			        }
+			        else{
+			        	s = ' <a href="#" class="grn-btn" onclick="pdfnadi(\''+params.data.patientId+'\')"><i class="ti ti-download"></i> Report</a>';
+			        	
+			        }
+			        return s;
+			      },
+			      width:250
+			},{
+				headerName : "Spiro Report",
+				field : "reportStatus",
+				width: 200,
+			      cellRenderer: function(params) {
+			        s = "";
+			        if (params.data.spiroDt == "false"){
+			        	console.log("spiro",params.data.spiroDt)
+			        	 s = ' <a href="#" class="red-btn" ><i class="ti ti-download"></i> Report</a>';
+			        	
+			        }
+			        else{
+			         s = ' <a href="#" class="grn-btn" onclick="pdfspiro(\''+params.data.patientId+'\')"><i class="ti ti-download"></i> Report</a>';
+			      	   
+			        }
+			        return s;
+			      },
+			      width:250
+				
+			},{
+				headerName : "Approved By",
+				field : "approvedBy",
+				 hide:true
+			}, {
+				headerName : "Approved Status",
+				field : "approvedStatus",
+				cellRenderer : function(params) {
+					if (params.data.approvedStatus == "Yes") {
+						return '<a style="color:green">'+ params.data.approvedStatus + '</a>';
+					} else {
+						return '<a>' + params.data.approvedStatus+ '</a>';
+					}
+				},
+				hide:true} ];
+
+	var gridOptions1 = {
+		columnDefs : columnDefs1,
+
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 185,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		getRowNodeId : function(data) {
+			return data.patientId;
+		},
+		onSelectionChanged : rowSelectForSms,
+	}
+
+	/* -------------------ag GridSecond column------------------------ */
+	var columnDefs2 = [ {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true,
+
+	}, {
+		headerName : "Patient Id",
+		field : "patientId",
+		width : 150,
+		cellRenderer : function(params) {
+			return '<a onclick=editTestResultData(\''
+								+ params.data.patientId
+								+ '\',\''
+								+ params.data.date
+								+ '\',\''
+								+params.data.actualValue
+								+'\',\''
+								+params.data.testType
+								+'\') href="javascript:void(0)">'
+					
+			+ params.data.patientId + '</a>';
+		}
+	}, {
+		headerName : "Patient Name",
+		field : "patientName",
+		width : 150,
+	}, {
+		headerName : "Mobile",
+		field : "mob",
+		width : 105,
+		cellStyle : {
+			textAlign : 'center'
+		}
+	
+	}, {
+		headerName : "Date",
+		field : "date",
+		width : 100,
+		
+	},{
+		headerName : "Type",
+		field : "macineType",
+		width : 100,
+		
+	}, {
+		headerName : "Group Name",
+		field : "grpName",
+		width : 170,
+
+	}, {
+		headerName : "Test Name",
+		field : "testName",
+		width : 170,
+
+	}, {
+		headerName : "Result",
+		field : "actualValue",
+		width : 100,
+	}, {
+		headerName : "Phc",
+		field : "phc",
+		width : 130,
+	},{
+		headerName : "Entry Type",
+		field : "testType",
+		width : 100,
+	} ];
+
+	var gridOptions2 = {
+		columnDefs : columnDefs2,
+		rowSelection : 'multiple',
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 185,
+			height : 10
+		},
+		
+		groupSelectsChildren : true,
+		suppressRowClickSelection : true,
+		suppressAggFuncInHeader : true,
+		getRowNodeId : function(data) {
+			return data.actualValue;
+		},
+		onSelectionChanged : rowSelectForTestResult,
+	}
+
+	/************************************  Sms Operation  **********************************************/
+	//var id = "";
+	function rowSelectForSms() {
+		var selectedRows = gridOptions1.api.getSelectedRows();
+
+		id = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			id = id + '' + selectedRows[i].patientId + ','
+					+ selectedRows[i].mob + ',';
+		}
+
+		var rowCount = 0;
+		selectedRows.forEach(function(i) {
+			rowCount = rowCount + 1;
+
+		});
+
+		if (rowCount > 0) {
+			$('#sms').attr("disabled", false);
+		} else {
+			$('#sms').attr("disabled", true);
+		}
+
+	}
+	
+	function rowSelectForTestResult(){
+		var selectedRows = gridOptions2.api.getSelectedRows();
+
+		id = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			id = id + '' + selectedRows[i].patientId + ',';
+		}
+
+		var rowCount = 0;
+		selectedRows.forEach(function(i) {
+			rowCount = rowCount + 1;
+
+		});
+
+		if (rowCount > 0) {
+			$('#deleteTestResult').attr("disabled", false);
+		} else {
+			$('#deleteTestResult').attr("disabled", true);
+		}
+
+	}
+	function sendSms() {
+		$(".loader").show();
+		var selectedRows = gridOptions1.api.getSelectedRows();
+		var id = "";
+		var date = "";
+		var name = "";
+		var mob = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			id = id + '' + window.btoa(selectedRows[i].patientId) + ',';
+			date = date + '' + selectedRows[i].date + ',';
+			name = name + '' + selectedRows[i].patientName + ',';
+			mob = mob + '' + selectedRows[i].mob + ',';
+
+		}
+		id = id.substring(0, id.length - 1);
+		date = date.substring(0, date.length - 1);
+		name = name.substring(0, name.length - 1);
+		mob = mob.substring(0, mob.length - 1);
+		
+		$.ajax({
+			type : "GET",
+			url : "test-report-sendSms?name=" + name + "&mob=" + mob + "&id="
+					+ id + "&date=" + date,
+			async : false,
+			success : function(response) {
+				console.log(response)
+				if (response.message == "Success") {
+					agGrid.simpleHttpRequest({
+						url : "test-report-viewLabTestReport"
+					}).then(function(data) {
+						gridOptions1.api.setRowData(data);
+					});
+					var pages;
+					var pageno = pageserial;
+					//				 	var pageno=1;
+					agGrid.simpleHttpRequest({
+						url : "test-report-viewLabTestReport?pageno=" + pageno,
+					}).then(function(data) {
+						gridOptions1.api.setRowData(data);
+						var len = data.length;
+						$('#totalReq').find('span').html(len);
+						if (data.length > 0) {
+							$('#gotoPage').show();
+							$('#patientId').val(data[0].patientId);
+							$('#totalPageno').val(data[0].totalPageno);
+							pages = data[0].totalPageno;
+
+						}
+						createPagination(pages, pageno);
+
+					})
+					$(".loader").hide();
+					$('#sms').attr("disabled", true);
+				}
+			},
+			error : function(data) {
+
+			}
+
+		});
+
+	}
+	//function for pdf download	
+function pdfGatePass(id1,id2,id3) {	
+	var id = window.btoa(id1);
+	var pname = window.btoa(id3);
+	window.open("/user/view-patient-test-report-merge?id=" +id+'&id2='+id2 +'&pname='+pname, '_blank');
+	//window.open("/user/view-patient-test-report-pdf-download-pdf?id=" +id , '_blank');
+}
+	function viewPdf(id1, id2) {
+		var id = window.btoa(id1);
+		var id3 = window.btoa(id2);
+		window.open("/user/view-patient-test-report-pdf-download-digital?id="
+				+ id + '&id2=' + id3, '_blank');
+	}
+	function pdfnadi(id1) {
+		 
+		$.ajax({
+				type : "GET",
+				url : "test-report_nadidate?id="+id1,
+				async: false,
+				success : function(response) {
+					console.log(response)
+					
+					for (var i = 0; i < response.body.length; i++) {
+						 
+					var id = window.btoa(id1);
+					var id2 =response.body[i].name;
+					window.open("/user/view-patient-test-report-nadi-download?id=" +id+'&id2='+id2 , '_blank'); 
+					}
+					
+					
+				},
+				error : function(data) {
+				
+				}
+				
+			});
+
+
+		} 
+		 
+		 function pdfspiro(id1) {
+				var id = window.btoa(id1); 
+				
+				$.ajax({
+						type : "GET",
+						url : "test-report-view-spiro?id=" +id,
+						 success: function(response) {
+								if(response.message ="Success"){
+									window.open(response.body[0].testDt);
+								
+									
+								}
+								
+						
+							
+							
+						},
+						error : function(data) {
+						
+						}
+						
+					});
+				
+
+				}
+		 
+	//Add Operation
+	function addTestReport(id, dt) {
+		$("#tab11").show();
+		$("#tab21").show();
+		$("#tab22").hide();
+		$("#tab23").show();
+		$("#tab29").show();
+		$("#myGrid").hide();
+		$("#hideTbl").hide();
+		$("#pagination").hide();
+		$("#reqTable").hide();
+		$("#selectDiv").show();
+		$('#gtpage').hide();
+		$('#pageno').hide();
+
+		$("#groupMachineTypeDiv").val("");
+		$("#patientId").val("");
+		$("#patientName").val("");
+		$("#age").val("");
+		$("#gender").val("");
+		$("#height").val("");
+		$("#weight").val("");
+		$("#mob").val("");
+		$("#phc").val("");
+		$("#testDate").val("");
+		$("#macineType").val("");
+		$("#sltBtn").show();
+
+		var selectedNodes = gridOptions1.api.getRowNode(id, dt);
+		$('#patientId').val(selectedNodes.data.patientId);
+		$('#patientName').val(selectedNodes.data.patientName);
+		$('#age').val(selectedNodes.data.age);
+		$('#gender').val(selectedNodes.data.gender);
+		$('#height').val(selectedNodes.data.height);
+		$('#weight').val(selectedNodes.data.weight);
+		$('#mob').val(selectedNodes.data.mob);
+		$('#phc').val(selectedNodes.data.phc);
+		$('#testDate').val(dt);
+
+	}
+
+	//delete Operation
+
+	function deleteTestReport(pid, dt) {
+		$(".loader").show();
+		
+		$("#myGridSecond").empty();
+		$("#secondGrid").show();
+		$("#mainGrid").hide();
+		var gridDiv = document.querySelector('#myGridSecond');
+		new agGrid.Grid(gridDiv, gridOptions2);
+		gridOptions2.api.setRowData();
+		
+		$('#deleteTestResult').attr("disabled", true);
+
+			pid = pid + ',';
+			dt = dt + ',';
+		
+		pid = pid.substring(0, pid.length - 1);
+		//dt = dt.substring(0, dt.length - 1);
+		dt = dt.substring(0, dt.length - 1);
+
+		agGrid.simpleHttpRequest(
+				{
+					url: 'test-report-viewLabTestResult?id=' + pid +"&dt="+dt,
+				}).then(
+				function(data) {
+					
+					gridOptions2.api.setRowData(data);
+					$(".loader").hide();
+					
+				});
+		
+	}
+	//edit operation 
+/* 	function editTestResultData(id,dt,name,mob,mtype,gname,tname,result,phc,ttype){
+		$("#editTestResultModal").show();
+      
+	var selectedNodess = gridOptions2.api.getRowNode(id, dt,name,mob,mtype,gname,tname,result,phc,ttype);
+		$('#editPatientId').val(id);
+		$('#testResultDate').val(dt);
+		$('#editMobile').val(mob);
+		$('#editPatientName').val(name);
+		$('#editType').val(mtype);
+		$('#editGroupName').val(gname);
+		$('#editTestName').val(tname);
+		$('#editResult').val(result);
+		
+		$('#editPhc').val(phc);
+		$('#entryType').val(ttype); 
+		
+	} */
+	
+	function editTestResultData(id,date,result,type){
+		
+		$("#editTestResultModal").show();
+		$(".loader").show();
+		$.ajax({
+			type : "GET",
+			url : 'test-report-viewTestResult-edit?id=' + id +"&dt="+date +"&result="+result + "&type="+type,
+			success : function(response) {
+				if (response.message == "Success") {
+					
+					$(".loader").hide();
+					$('#editPatientId').val(response.body.patientId);
+					$('#testResultDate').val(response.body.date);
+					$('#editMobile').val(response.body.mob);
+					$('#editPatientName').val(response.body.patientName);
+					$('#editType').val(response.body.macineType);
+					$('#editGroupName').val(response.body.grpName);
+					$('#editTestName').val(response.body.testName);
+					$('#editResult').val(response.body.actualValue);
+					
+					$('#editPhc').val(response.body.phc);
+					$('#entryType').val(response.body.testType); 
+					
+				}else("error"+console.message)
+			}
+		});
+		
+	}
+	
+	
+
+	/* //function For Save editable resultdata */
+	
+	
+	function saveTestResult(){
+		var obj ={};
+		var validation = true;
+		obj.patientId = $("#editPatientId").val();
+		obj.date = $("#testResultDate").val();
+		obj.macineType = $("#editType").val();
+		obj.grpName = $("#editGroupName").val();
+		obj.testName = $("#editTestName").val();
+		obj.actualValue = $("#editResult").val();
+		obj.testType = $("#entryType").val();
+		
+		
+		if(validation){
+			$(".loader").show();
+			$.ajax({
+				type : "POST",
+				url : "test-report-updateResultData",
+				contentType : "application/json",
+				data : JSON.stringify(obj),
+				success : function(response) {
+					if (response.message == "Success") {
+						$(".loader").hide();
+				     console.log(response)
+				     cancelModalBtnTestResult();
+				     var id =obj.patientId;
+						var dt =obj.date;
+						agGrid.simpleHttpRequest(
+								{
+									url: 'test-report-viewLabTestResult?id=' + id +"&dt="+dt,
+								}).then(
+								function(data) {
+									
+									gridOptions2.api.setRowData(data);
+									$(".loader").hide();
+									
+								});
+				     
+					}
+				},
+				error : function(data) {
+					console.log(data);
+				}
+			})
+		}
+	}
+	
+	
+	
+	/* -------------------function for cancel------------------------ */
+	function cancel() {
+		/* $("#myGrid").show();
+		$("#hideTbl").show();
+		$("#reqTable").show();
+		$("#tab21").hide();
+		$("#tab22").hide();
+		$("#tab23").hide();
+		$("#tab29").hide();
+		$("#new").attr("disabled", true);
+		$("#tab11").hide();
+		$("#pdf").hide();
+		$("#selectDiv").hide();
+		$("#search1").val("");
+		$("#sms").attr("disabled", true);
+		$('#gtpage').show();
+		$('#pageno').show();
+
+		$("#patientId").val("");
+		$("#patientName").val("");
+		$("#age").val("");
+		$("#gender").val("");
+		$("#height").val("");
+		$("#weight").val("");
+		$("#mob").val("");
+		$("#phc").val("");
+		$("#testDate").val("");
+		$("#macineType").val("");
+		$("#tab23").empty();
+		
+		$('#pagination').show();
+		document.getElementById("sltBtn").disabled = true;
+		
+		 var pages;
+		 	var pageno=1;
+		 	agGrid.simpleHttpRequest({
+				url : "test-report-viewLabTestReport?pageno="+pageno,
+			}).then(function(data) {
+				gridOptions1.api.setRowData(data);
+				var len = data.length;
+				$('#totalReq').find('span').html(len);
+				if(data.length > 0) {
+					$('#gotoPage').show();
+					$('#patientId').val(data[0].patientId);
+					$('#totalPageno').val(data[0].totalPageno);
+					pages=data[0].totalPageno;
+					
+				}
+				createPagination(pages, pageno);
+		
+			}); */
+		window.location.reload(true);
+	}
+
+	/* -------------------function for row select------------------------ */
+	var pId = " ";
+	function rowSelectId() {
+
+		$('#new').attr("disabled", false);
+		var selectedRows = gridOptions1.api.getSelectedRows();
+		pId = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			pId = pId + '"' + selectedRows[i].patientId + '",';
+		}
+		pId = pId.substring(0, pId.length - 1);
+	}
+	/* -------------------function for show TestName------------------------ */
+	function showTestName(dataset) {
+		var macineType = $("#macineType").val();
+		$
+				.ajax({
+					type : 'GET',
+					url : 'test-report-get-reportType?id=' + dataset
+							+ "&macineType=" + macineType,
+					contentType : false,
+					success : function(response) {
+						if (response.message == "success") {
+
+							console.log(response.body)
+
+							$("#tab22").show();
+							for (i = 0; i < dataset.length; i++) {
+
+								var div = '<table class="table table-bordered table-responsive" id="myTbl_'+i+'" cellspacing="0" cellpadding="0" style="display:none">'
+										+ '<thead><tr><th style="color: #8ed8c9;">Group Name</th><th style="color: #8ed8c9;">Test Name</th>'
+										+ '<th style="color: #8ed8c9;">Unit</th><th style="color: #8ed8c9;" id="monDate">Actual Value</th>'
+										+ '<th style="color: #8ed8c9;">Range</th></tr></thead><tbody id="testNameList_'+i+'"></tbody>'
+										+ '</table></div><div class="pdiv" id="proceeddiv_'+i+'">';
+								$('#tab22').append(div);
+								for (j = 0; j < response.body[i].obj.length; j++) {
+
+									var tbl = '<tr><td bgcolor="#F6f8f8" align="center" id="groupName_'+i+'-'+j+'">'
+											+ response.body[i].obj[0].grpName
+											+ '</td><td bgcolor="#F6f8f8" align="center" id="testName_'+i+'-'+j+'">'
+											+ response.body[i].obj[j].testName
+											+ '</td><td bgcolor="#F6f8f8" align="center" id="testUnit_'+i+'-'+j+'">'
+											+ response.body[i].obj[j].testUnit
+											+ '</td><td bgcolor="#F6f8f8" width="150" align="right" class="tdwhite monCls"><input type="text" align="right" class="bgwhite_field" id="actualValue_'+i+'-'+j+'">'
+											+ '</td><td bgcolor="#F6f8f8" width="150" align="right" id="range_'+i+'-'+j+'" >'
+											+ response.body[i].obj[j].range
+											+ '</td></tr>';
+									$('#testNameList_' + i).append(tbl);
+
+								}
+
+							}
+
+							var len = dataset.length;
+							for (i = 0; i < dataset.length; i++) {
+								if (len > 1) {
+
+									$("#proceeddiv_" + i)
+											.append(
+													'<button class="btn1" id="proceed_'
+															+ i
+															+ '" onclick="proceed('
+															+ i
+															+ ','
+															+ len
+															+ ');Submit('
+															+ i
+															+ ');" style="display:block">Proceed</button>');
+								} else {
+									$("#proceeddiv_" + i)
+											.append(
+													'<button class="btn1" id="submit_'
+															+ i
+															+ '" onclick="finalSubmit('
+															+ i
+															+ ')" style="display:block">Submit</button>');
+								}
+								disableCheckbox(i);
+							}
+
+							$("#sltBtn").hide();
+							$(".pdiv").hide();
+							$("#myTbl_0").show();
+
+							$("#proceeddiv_0").show();
+
+						} else {
+							$("#tab22").hide();
+						}
+					},
+					error : function(e) {
+						alert("error");
+					}
+				});
+	}
+	function disableCheckbox(i) {
+		$(".groupCls").disabled = true;
+	}
+	/* -------------------function for proceed------------------------ */
+	function proceed(a, len) {
+		b = a + 1;
+		finalData = len - 2;
+		idLen = len - 1;
+		if (a == finalData) {
+			$("#myTbl_" + a).hide();
+			$("#myTbl_" + b).show();
+			$("#proceeddiv_" + a).empty();
+			$("#proceeddiv_" + a).append(
+					'<button class="btn1" id="submit_' + b
+							+ '" onclick="Submit(' + b + ',' + len
+							+ ')" style="display:block">Submit</button>');
+
+		} else {
+
+			$("#myTbl_" + a).hide();
+			$("#myTbl_" + b).show();
+			$("#proceeddiv_" + a).hide();
+			$("#proceeddiv_" + b).show();
+		}
+
+	}
+	/* -------------------function for submit(Proceed)------------------------ */
+	var datas = [];
+	function Submit(i, len) {
+
+		var testDataset = [];
+		$("#testNameList_" + i + " > tr").each(function(j) {
+			item = {};
+			item['patientId'] = $("#patientId").val();
+			item['patientName'] = $("#patientName").val();
+			item['patientAge'] = $("#age").val();
+			item['gender'] = $("#gender").val();
+			item['height'] = $("#height").val();
+			item['weight'] = $("#weight").val();
+			item['mob'] = $("#mob").val();
+			item['phc'] = $("#phc").val();
+			item['testDate'] = $("#testDate").val();
+			item['macineType'] = $("#macineType").val();
+			item['grpName'] = $("#groupName_" + i + "-" + j).text();
+			item['testName'] = $("#testName_" + i + "-" + j).text();
+			item['testUnit'] = $("#testUnit_" + i + "-" + j).text();
+			item['actualValue'] = $("#actualValue_" + i + "-" + j).val();
+			item['range'] = $("#range_" + i + "-" + j).text();
+			datas.push(item);
+		});
+		// datas.push(testDataset);
+		var finalLen = len - 1;
+		if (i == finalLen) {
+			saveLabTest(datas);
+		} else {
+		}
+
+	};
+
+	/* -------------------function for single table submit------------------------ */
+	function finalSubmit(i) {
+		var datas = [];
+
+		$("#testNameList_" + i + " > tr").each(function(j) {
+			item = {};
+			item['patientId'] = $("#patientId").val();
+			item['patientName'] = $("#patientName").val();
+			item['patientAge'] = $("#age").val();
+			item['gender'] = $("#gender").val();
+			item['height'] = $("#height").val();
+			item['weight'] = $("#weight").val();
+			item['mob'] = $("#mob").val();
+			item['phc'] = $("#phc").val();
+			item['macineType'] = $("#macineType").val();
+			item['testDate'] = $("#testDate").val();
+
+			item['grpName'] = $("#groupName_" + i + "-" + j).text();
+			item['testName'] = $("#testName_" + i + "-" + j).text();
+			item['testUnit'] = $("#testUnit_" + i + "-" + j).text();
+			item['actualValue'] = $("#actualValue_" + i + "-" + j).val();
+			item['range'] = $("#range_" + i + "-" + j).text();
+			datas.push(item);
+
+			console.log("itemOOOO" + item)
+
+		});
+		console.log(datas)
+		saveLabTest(datas);
+
+	}
+	/* -------------------function for All Multiple Data Submit------------------------ */
+	function saveLabTest(datas) {
+		$('.loader').show();
+		$.ajax({
+			type : "POST",
+			url : "test-report-addLabTestReport",
+			contentType : "application/json",
+			data : JSON.stringify(datas),
+			success : function(response) {
+				if (response.message == "Success") {
+
+					$('.loader').hide();
+
+					$("#myGrid").show();
+					$("#hideTbl").show();
+					$("#reqTable").show();
+					$("#tab21").hide();
+					$("#tab22").hide();
+					$("#tab23").hide();
+					$("#tab29").hide();
+					$("#new").attr("disabled", true);
+					$("#tab11").hide();
+					$("#pdf").hide();
+					$("#selectDiv").hide();
+					//report-view
+					var pages;
+					var pageno = 1;
+
+					agGrid.simpleHttpRequest({
+						url : "test-report-viewLabTestReport?pageno=" + pageno,
+					}).then(function(data) {
+						gridOptions1.api.setRowData(data);
+						var len = data.length;
+						$('#totalReq').find('span').html(len);
+						if (data.length > 0) {
+							$('#gotoPage').show();
+							$('#patientId').val(data[0].patientId);
+							$('#totalPageno').val(data[0].totalPageno);
+							pages = data[0].totalPageno;
+
+						}
+						createPagination(pages, pageno);
+
+					});
+					window.location.reload(true);
+
+				}
+			},
+			error : function(datas) {
+			}
+		})
+	}
+	function searchPatient() {
+		var searchValue = $("#search1").val();
+		var validation = true;
+		if (searchValue == null || searchValue == "") {
+			validation = validationUpdated(
+					"Patients UHID No/ First Name/ Mobile No Required",
+					"search1");
+		}
+		if (validation) {
+			$('.loader').show();
+			var pages;
+			var pageno = 1;
+			agGrid
+					.simpleHttpRequest(
+							{
+								url : "test-report-viewLabTestReport-search?searchValue="
+										+ searchValue + "&pageno=" + pageno,
+							}).then(function(data) {
+						$('.loader').hide();
+						gridOptions1.api.setRowData(data);
+						console.log("$" + data)
+						var len = data.length;
+						$('#totalReq').find('span').html(len);
+						if (data.length > 0) {
+							$('#gotoPage').show();
+
+							$('#patientId').val(data[0].patientId);
+							$('#totalPageno').val(data[0].totalPageno);
+							pages = data[0].totalPageno;
+							$(".formValidation").remove();
+						}
+						//createPagination(pages, pageno);
+					});
+		}
+	}
+</script>
+<style>
+/* $border-color: #3D315B;
+$background-color: #266DD3;
+$list-background-color: #444B6E;
+$active-list-background-color: #9AB87A;
+$border-radius: 5px; */
+#pagination {
+	margin-top: 15px;
+	display: flex;
+	/* align-items: center; */
+	/* justify-content: center; */ flex-direction : column;
+	/* float: right; */
+	margin-left: 10px;
+	flex-direction: column;
+}
+
+#pagination ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+}
+
+#pagination ul li {
+	color: #fff;
+	display: flex;
+}
+
+#pagination ul li a {
+	background-color: #444B6E;
+	padding: 0px 10px;
+	border: 2px solid border-color;
+	border-right: 0;
+}
+
+#pagination ul li.active a {
+	background-color: #fff;
+	color: #444B6E;
+	border: 1px solid #444B6E;
+}
+
+#pagination ul li:first-child a {
+	border-radius: border-radius 0 0 border-radius;
+}
+
+li:last-child a {
+	border-radius: 0 border-radius border-radius 0;
+	border-right: 2px solid border-color;
+}
+</style>
+<script>
+	var pages;
+
+	function createPagination(pages, page) {
+		if ($("#totalPageno").val() == '') {
+			var pages = 25;
+		} else {
+			var pages = $("#totalPageno").val();
+		}
+
+		var str = '<ul>';
+		var active;
+		var pageCutLow = page - 1;
+		var pageCutHigh = page + 1;
+		// Show the Previous button only if you are on a page other than the first
+		if (page > 1) {
+			str += '<li class="page-item previous no"><a onclick="createPagination(pages, '
+					+ (page - 1) + ')">Previous</a></li>';
+		}
+		// Show all the pagination elements if there are less than 6 pages total
+		if (pages < 6) {
+			for (let p = 1; p <= pages; p++) {
+				active = page == p ? "active" : "no";
+				str += '<li class="'+active+'"><a onclick="createPagination(pages, '
+						+ p + ')">' + p + '</a></li>';
+			}
+		}
+		// Use "..." to collapse pages outside of a certain range
+		else {
+			// Show the very first page followed by a "..." at the beginning of the
+			// pagination section (after the Previous button)
+			if (page > 2) {
+				str += '<li class="no page-item"><a onclick="createPagination(pages, 1)">1</a></li>';
+				if (page > 3) {
+					str += '<li class="out-of-range"><a onclick="createPagination(pages,'
+							+ (page - 2) + ')">...</a></li>';
+				}
+			}
+			// Determine how many pages to show after the current page index
+			if (page === 1) {
+				pageCutHigh += 2;
+			} else if (page === 2) {
+				pageCutHigh += 1;
+			}
+			// Determine how many pages to show before the current page index
+			if (page === pages) {
+				pageCutLow -= 2;
+			} else if (page === pages - 1) {
+				pageCutLow -= 1;
+			}
+			// Output the indexes for pages that fall inside the range of pageCutLow
+			// and pageCutHigh
+			for (let p = pageCutLow; p <= pageCutHigh; p++) {
+				if (p === 0) {
+					p += 1;
+				}
+				if (p > pages) {
+					continue
+				}
+
+				active = page == p ? "active" : "no";
+				str += '<li class="page-item '+active+'"><a onclick="createPagination(pages, '
+						+ p + ')">' + p + '</a></li>';
+
+			}
+			// Show the very last page preceded by a "..." at the end of the pagination
+			// section (before the Next button)
+			if (page < pages - 1) {
+				if (page < pages - 2) {
+					str += '<li class="out-of-range"><a onclick="createPagination(pages,'
+							+ (page + 2) + ')">...</a></li>';
+				}
+				str += '<li class="page-item no"><a onclick="createPagination(pages, pages)">'
+						+ pages + '</a></li>';
+			}
+		}
+		// Show the Next button only if you are on a page other than the last
+		if (page < pages) {
+			str += '<li class="page-item next no"><a onclick="createPagination(pages, '
+					+ (page + 1) + ')">Next</a></li>';
+			//changePagination(page);
+		}
+		changePagination(page);
+		str += '</ul>';
+		// Return the pagination string to be outputted in the pug templates
+		document.getElementById('pagination').innerHTML = str;
+		return str;
+
+	}
+	function changePagination(page) {
+		$('.loader').show();
+		pageserial = page;
+		var pageno = page;
+
+		agGrid.simpleHttpRequest({
+			url : "test-report-viewLabTestReport?pageno=" + pageno,
+		}).then(function(data) {
+			gridOptions1.api.setRowData(data);
+			var len = data.length;
+			$('#totalReq').find('span').html(len);
+			if (data.length > 0) {
+				$('#gotoPage').show();
+				$('#patientId').val(data[0].patientId);
+				$('#totalPageno').val(data[0].totalPageno);
+			}
+			$('.loader').hide();
+			/* var countpage = page;
+			var str = createPagination(pages, countpage);
+			$("#pagination").html(str); */
+		});
+	}
+
+	function goToPage() {
+		var page = $("#pageno").val();
+		pagenoVal();
+		if (pagenoValid) {
+			createPagination(pages, page);
+		}
+
+	}
+
+	//Page Number validation
+	var pagenoValid;
+
+	function pagenoVal() {
+		var page = $('#pageno').val();
+		var totalpage = $('#totalPageno').val();
+		if (page != '') {
+			if ('page' <= 'totalpage') {
+				$("#error1").hide();
+				pagenoValid = true;
+				return true;
+			} else {
+				$("#error1").html("please enter valid page no");
+				pagenoValid = false;
+				return false;
+			}
+		} else {
+			$("#error1").html(" Page No Required");
+			pagenoValid = false;
+			return false;
+		}
+
+	}
+	function checkNum1(fieldId) {
+		var tempVal = $("#" + fieldId).val().replace(/[^0-9]/g, '');
+		$("#" + fieldId).val(tempVal);
+	}
+
+	function getestGroupMachineTypeLists() {
+		var macineType = $("#macineType").val();
+
+		if (macineType) {
+			$('.loader').show();
+			$
+					.ajax({
+						type : 'GET',
+						url : 'test-report-getmachineTypeList?macineType='
+								+ macineType,
+						contentType : false,
+						success : function(response) {
+							if (response.message == "success") {
+								$('.loader').hide();
+								console.log(response.body)
+
+								$("#tab21").hide();
+								$("#tab23").show();
+								$("#tab29").show();
+								$("#tab23").empty();
+								for (var i = 0; i < response.body.length; i++) {
+
+									var groupnm = '<div class="col-md-6" id="a">'
+											+ '<div  class="multiselecttxxt" id="groupMachineTypeDiv" style="color: #929292;">'
+											+ ' <input type="checkbox" id="grp_groupMachineTypeDiv"'
+											+ ' value = "'
+											+ response.body[i].key
+											+ '"name="groupName" class="groupCls" onchange="activateButtonMachineType(this);">'
+											+ response.body[i].key
+											+ '</div>'
+											+ '</div>'
+
+									$("#tab23").append(groupnm);
+
+								}
+
+							}
+						},
+						error : function(e) {
+							alert("error");
+						}
+					});
+		}
+	}
+	function cancelsecond(){
+		$("#secondGrid").hide();
+		
+		$("#mainGrid").show();
+		//$('#sms').attr("disabled", true);
+		//rowSelectForSms();
+		
+	}
+	
+	function deleteTestResult(){
+		$("#deleteTestModal").modal('show');
+		$("#deleteRecode").show();
+		$("#deleteOnclickData").show();
+		$("#errormodal").empty();
+	}
+	
+	function cancelModalBtnTestModal(){
+		$("#deleteTestModal").modal('hide');
+	}
+	
+	function cancelModalBtnTestResult(){
+		$("#editTestResultModal").hide();
+		
+		$('#editPatientId').val("");
+		$('#testResultDate').val("");
+		$('#editMobile').val("");
+		$('#editPatientName').val("");
+		$('#editType').val("");
+		$('#editGroupName').val("");
+		$('#editTestName').val("");
+		$('#editResult').val("");
+		$('#editPhc').val("");
+		$('#entryType').val(""); 
+		
+	}
+	
+	// delete Quotation
+
+	function deleteOnclickData() {
+		
+		var selectedRows = gridOptions2.api.getSelectedRows();
+		
+		var tid = "";
+		var tdate = "";
+		var tname = "";
+		var ttype = "";
+		var result ="";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			tid = tid + '' +(selectedRows[i].patientId)+ ',' ;
+			tdate = tdate + '' + selectedRows[i].date + ',';
+			tname = tname + '' + selectedRows[i].testName + ',';
+			ttype = ttype + '' + selectedRows[i].testType + ',';
+			result = result + '' + selectedRows[i].actualValue + ',';
+		}
+	
+
+	
+	tid = tid.substring(0, tid.length - 1);
+	tdate = tdate.substring(0, tdate.length - 1);
+	tname = tname.substring(0, tname.length - 1);
+	ttype = ttype.substring(0, ttype.length - 1);
+	result = result.substring(0, result.length - 1);
+	
+		$('.loader').show();
+		$.ajax({
+			type : "GET",
+			url : "test-report-get-delete-interface?tid=" + tid +"&tdate="+tdate + "&tname="+tname + "&ttype="+ttype + "&result="+result,
+			dataType : "json",
+			contentType : "application/json",
+			//data : JSON.stringify(item),
+			success : function(response) {
+				if (response.message=="Success"){
+					$('.loader').hide();
+					cancelModalBtnTestModal();
+					var id =tid;
+					var dt =tdate;
+					deleteTestReport(id,dt);
+				}else{
+					$("#errormodal").text(response.code);
+					$("#deleteRecode").hide();
+					$("#deleteOnclickData").hide();
+					$('.loader').hide();
+				}
+				
+			
+			},
+			error : function(data) {
+				console.log(data)
+			}
+		})
+	 
+			
+	}
+	
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<!-- 	<div class="maincontentsec"> -->
+		<div id="mainGrid">
+		
+			<div class="row margin_topbot" id="hideTbl">
+
+				<div class="col-md-6">
+
+					<input class="form-control" type="text" id="search1" value=""
+						placeholder="Search Patients(UHID/Name/Mobile No)">
+				</div>
+				<div class="buttonsec">
+					<button class="btn2" id="searchButton1" onclick="searchPatient();">Search</button>
+				</div>
+
+
+
+				<!-- <div class="col-md-8">
+			<div class="input-style row">
+				<input type="text" placeholder="Search anything from below table...."  name="search"
+					class="searchboxinput" onkeyup="cancelBar()" autocomplete="off"
+					oninput="onQuickFilterChanged()" id="quickFilter">
+				<div class="searchicon">
+					<a href="javascript:void(0)"><span
+						style="display: none; border-right: 1px solid #ccc; padding-right: 5px;"
+						id="closeKey"
+						onclick="gridOptions1.api.setQuickFilter(null);$('#quickFilter').val('');document.getElementById('closeKey').style.display='none';"
+						class="close_i"><i class="ti-close srchicon"></i></span></a><a
+						href="javascript:void(0)"><i class="ti-search srchicon"></i></a>
+				</div>
+			</div>
+			</div> -->
+
+			</div>
+
+			<div class="row" id="reqTable">
+
+				<div class="col-md-6 btn-hs">
+					<div class="font-design" id="totalReq">
+						LABS TEST REPORT LIST(<span></span>)
+					</div>
+				</div>
+				<div class="col-md-6 buttonsec btn-hs" id="dBtn">
+
+					<button class="btn1" id="sms" onclick="sendSms()">Send
+						Message</button>
+
+				</div>
+
+			</div>
+			
+			<div id="myGrid" style="width: 100%; height: 500px;"
+				class="ag-theme-alpine"></div>
+			<div id="tab11">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="butttonsec">
+							<button class="btn4" id=Cancel onclick="cancel()">Cancel</button>
+
+						</div>
+					</div>
+
+				</div>
+				<div class="row">
+					<input type="hidden" id="patientIdHid">
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Patient Id</label> <input type="text" id="patientId"
+								placeholder="Patient Id" class="form-control" readonly>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Patient Name</label> <input type="text"
+								class="form-control" id="patientName" readonly>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Age</label> <input type="text" id="age" placeholder="Age"
+								class="form-control" onkeyup="checkNum1('age')" maxLength="2">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Gender</label> <input type="text" id="gender"
+								class="form-control">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Height</label> <input type="text" id="height"
+								placeholder="Height" class="form-control">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Weight</label> <input type="text" id="weight"
+								placeholder="Weight" class="form-control">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Mob Number</label> <input type="text" id="mob"
+								placeholder="Alternate Mobile Number" class="form-control"
+								readonly>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>PHC</label> <input type="text" id="phc" placeholder="PHC"
+								class="form-control">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label> Date</label> <input type="text" id="testDate"
+								class="form-control" placeholder="Date"
+								onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('testDate','${session.DATEFORMAT_JS}')|">
+							<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Machine Type</label>
+							<div class="select">
+								<select id="macineType" onchange="getestGroupMachineTypeLists()">
+									<option value="">--Select--</option>
+									<option th:each="c,iter:${machineTypeList}" th:value="${c.key}"
+										th:text="${c.name}"></option>
+								</select>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<input type="hidden" id="totalPageno">
+			
+			<div class="d-flex flex-row-reverse">
+				<div class="d-inline-flex">
+					<div id="gotoPage" class="d-inline-flex">
+						<input class="gopageeinput" id="pageno">
+						<button class="gotobtn" id="gtpage" onclick="goToPage()">Go
+							to page</button>
+						<span id="error1" class="formValidation1"></span>
+					</div>
+					<div id="pagination" style="cursor: pointer;"></div>
+				</div>
+			</div>
+
+			<!-- <div id="tab21">
+			<label>GROUP NAME</label>
+			<div class="col-md-6" id="a">
+				<div th:each="c,iter : ${groupNameList}" class="multiselecttxxt"
+					id="groupDiv" style="color: #929292;">
+					<input type="checkbox" th:id="'grp_'+${iter.index}"
+						name="groupName" class="groupCls" th:value='${c.name}'
+						th:text="${c.name}" onchange="activateButton(this);" />
+				</div>
+			</div>
+		</div> -->
+
+			<div id="tab29">
+				<label>GROUP NAME</label>
+				<div id="tab23">
+
+					<!-- <div class="col-md-6" id="a">
+				<div th:each="c,iter : ${groupNameMachineTypeList}" class="multiselecttxxt"
+					id="groupMachineTypeDiv" style="color: #929292;">
+					<input type="checkbox" th:id="'grp_'+${iter.index}"
+						name="groupName" class="groupCls" th:value='${c.name}'
+						th:text="${c.name}" onchange="activateButtonMachineType(this);" />
+				</div>
+			</div> -->
+				</div>
+			</div>
+
+
+
+			<div class="row" id="selectDiv">
+				<div class="col-md-12">
+					<div class="butttonsec">
+						<button id="sltBtn" class="btn1">Select</button>
+					</div>
+				</div>
+
+			</div>
+			<div class="mrt_20" id="tab22">
+
+				<!-- <table class="table table-bordered table-responsive" id="myTbl"
+						cellspacing="0" cellpadding="0">
+						<thead>
+							<tr>
+								<th style="color: #8ed8c9;">Test Name</th>
+								<th style="color: #8ed8c9;">Unit</th>
+								<th style="color: #8ed8c9;" id="monDate">Actual Value</th>
+								<th style="color: #8ed8c9;">Range</th>
+							</tr>
+						</thead>
+						<tbody id="testNameList"></tbody>
+					</table> -->
+
+			</div>
+		</div>
+		<div id="secondGrid">
+			<div class="row" id="reqTable">
+
+				<div class="col-md-7 btn-hs">
+					<div class="font-design" id="totalCandidate">
+						TEST LIST (<span></span>)
+					</div>
+				</div>
+				<div class="col-md-5 buttonsec btn-hs">
+
+					<button class="btn4" onclick="cancelsecond()" id=cancelsecond>Cancel</button>
+					<div class="buttongap"></div>
+
+					<button onclick="deleteTestResult()" class="btn3" id="deleteTestResult">delete</button>
+					
+				</div>
+			</div>
+
+			<div id="myGridSecond" style="width: 100%; height: 500px;"
+				class="ag-theme-alpine"></div>
+		</div>
+		<!-- 	</div> -->
+		<div id="deleteTestModal" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalBtnTestModal()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+					<div class="modal-body">
+						<p id="deleteRecode">Do you really want to delete these records? This process
+							cannot be undone.</p>
+						
+					</div>
+					
+					<div class="modal-body">
+							
+						<p id ="errormodal"></p>	
+					</div>
+					
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -30px;">
+
+						<button type="button" class="btn4" data-dismiss="modal"
+							onclick="cancelModalBtnTestModal();">Cancel</button>
+						<button type="button" class="btn3" onclick="deleteOnclickData()" id ="deleteOnclickData">Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	<div id="editTestResultModal" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalBtnTestResult()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Patient Id</label> <input type="text" id="editPatientId"
+								placeholder="Patient Id" class="form-control" readonly>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Patient Name</label> <input type="text"
+								class="form-control" id="editPatientName" readonly>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Mobile</label> <input type="text" 
+								class="form-control" id="editMobile" readonly>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label> Date</label> <input type="text" id="testResultDate"
+								class="form-control" placeholder="Date"
+								onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('testResultDate','${session.DATEFORMAT_JS}')|">
+							<i class="ti-calendar picker_calendar" id="testResultCalendar"></i>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Type</label> <input type="text"
+								class="form-control" id="editType" readonly>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Group Name</label> <input type="text" 
+								class="form-control" id="editGroupName" readonly>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Test Name</label> <input type="text" 
+								class="form-control" id="editTestName" readonly>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Test Result</label> <input type="text" id="editResult"
+								placeholder="Test Result" class="form-control">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>PHC</label> <input type="text" 
+								class="form-control" id="editPhc" readonly>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Entry Type</label> <input type="text" 
+								class="form-control" id="entryType" readonly>
+						</div>
+					</div>
+
+				</div>
+					</div>
+					
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -30px;">
+
+						<button type="button" class="btn4" data-dismiss="modal"
+							id = "cancelModalBtnTestResult" onclick="cancelModalBtnTestResult();">Cancel</button>
+						<button type="button" class="btn2" onclick="saveTestResult()" id ="saveTestResult">Save</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+</body>
+</html>

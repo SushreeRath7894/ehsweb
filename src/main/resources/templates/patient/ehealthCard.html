@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <meta name="generator" content="Hugo 0.80.0">
+
+  <link rel="canonical"
+        href="https://getbootstrap.com/docs/5.0/examples/starter-template/">
+
+
+  <script
+       src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Bootstrap core CSS -->
+  <link href="public/print_icard/assets/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body * {
+      padding: 0;
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .card-container {
+      width: 414px;
+      margin: 20px auto;
+    }
+
+    header.regular {
+      background-image: url("../assets/images/top-header-with-icons.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: 114px;
+      width: 500px;
+    }
+
+    header.setu {
+      /* background-image: url("../assets/images/top-header.png");
+      background-size: cover;
+      background-repeat: no-repeat; */
+      background: #232b5c;
+      height: 40px;
+      width: 417px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 10px;
+
+    }
+
+    .abha-body {
+      /* display: flex; */
+      border: 7px solid #232b5c;
+      border-top-width: 0;
+      border-bottom-width: 10px;
+      height: 150px;
+      align-items: flex-end;
+      padding: 5px;
+      padding-bottom: 80px;
+    }
+
+    .image-container {
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      width: 61px;
+       height: 76px;
+      float: left;
+      margin-right: 5px;
+    }
+
+    .image-container img {
+      width: 60px;
+      height: 75px;
+    }
+
+    .qr-container img {
+      width: 50px;
+      height: 50px;
+      padding: 10px;
+      border: 2px solid black;
+    }
+
+    .info-container {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px;
+      padding-bottom: 0;
+    }
+
+    .card-no {
+      font-size: 30px;
+      color: #333;
+      text-shadow: 2px solid #ccc;
+      /* text-shadow: 2px 2px #999; */
+      font-family: sans-serif;
+    }
+    .cardbg1{
+   	 background-image: url("../assets/images/cardbg.png");
+    }
+
+    .cardbg {
+      
+      background-size: contain;
+      background-repeat: no-repeat;
+      height: 134px;
+      width: 100%;
+    }
+
+
+    .card-back {
+   /*   margin-top: 10rem; */
+      width: fit-content;
+      padding-left: 22px;
+    }
+
+    header.setu.flip {
+      display: block;
+      background: transparent;
+      height: 40px;
+      width: 416px;
+      padding: 3px 10px;
+      border: 1px solid;
+      border-bottom: 0;
+    }
+
+    header.setu.flip h2 {
+      text-align: right;
+    }
+
+    .cardbg.flip {
+      border: 1px solid;
+      border-top: 0;
+      display: block;
+      padding: 0;
+      height: 220px;
+      width: 416px;
+      padding-inline: 10px;
+    }
+
+    :root {
+      --size: 13px;
+      --img_size: 25px;
+    }
+
+    .flip-card-info {
+      display: inline-block
+    }
+
+    .flip-card-info ol {
+      counter-reset: item;
+    }
+
+    .flip-card-info ol li {
+      display: block;
+      padding-left: 40px;
+      width: fit-content;
+    }
+
+    .flip-card-info ol li:before {
+      display: inline-block;
+      content: counter(item) ") ";
+      counter-increment: item;
+      width: 1em;
+      margin-left: 0;
+      font-size: var(--size);
+    }
+
+    .flip-card-info ol li span {
+      font-size: var(--size);
+    }
+
+    .first-ico, .second-ico, .third-ico {
+      background-size: var(--img_size);
+      background-repeat: no-repeat;
+      background-position: left;
+      line-height: var(--img_size);
+    }
+
+    .first-ico {
+      background-image: url("../assets/images/ico-1.png");
+    }
+
+    .second-ico {
+      background-image: url("../assets/images/ico-2.png");
+    }
+
+    .third-ico {
+      background-image: url("../assets/images/ico-3.png");
+    }
+
+    .organ-donor {
+      padding: 30px 10px;
+    }
+
+    .organ-donor span {
+      font-size: var(--size);
+    }
+
+    .organ-donor figure {
+      text-align: center;
+      width: fit-content;
+      float: right;
+    }
+
+    .organ-donor figure img {
+      width: 40px;
+    }
+
+    .organ-donor figure figcaption {
+      font-size: var(--size);
+      font-weight: 700;
+      color: darkgreen;
+    }
+  </style>
+
+  <!-- Custom styles for this template -->
+  <script>
+    $(document).ready(function () {
+
+    });
+
+    function generatePatient() {
+      var data = $("#patientId").val();
+      var id = window.btoa(data);
+      window.open("/user/abhaIdCard-download-pdf?id=" + id, '_blank');
+    }
+  </script>
+</head>
+<body style="margin: 0px;">
+
+<div class="card-container">
+  <div>
+    <a role="button" class="btn btn-primary" href="/user/ehealthcard-download-pdf">Generate PDF</a>
+  </div>
+  <div class="flex-container">
+    <header class="setu">
+      <img  src="../assets/images/indiaFlag.png" alt="" height="30" width="50"/>
+      <!-- <img  src="../assets/images/ehealth.png" height="32" width="64" alt=""/> -->
+     <!--  <img  src="../assets/eHealth/images/ehealth.png" height="30" width="50" alt=""/> -->
+    </header>
+    <div class="abha-body cardbg cardbg1">
+      
+      <table width="100%">
+        <tr>
+          <td valign="top" colspan="2">
+            <div class="image-container"><img th:src="${profileimg}" alt=""/></div>
+            <div>
+              <input type="hidden" th:value="${cardDetails.eHealthCardNo}" id="uhidSeession"/>
+              <p class="details">Address:<span th:text="${cardDetails.stateName}"></span></p>
+              <p class="details">Date of Birth:<span th:text="${cardDetails.dob}"></span></p>
+              <p class="details">Gender:<span th:text="${cardDetails.gender}"></span></p>
+              <p class="details"> Mobile:<span th:text="${cardDetails.mobile}"></span></p>
+              <input type="hidden" th:value="${cardDetails.patientId}" id="patientId"/>
+            </div>
+            <div align="center"><b></b></div>
+          </td>
+
+          <td></td>
+        </tr>
+        <tr>
+          <td valign="top" style="width: 175px ;"><b><p class="namtitle" th:text="${cardDetails.cardHldrName}">Shivshankar Dnyanewshar Pethakar</p></b>
+            <p class="details">Valid From:<span th:text="${cardDetails.date}"></span></p>
+          </td>
+          <td align="left">
+
+            <div>
+              <img th:src="${qrdate}" height="65" width="65" style="padding-top: 2px; padding:2px; border:solid 1px #ccc;">
+            </div>
+          </td>
+          <td>
+          	<img  src="../assets/images/ehealth.png"  height="30" width="70" style="padding-top: 2px; padding:2px;"/>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="card-no"><strong th:text="${cardDetails.eHealthCardNo}"></strong></div>
+            <div><strong>Globally accessible Health Record Card </strong></div>
+          </td>
+          <td></td>
+        </tr>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- start of flip-side of Abha Card -->
+<div class="card-container card-back">
+  <div class="flex-container">
+    <header class="setu flip">
+      <h2 class="">Health Card</h2>
+    </header>
+    <div class="abha-body cardbg flip">
+   
+      <div class="flip-card-info">
+        <ol class="card-uses">
+          <li class="first-ico">
+            <span class="">Doctor should log in a guest user for accessing information</span>
+          </li>
+          <li class="second-ico">
+            <span class="">Enter a 16 digit Card number</span>
+          </li>
+          <li class="third-ico">
+            <span class="">Get access to personal information & vitals of the cardholder</span>
+          </li>
+        </ol>
+      </div>
+      <div class="organ-donor">
+        <figure>
+          <img src="../assets/images/organ-donor.png" alt=""/>
+          <figcaption>Organ Donor</figcaption>
+        </figure>
+        <span>To ensure proper update of your health records, always provide your HealthCard when dealing with your Healthcare providers (Medical practitioners, Insurance carriers and
+        Hospital). Please renew your card on time.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end of flip-side of Abha Card -->
+
+</body>
+</html>

@@ -1,0 +1,497 @@
+ <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/master}">
+  <head>
+    <style type="text/css">
+      .edit {
+        font-size: 22px;
+        color: #210909;
+        margin-bottom: 18px;
+        font-weight: 100;
+      }
+
+      .error-message {
+        text-align: left;
+      }
+    </style>
+    <script>
+      $(document).ready(function() {
+        var gridDiv = document.querySelector('#myGrid');
+        new agGrid.Grid(gridDiv, gridOptions);
+        agGrid.simpleHttpRequest({
+          url: 'admin-symptoms-viewDetails',
+        }).then(function(data) {
+          var len = data.length;
+          $('#totalReq').find('span').html(len);
+          gridOptions.api.setRowData(data);
+        })
+        $('#myGrid').show();
+        $('#new').show();
+        $('#addData').hide();
+        $('#delete').attr('disabled', true);
+      });
+      / -------------------search bar for mygrid------------------------ /
+
+      function onQuickFilterChanged() {
+        gridOptions.api.setQuickFilter(document.getElementById('quickFilter').value);
+      }
+
+      function cancelBar() {
+        var id = document.getElementById("closeKey");
+        id.style.display = "block";
+        if ($('#quickFilter').val() == null || $('#quickFilter').val() == "") {
+          id.style.display = "none";
+        }
+      }
+      //---------EDIT-------------
+/*       function editSymptomDetails(id) {
+        $("#addData").show();
+        $("#myGrid").hide();
+        $("#new").hide();
+        $("#delete").hide();
+        $("#searchRowDiv").hide();
+        $("#totalReq").hide();
+        //	$('#symptomImg').attr('src', '');
+        $.ajax({
+              type: "GET",
+              url: "admin-symptoms-editDetails?id=" + id,
+              success: function(response) {
+                if (response.message == "Success") {
+                  console.log(response.body)
+                  $("#symptomId").val(response.body.symptomId);
+                  $("#symptomName").val(response.body.symptomName);
+                  $("#speciality").val(response.body.speciality);
+                  $("#symptomDesc").val(response.body.symptomDesc);
+                  $("#status").val(response.body.status); */
+                  /* 	if (response.body.symptomImg != null
+                  			&& response.body.symptomImg != "") {
+                  		$('#symptomImg').attr('src', response.body.symptomImg);
+                  		var id1=$('#symptomImg').attr('src', response.body.symptomImg);
+                  		console.log('id1',id1)
+                  	} else {
+                  		$('#symptomImg').attr('src', response.body.symptomImg);
+                  		var id2=$('#symptomImg').attr('src', response.body.symptomImg);
+                  		console.log('id2',id2)
+                  	} */
+                 /*  var fileName = response.body.symptomImg;
+                  if (fileName != null) {
+                    $('#uploadHidden_0').val(fileName);
+                    var ext = response.body.symptomImg.split(".");
+                    $("#imageName_0").html(fileName);
+                    if (ext[1] == "jpg" || ext[1] == "png") {
+                      var LightImg = ' < div class = "uploadicon position-l"
+                      id = "imageId" > < a class = "example-image-link"
+                      target = "_balnk" > < i class = "fa fa-picture-o"
+                      style = "color: blue"
+                      onclick = viewImage("' + fileName + '")></i> < /a> < /div>';
+                      }
+                      else if (ext[1] == "pdf") {
+                        var LightImg = ' < div class = "uploadicon position-l"
+                        id = "imageId" > < a class = "example-image-link"
+                        target = "_balnk" > < i class = "fa fa-file-pdf-o"
+                        style = "color: red"
+                        onclick = viewImage("' + fileName + '")></i> < /a> < /div>';
+                        }
+                        else {
+                          var LightImg = " < div class = 'uploadicon position-l' > < /div>";
+                        }
+                        $("#uploadedBillDiv_0").html(LightImg);
+                      }
+                    } else("error" + console.message)
+                  }
+                });
+            } */
+
+            function viewImage(id) {
+              window.open("/document/document/" + id, '_blank');
+            }
+            // ----------------ag grid for myGrid parent table----------- //
+            const columnDefs1 = [{
+                  headerCheckboxSelection: true,
+                  headerCheckboxSelectionFilteredOnly: true,
+                  checkboxSelection: true,
+                  width: 10,
+                  sortable: false,
+                  filter: false,
+                  resizable: true
+                }, {
+                    headerName: 'Patient Id ',
+                    field: "patientId",
+                    cellStyle: {
+                      textAlign: 'center'
+                    }
+                }, {
+                  headerName: 'Test Id ',
+                  field: "testId",
+                  cellStyle: {
+                    textAlign: 'center'
+                  },
+                  cellRenderer: function(params) {
+               //     return ' < a id = ""
+               //     onclick = editSymptomDetails("' + params.data.symptomId + '") href="javascript:void(0)">' + params.data.symptomId + '</a>';
+                    }
+                  },
+                  {
+                    headerName: 'Test Name',
+                    field: "testName",
+                    cellStyle: {
+                      textAlign: 'center'
+                    }
+                  },{
+                    headerName: 'Test Group',
+                    field: "testGrp",
+                    cellStyle: {
+                      textAlign: 'center'
+                    }
+                  },{
+                      headerName: 'Value Result',
+                      field: "valResult",
+                      cellStyle: {
+                        textAlign: 'center'
+                      }
+                    },{
+                        headerName: 'Unit',
+                        field: "unit",
+                        cellStyle: {
+                          textAlign: 'center'
+                        }
+                      },
+                  {
+                    headerName: 'Document',
+                    field: "symptomImg",
+                    cellStyle: {
+                      textAlign: 'center'
+                    },
+                    cellRenderer: function(params) {
+                      /* var dataimg = params.data.symptomImg;
+                      var div = "";
+                      div = div + " " + ' < div class = "fa fa-image"
+                      style = "cursor:pointer"
+                      class = "btn btn-secondary"
+                      data - toggle = "tooltip"
+                      data - placement = "top"
+                      style = "cursor:pointer"
+                      onclick = window.open("' + dataimg + '")  ></div>';
+                        return div; */
+                      }
+                    },
+                   /*  {
+                      headerName: 'Description',
+                      field: "symptomDesc",
+                      cellStyle: {
+                        textAlign: 'center'
+                      }
+                    },
+                    {
+                      headerName: 'Status',
+                      field: "status",
+                      cellStyle: {
+                        textAlign: 'center'
+                      },
+                      cellRenderer: function(params) {
+                        if (params.data.status == "1") {
+                          return "IN-ACTIVE";
+                        } else {
+                          return "ACTIVE";
+                        }
+                      }
+                    } */];
+            var rowdata = [];
+                  const gridOptions = {
+                    columnDefs: columnDefs1,
+                    rowData : rowdata,
+                    defaultColDef: {
+                      groupSelectsChildren: true,
+                      suppressRowClickSelection: true,
+                      suppressAggFuncInHeader: true,
+                      rowHeight: 40,
+                      sortable: true,
+                      filter: true,
+                      resizable: true,
+                      width: 295,
+                      height: 10
+                    },
+                    onSelectionChanged: deleteDetailsfor,
+                    rowSelection: 'single',
+                    getRowNodeId: function(data) {
+                      return data.symptomId;
+                    },
+                  };
+
+                  function deleteDetailsfor() {
+                    var selectedRows = gridOptions.api.getSelectedRows();
+                    var rowCount = 0;
+                    selectedRows.forEach(function(selectedRow, index) {
+                      rowCount = rowCount + 1;
+                    });
+                    if (rowCount > 0) {
+                      $('#delete').attr('disabled', false);
+                      $('#new').attr('disabled', true);
+                    } else {
+                      $('#delete').attr('disabled', true);
+                      $('#new').attr('disabled', false);
+                    }
+                  }
+                  / ---------------------------function for new button------------------ /
+
+                  function add() {
+                    $("#symptomId").val('');
+                    $("#symptomName").val('');
+                    $("#speciality").val('');
+                    $("#imageName_0").empty();
+                    $("#imageId").empty();
+                    $("#symptomDesc").val('');
+                    $("#status").val('');
+                    $('#new').hide();
+                    $('#delete').hide();
+                    $('#addData').show();
+                    $('#myGrid').hide();
+                    $('#searchRowDiv').hide();
+                    $('#totalReq').hide();
+                    $('.formValidation').hide();
+                  }
+                  / -------------function for cancel button-------------- /
+
+                  function Cancel() {
+                    $('#totalReq').show();
+                    $('#searchRowDiv').show();
+                    $('#new').show();
+                    $('#delete').show();
+                    $('#addData').hide();
+                    $('#myGrid').show();
+                    $("#symptomId").val('');
+                    $("#symptomName").val('');
+                    $("#speciality").val('');
+                    $("#imageName_0").empty();
+                    $("#imageId").empty();
+                    $("#symptomDesc").val('');
+                    $("#status").val('');
+                    //location.reload();
+                  }
+                  /*************************************Save Data***********************************************/
+                  function save() {
+                    var obj = {};
+                    $('#fileUpload').empty();
+                    var validation = true;
+                    obj.symptomId = $("#symptomId").val();
+                    obj.symptomName = $("#symptomName").val();
+                    obj.speciality = $("#speciality").val();
+                    obj.symptomImg = $("#uploadHidden_0").val();
+                    obj.symptomDesc = $('#symptomDesc').val();
+                    obj.status = $("#status").val();
+                    if (obj.symptomName == null || obj.symptomName == "") {
+                      validation = validationUpdated("Symptom Name Required", "symptomName");
+                    }
+                    if (obj.speciality == null || obj.speciality == "") {
+                      validation = validationUpdated("Sprcialization Required", "speciality");
+                    }
+                    if (obj.symptomDesc == null || obj.symptomDesc == "") {
+                      validation = validationUpdated("Description Required", "symptomDesc");
+                    }
+                    console.log(obj)
+                    if (validation) {
+                      $(".loader").show();
+                      $.ajax({
+                        type: "POST",
+                        url: "admin-symptoms-addDetails",
+                        dataType: "json",
+                        contentType: "application/json",
+                        data: JSON.stringify(obj),
+                        success: function(response) {
+                          if (response.message == "Success") {
+                            $(".loader").hide();
+                            $('#totalReq').show();
+                            $('#searchRowDiv').show();
+                            $('#delete').attr('disabled', true);
+                            $('#new').attr('disabled', false);
+                            agGrid.simpleHttpRequest({
+                              url: 'admin-symptoms-viewDetails',
+                            }).then(function(data) {
+                              var len = data.length;
+                              $('#totalReq').find('span').html(len);
+                              gridOptions.api.setRowData(data);
+                            })
+                            $("#messageParagraph").text("Saved Successfully");
+                            $("#msgOkModal").removeClass("btn3");
+                            $("#msgOkModal").addClass("btn1");
+                            $("#msgModal").modal('show');
+                            Cancel();
+                          }
+                        },
+                        error: function(response) {
+                          console.log(response);
+                        }
+                      })
+                    }
+                  }
+                  //Delete 
+                  function deleteDetails() {
+                    $(".loader").show();
+                    var selectedRows = gridOptions.api.getSelectedRows();
+                    var id = selectedRows[0].symptomId;
+                    $.ajax({
+                      type: "POST",
+                      url: "admin-symptoms-delete?id=" + id,
+                      success: function(response) {
+                        if (response.message == "Success") {
+                          $(".loader").hide();
+                          $('#delete').attr('disabled', true);
+                          $('#new').attr('disabled', false);
+                          agGrid.simpleHttpRequest({
+                            url: 'admin-symptoms-viewDetails',
+                          }).then(function(data) {
+                            var len = data.length;
+                            $('#totalReq').find('span').html(len);
+                            gridOptions.api.setRowData(data);
+                          })
+                          $("#messageParagraph").text("Deleted Successfully");
+                          $("#msgOkModal").removeClass("btn3");
+                          $("#msgOkModal").addClass("btn1");
+                          $("#msgModal").modal('show');
+                          Cancel();
+                        }
+                      },
+                      error: function(data) {
+                        console.log(data);
+                      }
+                    })
+                  }
+                  //function for alphabet validation
+                  function checkAlphabet(fieldId) {
+                    var tempVal = $("#" + fieldId).val().replace(/[^a-zA-Z. ]/g, '');
+                    $("#" + fieldId).val(tempVal);
+                  }
+                  //for name camel case validation:
+                  function checkAlphaUpper(fieldId) {
+                    var tempVal = $("#" + fieldId).val().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1));
+                    var str = tempVal.join(" ");
+                    $("#" + fieldId).val(str);
+                  }
+                  //for first letter capital:
+                  function checkFirstLetterCapital(fieldId) {
+                    //alert(fieldId)
+                    var tempVal = $("#" + fieldId).val().replace(/^\w/, c => c.toUpperCase());
+                    $("#" + fieldId).val(tempVal);
+                  }
+
+                
+    </script>
+  </head>
+  /*************************************Body Part***********************************************/	
+  <body>
+    <div layout:fragment="content" class="maincontent">
+      <div class="panel-body">
+        <div class="" id="main_content">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="font-design" id="totalReq"> STRESS ANALYZER ( <span></span>) </div>
+              </div>
+              <div class="col-md-4">
+                <div class="row margin_topbot" id="searchRowDiv">
+                  <div class="input-style row">
+                    <input type="text" placeholder="Search.." name="search" class="searchboxinput" onkeyup="cancelBar()" oninput="onQuickFilterChanged()" id="quickFilter" autocomplete="off">
+                    <div class="searchicon">
+                      <a href="javascript:void(0)">
+                        <span style="display: none; border-right: 1px solid #ccc; padding-right: 5px;" id="closeKey" onclick="gridOptions.api.setQuickFilter(null);$('#quickFilter').val('');document.getElementById('closeKey').style.display='none';" class="close_i">
+                          <i class="ti-close srchicon"></i>
+                        </span>
+                      </a>
+                      <a href="javascript:void(0)">
+                        <i class="ti-search srchicon"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <button id="new" onclick="add()" class="btn1">ADD</button>
+                <button id="delete" onclick="deleteDetails()" class="btn4">DELETE</button>
+              </div>
+            </div>
+          </div>
+          <div id="myGrid" style="width: 100%; height: 500px;" class="ag-theme-alpine"></div>
+        </div>
+      </div>
+      <div class="row" id="addData">
+        <div class="col-md-4">
+          <div class="col-md-10 edit">Add </div>
+        </div>
+        <div class="col-md-12" id="btnDiv">
+          <button id="save" onclick="save()" class="btn1">Save</button>
+          <button class="btn4" id="Cancel" onclick="Cancel()">Cancel</button>
+        </div>
+        <input type="hidden" id="slNo">
+        <input type="hidden" id="stressId">
+        <div class="col-md-12">
+          <div class="form-group">
+            <label>Patient Id</label>
+            <input type="text" class="form-control" id="patientId" autocomplete="off">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Test Group</label>
+	           <div class="select">
+	              <select onblur="removeValid(event)" id="testGrp">
+	                <option value="">--Select--</option>
+	                <!-- <option th:each="c,iter:${Specialist}" th:value="${c.key}" th:text="${c.name}"></option> -->
+	              </select>
+	            </div>
+            </div>
+        </div>
+         <div class="col-md-6">
+          <div class="form-group">
+            <label>Test Name</label>
+	           <div class="select">
+	              <select onblur="removeValid(event)" id="testName">
+	                <option value="">--Select--</option>
+	                <!-- <option th:each="c,iter:${Specialist}" th:value="${c.key}" th:text="${c.name}"></option> -->
+	              </select>
+	            </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Value Result</label>
+            <input type="text" class="form-control" id="valResult" autocomplete="off">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Unit</label>
+            <input type="text" class="form-control" id="unit" autocomplete="off">
+          </div>
+        </div>
+        <!-- <div class="col-md-6">
+          <div class="form-group">
+            <label>Status</label>
+            <div class="select">
+              <select id="status">
+                <option value="">--Select--</option>
+                <option value="0">Active</option>
+                <option value="1">In-Active</option>
+              </select>
+            </div>
+          </div>
+        </div> -->
+        <div class="col-md-12" id="upload">
+          <label style="margin-bottom: 10px;">Document Upload</label>
+          <div class="control-group position-r">
+            <label class="custom-file-upload" for="uploadDoc_0" style="margin-top: 18px;">
+              <a class="btn btn-primary">
+                <i class="ti-plus"></i>ADD </a>
+            </label>
+            <div class="controls">
+              <input type="file" class="document" id="uploadDoc_0" accept=".jpeg, .jpg, .png, .pdf" name="userImage" onchange="saveFile1(event)">
+            </div>
+          </div>
+          <input type="hidden" id="uploadHidden_0" class="uploadHidCls">
+          <div id="uploadedBillDiv_0" align="center" class="uploadedBillCls" style="margin-top: 10px;"></div>
+          <div id="imageName_0" class="imageName" style="margin-top: 10px;"></div>
+        </div>
+        <div id="validationDiv"></div>
+      </div>
+    </div>
+    </div>
+  </body>
+</html>

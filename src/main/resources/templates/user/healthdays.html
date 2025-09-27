@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	gridOptions2.api.setRowData();
+	
+
+	/*  $("#dueDateId").datepicker( {
+		format: "MM-dd",
+	
+		changeMonth: true,
+	    changeYear: false,
+	 
+	      
+		});  */
+		
+	 	$("#fromDateCalendar2").datetimepicker({
+			format : 'M-d',
+			closeOnDateSelect : true,
+			timepicker : false,
+			changeMonth: true,
+		    changeYear: false,
+		}).on("change", function() {
+			$('#dueDateId').val($(this).val());
+		})
+
+		$('#dueDateId').blur(function() {
+			$("#fromDateCalendar2").val($(this).val());
+		}) 
+		
+		agGrid.simpleHttpRequest({
+			url : "healthdays-view"
+			}).then(function(data) {
+				gridOptions2.api.setRowData(data);
+			});
+});
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	
+});
+
+function add(){
+	
+	document.getElementById("addData").style.cssText = "width:25%; position: absolute; right:-10px; overflow: hidden; height:auto; top:109px;";
+	document.getElementById("myGrid").style.width = "75%";
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+//	
+	//$("#myGrid").hide();
+	$("#add1").hide();
+	$("#hiddenId").val("")
+	$("#dueDateId").val("");
+	$("#description").val("");
+	$("#fileUpload").val("");
+	$("#fileUpload").empty();
+	$('#imgLoc').attr('src', '');
+//	alert($("#fileUpload").val());
+}
+ function editLiveStream(id) {
+	 add();
+	 document.getElementById("addData").style.cssText = "width:25%; position: absolute; right:-10px; overflow: hidden; height:auto; top:109px;";
+		document.getElementById("myGrid").style.width = "75%";
+	$("#tab11").show();
+	$("#add").show();
+	$("#demo").show();
+	$("#deletes").show();
+	$("#add1").hide();
+	agGrid.simpleHttpRequest({
+		url : 'healthdays-edit?id=' + id
+	}).then(
+			function(data) {
+				console.log(data)
+				
+				$("#hiddenId").val(data[0].hiddenId);
+				$("#dueDateId").val(data[0].dueDateId);
+				$("#description").val(data[0].description);
+                    var fileName=data[0].attachment;
+				
+				$('#imgLoc').attr('src', '');
+				if (fileName != null
+						&& fileName != "") {
+					$('#imgLoc').attr('src',
+							fileName);
+				} else {
+					$('#imgLoc').attr('src',
+							'../assets/images/noimage.jpg');
+				}
+				console.log($('#imgLoc').attr('src',
+						fileName));
+			
+			});
+
+} 
+
+	/* Function For Save
+
+	 */
+
+ 	function addDetails(data){
+	//	alert($("#fileUpload").val());
+		var uploadList = [];
+		var obj = {};
+		var datas = [];
+		obj.hiddenId = $("#hiddenId").val();
+		obj.dueDateId = $("#dueDateId").val();		
+		obj.description = $("#description").val();
+		obj.attachment = $("#fileUpload").val();
+		console.log(obj)
+
+		 			var validation = true;	
+					
+					if (validation) {
+						savedata(obj)
+					}
+		}
+	 
+	function savedata(obj) {
+		console.log("innnnn adddddddddddd---------"+JSON.stringify(obj))
+		$.ajax({				
+			type : "POST",
+			url : "healthdays-add",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response){
+			console.log(response);
+			if(response.code == "success"){
+				console.log(response.message);
+				
+			agGrid.simpleHttpRequest({
+				url : "healthdays-view"
+				}).then(function(data) {
+					gridOptions2.api.setRowData(data);
+				}); 
+			cancelEmp();
+			}
+			},error : function(data){
+			console.log(data);
+			}
+			})
+	}
+var columnDefs2 = [
+	/* {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, */
+	{
+		headerName : "Health Day ID",
+		field : "hiddenId",
+		width : 200,
+		hide :true
+		/* cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.hiddenId
+					+ '") href="javascript:void(0)">'
+					+ params.data.hiddenId + '</a>';
+		} */
+	}, {
+		headerName : "Date",
+		field : "dueDateId",
+		width : 290,
+		cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.hiddenId
+					+ '") href="javascript:void(0)">'
+					+ params.data.dueDateId + '</a>';
+		}
+	},{
+		headerName : "Attachment",
+		field : "attachment",
+		width : 295,
+		cellStyle : {
+			textAlign : 'center'
+		},
+		cellRenderer : function(params) {
+			
+			var dataimg = params.data.attachment;
+			if(params.data.createdBy == "false"){
+				
+			}else{
+				console.log("hyyy",dataimg)
+				var div = "";
+				div = div
+						+ " "
+						+ '<div class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top"  style="cursor:pointer" onclick=window.open("'
+						+ dataimg + '")  > </div>';
+				return div;
+			}
+			
+		}
+	},{
+		headerName : "Description",
+		field : "description",
+		width : 495,
+	},];
+
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	//rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function editView(id) {
+	window.open("/document/document/"+id, '_blank');
+}
+function cancelEmp(){
+	document.getElementById("addData").style.width = "0%"
+	document.getElementById("myGrid").style.width = "100%";
+	$('#uploadHidden_0').empty();
+	$('#imageName_0').empty();
+	$('#uploadedBillDiv_0').empty();
+	//$('#imgLoc').empty();
+	//$("#tab11").hide();
+	$("#myGrid").show();
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+	document.getElementById('imgLoc').src = '';
+}	
+
+/*
+image upload fn
+*/
+
+function saveFile() {
+
+	var uFile = $('#fileUpload')[0].files[0];
+	var fileName = $('#fileUpload').val();
+	var iURL = URL.createObjectURL(uFile);
+	var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'></a></div>";
+	$("#uploadedBillDiv_").html(LightImg);
+	var lastIndex = fileName.lastIndexOf("\\");
+	if (lastIndex >= 0) {
+		fileName = fileName.substring(lastIndex + 1);
+	}
+	console.log("iURL--------------",iURL);
+	var iURL = URL.createObjectURL(uFile);
+
+	$('#imgLoc').attr('src', '');
+	$('#imgLoc').attr('src', iURL);
+
+	var fileData = new FormData();
+	fileData.append('file', uFile);
+	fileData.append('path', 'none');
+
+	$.ajax({
+		type : "POST",
+		url : "healthdays-upload-file",
+		enctype : "multipart/form-data",
+		contentType : false,
+		data : fileData,
+		processData : false,
+		cache : false,
+		success : function(response) {
+			console.log(JSON.stringify(response));
+
+		},
+		error : function(e) {
+
+		}
+	});
+	console.log("LightImgLightImg,",LightImg);
+	/* LightImg = "";
+	$('#imgLoc').attr('src', ''); */
+	console.log("a----",$('#imgLoc').val());
+}
+
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							<div class="row">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+									<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+									<button id="add1" class="btn1" onclick="add()">NEW</button>
+								</div>
+							</div>
+							<div>
+						<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp">Health Days</div>
+										</div>
+									</div>
+								<div id="tab11">
+									
+									<div class="row" id="addData">									
+								<input type="hidden" id="hiddenId">
+									
+										
+
+						<div class="col-md-12">
+							<div class="form-group calendar_box">
+								<label>Date</label>
+								<!-- <input type = "text" id="dueDateId" class="form-control" placeholder="Date" 
+								readonly> -->
+								
+								  <input type="text"
+											id="dueDateId" class="form-control" placeholder="Date"
+											onblur="removeValid(event)"readonly>
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i> 
+							</div>
+						</div>
+
+
+						<div class="col-md-12">
+								<table id="docTbl" cellspacing="7" cellpadding="7">
+										<thead>
+											<tr class="tr_clone">
+												<th width="380">Attachment</th>
+											</tr>
+										</thead>
+										<tbody id="doctbodyData">
+
+											</div>
+
+											<td>
+													<div class="control-group position-r">
+													<label class="custom-file-upload" for="fileUpload"
+														id="uploadFor_0"> <i id="clickImg_0"
+														class="ti-plus"></i>
+														<div id="uploadedBillDiv_" align="center" class="uploadedBillCls"><div class="uploadicon position-l"></div></div>
+													</label>
+													<div class="controls">
+
+														<input type="file" id="fileUpload"
+															name="userImage" accept="image/*"
+															onchange="saveFile()" /><!-- <span><label
+												for="fileUpload"><i class="ti-files"
+													style="cursor: pointer;"></i> </label></span> -->
+
+													</div>
+												</div> 
+												<div class="form-group">															
+															<img th:src="${attachment}" id="imgLoc"
+																style="height: 50px; weight: 50px"></img>
+														</div>
+												<input type="hidden" id="uploadHidden_0"
+												class="uploadHidCls">
+												<div id="uploadedBillDiv_0" align="center"
+													class="uploadedBillCls"></div>
+												<div id="imageName_0" class="imageName"></div>
+												<div id="dltImage_0"></div>
+											</td>
+											
+
+
+
+										</tbody>
+									</table>
+									</div>		
+
+						<!-- <div class="col-md-12">
+									<div class="form-group">
+										<label>Image</label>
+										<div class="input-group"> 
+											<input type="text"
+												id="image" placeholder="Image"
+												class="form-control">
+										</div>
+									</div>
+								</div> -->
+								
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Description</label>
+										<div class="input-group"> 
+											<input type="text"
+												id="description" placeholder="Description"
+												class="form-control">
+										</div>
+									</div>
+								</div>
+	
+							
+							</div>
+						
+				</div>
+								<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+							</div>
+						
+					</div>
+					</div>
+			
+</body>
+</html>

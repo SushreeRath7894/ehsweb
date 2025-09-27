@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+	$("#fromDateCalendar2").datetimepicker({
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+	}).on("change", function() {
+		$('#startDate').val($(this).val());
+	})
+
+	$('#startDate').blur(function() {
+		$("#fromDateCalendar2").val($(this).val());
+	})
+		
+	$("#fromDateCalendar1").datetimepicker({
+	format : 'd-m-Y',
+	closeOnDateSelect : true,
+	timepicker : false,
+}).on("change", function() {
+	$('#endDate').val($(this).val());
+})
+
+$('#endDate').blur(function() {
+	$("#fromDateCalendar1").val($(this).val());
+})
+
+	
+
+//from time start
+		$("#fromTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		})
+		 
+		$("#fromTimeCalendarTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		}).on("change", function() {
+			$('#fromTime').val($(this).val());
+		})
+
+		$('#fromTime').blur(function() {
+			$("#fromTimeCalendarTime").val($(this).val());
+		}) 
+//from time end
+		//to time start
+		$("#toTimeCalendarTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		}).on("change", function() {
+			$('#toTime').val($(this).val());
+		})
+
+		$('#toTime').blur(function() {
+			$("#toTimeCalendarTime").val($(this).val());
+		})
+		$("#toTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		})
+		
+		//to time end
+		
+		agGrid.simpleHttpRequest({
+			url : "health-tips-view"
+			}).then(function(data) {
+				var len = data.length;
+				$('#totalCandidate').find('span').html(len);
+				gridOptions2.api.setRowData(data);
+			});
+});
+$(document).ready(function() {
+	$("#add1").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	
+});
+$(document).ready(function() {
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	 
+});
+
+function add(){
+	//alert($("#fileUpload").val());
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#add1").hide();
+	$("#healthTipId").val("")
+	$("#title").val("");
+	$("#description").val("");
+	$("#startDate").val("");
+	$("#endDate").val("");
+	$("#language").val("");
+	$("#attachment").val("");
+	$('#uploadHidden_0').val("");
+	$('#imageName_0').val("");
+	$('#uploadedBillDiv_0').val("");
+	$("#fileUpload").val("");
+	$("#fileUpload").empty();
+	$('#imgLoc').attr('src', '');
+}
+ function editLiveStream(id) {
+	 add();
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#tab11").show();
+	$("#submit").show();
+	$("#demo").show();
+	$("#deletes").show();
+	$("#add1").hide();
+	agGrid.simpleHttpRequest({
+		url : 'health-tips-edit?id=' + id
+	}).then(
+			function(data) {
+				console.log(data)
+				
+				$("#healthTipId").val(data[0].id);
+				$("#title").val(data[0].title);
+				$("#description").val(data[0].description)
+				$("#startDate").val(data[0].startDate);
+				$("#endDate").val(data[0].endDate);
+				$("#language").val(data[0].language);
+			//	$("#attachment").val(data[0].attachment);
+				var fileName=data[0].attachment;
+				
+				$('#imgLoc').attr('src', '');
+				if (fileName != null
+						&& fileName != "") {
+					$('#imgLoc').attr('src',
+							fileName);
+				} else {
+					$('#imgLoc').attr('src',
+							'../assets/images/noimage.jpg');
+				}
+				console.log($('#imgLoc').attr('src',
+						fileName));
+			});
+
+}
+ /*
+	image upload fn
+	*/
+	
+	function saveFile() {
+
+		var uFile = $('#fileUpload')[0].files[0];
+		var fileName = $('#fileUpload').val();
+		var iURL = URL.createObjectURL(uFile);
+		var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'></a></div>";
+		$("#uploadedBillDiv_").html(LightImg);
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		console.log("iURL--------------",iURL);
+		var iURL = URL.createObjectURL(uFile);
+
+		$('#imgLoc').attr('src', '');
+		$('#imgLoc').attr('src', iURL);
+
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+
+		$.ajax({
+			type : "POST",
+			url : "health-tips-upload-file",
+			enctype : "multipart/form-data",
+			contentType : false,
+			data : fileData,
+			processData : false,
+			cache : false,
+			success : function(response) {
+				console.log(JSON.stringify(response));
+
+			},
+			error : function(e) {
+
+			}
+		});
+		console.log("LightImgLightImg,",LightImg);
+		/* LightImg = "";
+		$('#imgLoc').attr('src', ''); */
+		console.log("a----",$('#imgLoc').val());
+	}
+	/* Function For Save
+
+	 */
+
+ 	function addDetails(data){
+		//alert($("#fileUpload").val());
+		var uploadList = [];
+		var obj = {};
+		var datas = [];
+		obj.id = $("#healthTipId").val();
+		obj.title = $("#title").val();		
+		obj.description = $("#description").val();
+		obj.startDate = $("#startDate").val();	
+		obj.endDate = $("#endDate").val();	
+		obj.language = $("#language").val();	
+		obj.attachment = $("#fileUpload").val();
+		console.log(obj)
+
+		 			var validation = true;	
+					
+					if (validation) {
+						savedata(obj)
+					}
+		}
+	 
+	function savedata(obj) {
+		console.log("innnnn adddddddddddd---------"+JSON.stringify(obj))
+		$.ajax({				
+			type : "POST",
+			url : "health-tips-add",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response){
+			console.log(response);
+			if(response.code == "success"){
+				console.log(response.message);
+			$("#myGrid").show();
+			$("#tab11").hide();
+			$("#deletes").hide();
+			$("#add").hide();
+			$("#add1").show();
+			agGrid.simpleHttpRequest({
+				url : "health-tips-view"
+				}).then(function(data) {
+					var len = data.length;
+					$('#totalCandidate').find('span').html(len);
+					gridOptions2.api.setRowData(data);
+				});
+			}
+			},error : function(data){
+			console.log(data);
+			}
+			})
+	}
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Health Tips ID",
+		field : "id",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.id
+					+ '") href="javascript:void(0)">'
+					+ params.data.id + '</a>';
+		}
+	}, {
+		headerName : "Title",
+		field : "title",
+		width : 200,
+	}, {
+		headerName : "Description",
+		field : "description",
+		width : 200,
+	},  {
+		headerName : 'Start Date',
+		field : "startDate",
+		width : 200,
+	}, {
+		headerName : "End Date",
+		field : "endDate",
+		width : 200,
+	},
+	 {
+		headerName : "Language",
+		field : "language",
+		width : 200,
+	},{
+		headerName : "Attachment",
+		field : "attachment",
+		width : 200,
+		cellRenderer : function(params) {
+			var dataimg = params.data.attachment.split(",");
+			var div = "";
+			for(var i = 0; i < dataimg.length; i++) {
+				var ext = dataimg[i].split(".");
+				if(ext[1] == "pdf") {
+					div = div+" "+'<div class ="fa fa-file-pdf-o"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=window.open("'
+					+ params.data.attachment + '")  > </div>';
+				} else {
+					div = div+" "+'<div class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=window.open("'
+					+ params.data.attachment + '")  > </div>';
+				}
+				
+			}
+			return div;
+	
+		}
+	},];
+	
+	function editView(id) {
+		window.open("/document/document/"+id, '_blank');
+	}
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function viewLiveStream(url){
+	window.open(url, '_blank');
+}
+
+function cancelEmp(){
+
+	$('#uploadHidden_0').empty();
+	$('#imageName_0').empty();
+	$('#uploadedBillDiv_0').empty();
+	//$('#imgLoc').empty();
+	$("#tab11").hide();
+	$("#myGrid").show();
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+	document.getElementById('imgLoc').src = '';
+}	
+
+function checkNum(fieldId) {
+	var tempVal = $("#" + fieldId).val().replace(/[^0-9.]/g, '');
+	$("#" + fieldId).val(tempVal);
+}
+
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12 padding_5">
+			<div class="row">
+				<div class="col-md-5 buttonsec btn-hs"></div>
+				<div class="col-md-7 buttonsec btn-hs">
+					<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+					<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+					<button id="add1" class="btn1" onclick="add()">NEW</button>
+				</div>
+			</div>
+			<div>
+				<div class="row">
+
+					<div class="col-md-6  btn-hs">
+						<div class="font-design" id="totalEmp">Health Tips</div>
+					</div>
+				</div>
+				<div id="tab11">
+
+					<div class="row" id="addData">
+						<input type="hidden" id="healthTipId">
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Title</label> <input type="text" name="title" value=""
+									placeholder="Health Tip Title" class="form-control" id="title">
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Description</label>
+								<div class="input-group">
+									<input type="text" id="description" placeholder="Description"
+										class="form-control">
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+
+								<label>Start Date</label> <input type="text" id="startDate"
+									class="form-control" placeholder="Start Date"
+									onblur="removeValid(event)"
+									th:attr="onkeyup=|formatDate('startDate','${session.DATEFORMAT_JS}')|" readonly> <i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+
+								<label>Live-Stream End Date</label> <input type="text"
+									id="endDate" class="form-control" placeholder="End Date"
+									onblur="removeValid(event)"
+									th:attr="onkeyup=|formatDate('endDate','${session.DATEFORMAT_JS}')|"
+									readonly> <i class="ti-calendar picker_calendar"
+									id="fromDateCalendar1"></i>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+
+								<label>Language</label>
+								<div class="select" id="">
+									<select id="language" onblur="removeValid(event)">
+										<option value="">Select</option>
+										<option value="1">English</option>
+										<option value="2">Hindi</option>
+										<option value="3">Marathi</option>
+									</select>
+								</div>
+								<!-- <div class="input-group"> 
+											<input type="text"
+												id="description" placeholder="Description"
+												class="form-control">
+										</div> -->
+							</div>
+						</div>
+						<div class="col-md-6">
+							<table id="docTbl" cellspacing="7" cellpadding="7">
+								<thead>
+									<tr class="tr_clone">
+										<th width="380">Attachment</th>
+
+
+									</tr>
+								</thead>
+								<tbody id="doctbodyData">
+
+									</div>
+
+									<td>
+										<div class="control-group position-r">
+											<label class="custom-file-upload" for="fileUpload"
+												id="uploadFor_0"> <i id="clickImg_0" class="ti-plus"></i>
+												<div id="uploadedBillDiv_" align="center"
+													class="uploadedBillCls">
+													<div class="uploadicon position-l"></div>
+												</div>
+											</label>
+											<div class="controls">
+
+												<input type="file" id="fileUpload" name="userImage"
+													accept="image/*" onchange="saveFile()" />
+												<!-- <span><label
+												for="fileUpload"><i class="ti-files"
+													style="cursor: pointer;"></i> </label></span> -->
+
+											</div>
+										</div>
+										<div class="form-group">
+											<img th:src="${attachment}" id="imgLoc"
+												style="height: 50px; weight: 50px"></img>
+										</div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">
+										<div id="uploadedBillDiv_0" align="center"
+											class="uploadedBillCls"></div>
+										<div id="imageName_0" class="imageName"></div>
+										<div id="dltImage_0"></div>
+									</td>
+
+
+
+
+								</tbody>
+							</table>
+						</div>
+
+					</div>
+
+				</div>
+				<div id="myGrid" style="width: 100%; height: 500px;"
+					class="ag-theme-alpine"></div>
+			</div>
+
+		</div>
+	</div>
+
+</body>
+</html>

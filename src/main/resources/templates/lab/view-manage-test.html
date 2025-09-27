@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").show();
+	$("#add").show();
+});
+
+
+	
+
+$(document).ready(function() {
+	$("#showTab").show();
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+	 agGrid.simpleHttpRequest({
+			url : "view-manage-test-packagelist"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions2.api.setRowData(data);
+		}); 
+	 
+	 
+});
+
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Package Id",
+		field : "packageId",
+		hidden:true
+	},
+	 {
+		headerName : "Package Name",
+		field : "groupName"
+	},  {
+		headerName : 'Package Price',
+		field : "packagePrice"
+	}, {
+		headerName : "Package Discount",
+		field : "testDiscounts"
+	}];
+	
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+	onSelectionChanged : saveLabManage1
+
+};
+
+function saveLabManage1(){
+	var selectedRows = gridOptions2.api.getSelectedRows();
+		 listItem=[];
+
+		if(selectedRows.length>0){
+			for (var i = 0; i < selectedRows.length; i++) {
+				item1 = {};
+				item1.testId = $("#testId").val();
+				item1.testId = $("#testDiscounts").val();
+				item1.testId = $("#packageId").val();
+				item1.testId = $("#packagePrice").val();
+				item1.packagelist = $("#packagelist").val();
+				item1.testName =  $("#testName").val();
+				item1.testPrice = $("#testPrice").val();
+				item1.testDiscount =  $("#testDiscount").val(); 
+				item1.testDiscounts = selectedRows[i].testDiscounts;
+				item1.packageId = selectedRows[i].packageId;
+				item1.packagePrice = selectedRows[i].packagePrice;
+				listItem.push(item1)
+				console.log(listItem)
+				console.log(item1)
+			}
+		}else{
+			item1 = {};
+			item1.testId = $("#testId").val();
+			
+			item1.packagelist = $("#packagelist").val();
+			item1.testName =  $("#testName").val();
+			item1.testPrice = $("#testPrice").val();
+			item1.testDiscount =  $("#testDiscount").val(); 
+			item1.testId = null;
+			listItem.push(item1)
+			console.log(listItem)
+		}
+	
+			
+		console.log(listItem)
+	}
+		function addLabTestDetails(){
+			$.ajax({
+				type : "POST",
+				url : "view-manage-test-add",
+				dataType : "json",
+				contentType : "application/json",
+				data : JSON.stringify(listItem),
+				success : function(response) {
+				if (response.message == "Success") {
+				console.log(response)
+				}
+				},
+				error : function(response) {
+				console.log(response);
+				}
+				})
+			}
+			function getTestNameList() {
+				var packagelist = $("#packagelist").val();
+			
+				if (packagelist) {
+					$("#testName").empty();
+					var option = $("<option></option>");
+					$(option).val(null);
+					$(option).html("-- Select Test Name --");
+					$("#testName").append(option);
+					$.ajax({
+						type : 'GET',
+						url : 'view-manage-test-name?packagelist=' + packagelist,
+						contentType : false,
+						success : function(response) {
+							if (response.message == "success") {
+								$("#testName").empty();
+								var option = $("<option>--Select Test Name --</option>");
+								$(option).val(null);
+								$(option).html("-- Select Test Name --");
+								$("#testName").append(option);
+								for (var i = 0; i < response.body.length; i++) {
+									var option = $("<option></option>");
+									$(option).val(response.body[i].id);
+									$(option).html(response.body[i].name);
+									$(option).attr("code", response.body[i].code);
+									$("#testName").append(option);
+								}
+							}
+						},
+						error : function(e) {
+							alert("error");
+						}
+					});
+				} else {
+					$("#testName").empty();
+					var option = $("<option></option>");
+					$(option).val(null);
+					$(option).html("-- Select Test Name --");
+					$("#testName").append(option);
+				}
+			}
+
+		function openNav() {
+			$('#packageName').val("");
+			$('#pckgPrice').val("");
+			$('#packageDiscount').val("");
+			
+			document.getElementById("mySidenav").style.cssText = "width: 250px; position: absolute; right:-30px; overflow: hidden; height:auto; top:100px;";
+		
+			document.getElementById("main_content").style.width = "80%";
+		}
+		
+		function closeNav() {
+			
+			document.getElementById("mySidenav").style.width = "0";
+			document.getElementById("main_content").style.width = "100%";
+		}
+
+		function savePackage() {
+			var data = {};
+			data.packageId=$("#pckgId").val();
+			data.testName=$("#packageName").val();
+			data.packagePrice=$("#pckgPrice").val();
+			data.testDiscount=$("#packageDiscount").val();	
+			$.ajax({				
+				type : "POST",
+				url : "view-manage-test-package-add",
+				contentType : "application/json",
+				data : JSON.stringify(data),
+				success : function(response){
+				console.log(response);
+				if(response.message == "Success"){
+					 agGrid.simpleHttpRequest({
+							url : "view-manage-test-packagelist"
+						}).then(function(data) {
+							var len = data.length;
+							$('#totalCandidate').find('span').html(len);
+							gridOptions2.api.setRowData(data);
+						}); 
+					closeNav()
+				}
+				},error : function(data){
+				console.log(data);
+				}
+				})
+		}
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							<div class="row" id="showTab">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add" class="btn1" onclick="addLabTestDetails()">SAVE</button>
+									<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+									 <input type="hidden" id="pckgId">
+								</div>
+							</div>
+							<div>
+<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp"></div>
+										</div>
+									</div>
+									<div class="row" id="addData">									
+								<input type="hidden" id="testId">
+									
+										<div class="col-md-6">
+										
+											<div class="form-group">
+											<label>Group Name</label>
+											<div class="select">
+												<select id="packagelist"
+													onchange="getTestNameList();"
+													class="form-control">
+													<option value="">-- Group Name --</option>
+													<option th:each="c,iter:${packageList}" th:value="${c.key}"
+														th:text="${c.name}" th:attr="code=${c.code}"></option>
+												</select>
+											</div>
+										</div>
+										</div>
+							
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Test Name</label> <div class="form-group">
+											<div class="select">
+												<select id="testName" class="form-control">
+													<option value="">-- Select Test Name --</option>
+													
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Test Price</label> <input type="text"
+											id="testPrice" placeholder="Third Party Administrator"
+											class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Test Discount</label> <input type="text" id="testDiscount"
+											placeholder="Policy No" class="form-control">
+									</div>
+								</div>
+									</div>
+									
+									<div class="row">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add1" class="btn1" onclick="openNav()">NEW</button>
+								</div>
+							</div>
+				<div id="myGrid" style="width: 100%; height: 300px;"
+					class="ag-theme-alpine"></div>
+			</div>
+						<div id="mySidenav" class="sidenav">
+							<div class="slidebox">
+								<div class="row">
+									<div class="col-md-9">
+										<div class="edit">Package</div>
+									</div>
+									<div class="col-md-3">
+										<div class="arrow">
+											<a href="javascript:void(0)" class="closebtn"
+												onclick="closeNav()"><i class="ti-arrow-right"></i></a>
+										</div>
+									</div>
+
+									<div class="chartbtnsec1">
+										<div align="right">
+											<button class="btn4" onclick="closeNav()">CANCEL</button>
+											<button class="btn1" onclick="savePackage()">SAVE</button>
+										
+										</div>
+									</div>
+
+
+									<div class="col-md-12">
+										<div class="form-group">
+											<label>Package Name</label> <input type="text"
+												class="form-control transparenttxtbox" placeholder="Name"
+												id="packageName" >
+										</div>
+									</div>
+									<div class="col-md-12">
+										<div class="form-group">
+											<label>Package Price</label> <input type="text"
+												class="form-control transparenttxtbox"
+											id="pckgPrice">
+										</div>
+									</div>
+
+									<div class="col-md-12">
+										<div class="form-group">
+											<label>Package Discount</label> <input type="text"
+												class="form-control transparenttxtbox"
+												id="packageDiscount">
+										</div>
+									</div>
+
+
+								</div>
+
+							</div>
+						</div>	
+					</div>
+					</div>
+			
+</body>
+</html>

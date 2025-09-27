@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title th:text="${countryList[0].key}"></title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<style type="text/css">
+body {
+	background: #FFF;
+	color: #333;
+	font-family: Poppins, sans-serif !important;
+}
+
+.maincontentsec
+	{
+		width: 850px;
+		margin:40px auto;
+		padding: 10px 30px;
+		border:2px solid #2c68b3;
+		height: auto;
+		min-height: 100vh;
+		position: relative;
+	}
+.content {
+	padding-bottom: 120px;
+}
+
+p {
+	text-align : left;
+	font-size : 18px;
+	
+}
+
+h1 {
+	font-size : 30px;
+	color: #2c68b3;
+}
+
+a{
+	line-break: anywhere;
+}
+</style>
+</head>
+<body>
+	<div class="maincontentsec">
+		<div class="content" th:utext="${countryList[0].name}"></div>
+		<div align="center">
+			<img src="../assets/images/logo_ehs_govt_scheme.png" height="100"
+				width="267" style="position: absolute; bottom: 10px; left:50%; margin-left: -133.5px;">
+		</div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.mt-14{
+    margin-top: 14px;
+    }
+.top-sec {
+    box-shadow:0 1px 6px 0 rgb(25 27 30 / 20%);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+    </style>
+    
+<script>
+$(document).ready(function() {
+	
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+	
+	 agGrid.simpleHttpRequest({
+			url : "mackfocs-view-through-ajax"
+		}).then(function(data) {
+			 var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions.api.setRowData(data);
+		});  
+	  
+	 gridOptions.api.setRowData();
+	$('#myGrid').show();
+	$('#addData').hide();
+	
+	$("#fromDateCalendar").datetimepicker({
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+		scrollMonth : false
+	}).on("change", function() {
+		$('#fromDate').val($(this).val());
+	})
+
+	$('#fromDate').blur(function() {
+		$("#fromDateCalendar").val($(this).val());
+	})
+	
+	$("#fromDateCalendar1").datetimepicker({
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+		scrollMonth : false
+	}).on("change", function() {
+		$('#toDate').val($(this).val());
+	})
+
+	$('#toDate').blur(function() {
+		$("#fromDateCalendar1").val($(this).val());
+	})
+
+	});
+const columnDefs = [
+
+	 {
+
+		headerName : 'Scheme Name',
+		field : "schemeName",
+	
+		cellRenderer : function(params) {
+			return '<a onclick=editScheme("'
+					+ params.data.schemeId
+					+ '") href="javascript:void(0)">'
+					+ params.data.schemeName + '</a>';
+		}
+	}, {
+
+		headerName : 'Scheme Type',
+		field : "schemeType"
+	}, {
+
+		headerName : 'From Date',
+		field : "fromDate"
+	}, {
+
+		headerName : 'To Date',
+		field : "toDate"
+	}, {
+
+		headerName : 'Price',
+		field : "price"
+	}, {
+
+		headerName : 'Discount Price',
+		field : "discountPrice"
+	}, {
+
+		headerName : 'Coupon Code',
+		field : "couponcode"
+	},{
+			headerName : 'Status',
+			field : "status",
+			
+			cellStyle : {
+				textAlign : 'center'
+			},
+				 
+		
+	} ];
+
+const gridOptions = {
+columnDefs : columnDefs,
+defaultColDef : {
+	rowSelection : 'single',
+	groupSelectsChildren : true,
+	suppressRowClickSelection : true,
+	suppressAggFuncInHeader : true,
+	rowHeight:40,
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 295,
+	height : 10
+},
+
+
+};
+function Cancel() {
+	$('#new').show();
+	$('#addData').hide();
+	$('#myGrid').show();
+	$('#totalReq').show();
+	$("#schemeId").val("");
+	$("#schemeName").val("");
+    $("#schemeType").val("");
+    $("#fromDate").val("");
+	$("#toDate").val("");
+	$("#price").val("");
+	$("#discountPrice").val("");
+	$("#couponcode").val("");
+	$("#status").val("");
+	$("#address").val("");
+	$("#countrySid").val("");
+	$("#stateSid").val("");
+	$("#distId").val("");
+	$("#pin").val("");
+	$("#location").val("");
+}
+function addNewData(){
+	$('#new').hide();
+	$('#addData').show();
+	$('#myGrid').hide();
+	$('#totalReq').hide();
+}
+
+//get State list on change of Country Edit
+function getStateList() {
+	var country = $("#countrySid").val();
+
+	if (country) {
+
+		$("#stateSid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#stateSid").append(option);
+		$.ajax({
+			type : 'GET',
+			url : 'mackfocs-getStateList?country=' + country,
+			contentType : false,
+			success : function(response) {
+				if (response.message == "success") {
+					$("#stateSid").empty();
+					var option = $("<option>--Select--</option>");
+					$(option).val(null);
+					$(option).html("--Select--");
+					$("#stateSid").append(option);
+					for (var i = 0; i < response.body.length; i++) {
+						var option = $("<option></option>");
+						$(option).val(response.body[i].key);
+						$(option).html(response.body[i].name);
+						$(option).attr("code", response.body[i].code);
+						$("#stateSid").append(option);
+					}
+				}
+			},
+			error : function(e) {
+				console.log("error");
+			}
+		});
+	} else {
+		$("#stateSid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#stateSid").append(option);
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$("#citySid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#citySid").append(option);
+
+	}
+
+}
+
+function getStateListtEdit(con, st) {
+	
+	var country = con;
+
+	if (country) {
+
+		$("#stateSid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#stateSid").append(option);
+		$.ajax({
+			type : 'GET',
+			url : 'mackfocs-getStateList?country=' + country,
+			contentType : false,
+			success : function(response) {
+				if (response.message == "success") {
+					$("#stateSid").empty();
+					var option = $("<option>--Select--</option>");
+					$(option).val(null);
+					$(option).html("--Select--");
+					$("#stateSid").append(option);
+					for (var i = 0; i < response.body.length; i++) {
+						var option = $("<option></option>");
+						$(option).val(response.body[i].key);
+						$(option).html(response.body[i].name);
+						$(option).attr("code", response.body[i].code);
+						$("#stateSid").append(option);
+					}
+					$("#stateSid").val(st);
+				}
+			},
+			error : function(e) {
+				console.log("error");
+			}
+		});
+	} else {
+		$("#stateSid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#stateSid").append(option);
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$("#citySid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#citySid").append(option);
+
+	}
+
+}
+
+//get Dist list on change of Country Edit
+ function getDistList() {
+	var state = $("#stateSid").val();
+	if (state) {
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$.ajax({
+			type : 'GET',
+			url : 'mackfocs-getDistList?state=' + state,
+			contentType : false,
+			success : function(response) {
+				if (response.message == "success") {
+
+					$("#distId").empty();
+					var option = $("<option>--Select--</option>");
+					$(option).val(null);
+					$(option).html("--Select--");
+					$("#distId").append(option);
+					for (var i = 0; i < response.body.length; i++) {
+						var option = $("<option></option>");
+						$(option).val(response.body[i].key);
+						$(option).html(response.body[i].name);
+						$(option).attr("code", response.body[i].code);
+						$("#distId").append(option);
+					}
+				}
+			},
+			error : function(e) {
+				console.log("error");
+			}
+		});
+	} else {
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$("#citySid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#citySid").append(option);
+	}
+}
+function getdistListtEdit(st, dt) {
+	var state = st;
+
+	if (state) {
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$.ajax({
+			type : 'GET',
+			url : 'mackfocs-getDistList?state=' + state,
+			contentType : false,
+			success : function(response) {
+				if (response.message == "success") {
+
+					$("#distId").empty();
+					var option = $("<option>--Select--</option>");
+					$(option).val(null);
+					$(option).html("--Select--");
+					$("#distId").append(option);
+					for (var i = 0; i < response.body.length; i++) {
+						var option = $("<option></option>");
+						$(option).val(response.body[i].key);
+						$(option).html(response.body[i].name);
+						$(option).attr("code", response.body[i].code);
+						$("#distId").append(option);
+					}
+					$("#distId").val(dt);
+				}
+			},
+			error : function(e) {
+				console.log("error");
+			}
+		});
+	} else {
+		$("#distId").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#distId").append(option);
+		$("#citySid").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("--Select--");
+		$("#citySid").append(option);
+	}
+}
+
+//save status 
+function addDetails() {
+	var data = {};
+	var validation =true;
+	
+	data.schemeId = $("#schemeId").val();
+	 data.schemeName = $("#schemeName").val();
+		data.schemeType = $("#schemeType").val();
+		data.fromDate = $("#fromDate").val();
+		data.toDate = $("#toDate").val();
+		data.price = $("#price").val();
+		data.discountPrice = $("#discountPrice").val();
+		data.couponcode = $("#couponcode").val();
+		data.status = $("#status").val();
+		data.country = $("#countrySid").val();
+		data.state = $("#stateSid").val();
+		data.dist = $("#distId").val();
+		data.address = $("#address").val();
+		data.pin = $("#pin").val();
+		data.location = $("#location").val();
+		console.log(data)
+		
+		if (data.schemeName == null || data.schemeName == "") {
+			validation = validationUpdated("Scheme Namee  Required", "schemeName");
+		}
+		if (data.schemeType == null || data.schemeType == "") {
+			validation = validationUpdated("Scheme Type  Required", "schemeType");
+		}
+		if (data.fromDate == null || data.fromDate == "") {
+			validation = validationUpdated("From Date  Required", "fromDate");
+		}
+		if (data.toDate == null || data.toDate == "") {
+			validation = validationUpdated("To Date   Required", "toDate");
+		}
+		if (data.price == null || data.price == "") {
+			validation = validationUpdated("Price  Required", "price");
+		}
+		if (data.discountPrice == null || data.discountPrice == "") {
+			validation = validationUpdated("Discount Price Required", "discountPrice");
+		}
+		if (data.couponcode == null || data.couponcode == "") {
+				validation = validationUpdated("Coupon Code Required", "couponcode");
+		}
+		if (data.status == null || data.status == "") {
+			validation = validationUpdated("Status Required", "status");
+	    }
+		if (data.country == null || data.country == "") {
+			validation = validationUpdated("Country Required", "countrySid");
+	    }
+		if (data.state == null || data.state == "") {
+			validation = validationUpdated("State Required", "stateSid");
+	    }
+		if (data.dist == null || data.dist == "") {
+			validation = validationUpdated("Dist Required", "distId");
+	    }
+		if (data.address == null || data.address == "") {
+			validation = validationUpdated("Address Required", "address");
+	    }
+		if (data.pin == null || data.pin == "") {
+			validation = validationUpdated("Pin Required", "pin");
+	    }
+		/* if (data.location == null || data.location == "") {
+			validation = validationUpdated("Location Required", "location");
+	    }
+		 */
+		
+		if(validation){
+			$.ajax({
+				type : "POST",
+				url : "mackfocs-addData",
+				dataType : "json",
+				contentType : "application/json",
+				data : JSON.stringify(data),
+				success : function(response) {
+					if (response.message == "Success") {
+						
+						console.log(response)
+						
+						 agGrid.simpleHttpRequest({
+			url : "mackfocs-view-through-ajax"
+				}).then(function(data) {
+			 		var len = data.length;
+					$('#totalReq').find('span').html(len); 
+					gridOptions.api.setRowData(data);
+				});
+
+						Cancel();
+					}
+				},
+				error : function(response) {
+					console.log(response);
+				}
+  			})
+   }	
+}
+		
+
+function editScheme(schemeId){
+	$("#new").hide();
+	$("#addData").show();
+	$("#myGrid").hide();
+	$("#totalReq").hide();
+	$.ajax({
+		type : "GET",
+		url : "mackfocs-organization-edit?schemeId=" + schemeId,
+		success : function(response) {
+			if (response.message == "Success") {
+				$("#schemeId").val(response.body.schemeId);
+				$("#schemeName").val(response.body.schemeName);
+			    $("#schemeType").val(response.body.schemeType);
+			    $("#fromDate").val(response.body.fromDate);
+				$("#toDate").val(response.body.toDate);
+				$("#price").val(response.body.price);
+				$("#discountPrice").val(response.body.discountPrice);
+				$("#couponcode").val(response.body.couponcode);
+				$("#status").val(response.body.status);
+				$("#address").val(response.body.address);
+				$("#countrySid").val(response.body.country);
+				$("#stateSid").val(response.body.state);
+				$("#distId").val(response.body.dist);
+				$("#pin").val(response.body.pin);
+				$("#location").val(response.body.location);
+				var con = response.body.country;
+				var st =response.body.state;
+				getStateListtEdit(con,st);
+				
+				var dt =response.body.dist;
+				getdistListtEdit(st,dt);
+			
+			}
+		}
+	});
+	
+}
+
+function getFromPostalAPI() {
+	
+	var pin = $("#pin").val();
+	
+	$.getJSON("https://api.postalpincode.in/pincode/"+pin,
+			function(data) {
+		console.log(data)
+		$("#location").val("");
+		if(data[0].Status == "Success") {
+			var loc = data[0].PostOffice[0].Name+", "+data[0].PostOffice[0].Division;
+			$("#location").val(loc);
+		} else {
+			alert("Please Enter Valid Pincode")
+		}
+			    //doSomethingWith(data); 
+			}); 
+	
+
+}
+</script>
+ </head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="panel-body">
+								<div class="row" id="main_content">
+									<div class="col-md-12">
+										<div class="row">
+                       					 <div class="col-md-9">
+												<div class="font-design" id="totalReq">
+													Mafocs List (<span></span>)
+												</div>
+											</div>
+									 <div class ="col-md-3">
+										<button  id="new" onclick="addNewData()" class="btn1" >ADD NEW </button></div>
+									 
+										</div>
+										<div id="myGrid" style="width: 100%; height: 500px;"
+											class="ag-theme-alpine"></div>
+									</div>
+								</div>
+						<div class="row" id="addData">
+								
+								<div class="col-md-12">
+								
+									<button id="add" class="btn1" onclick="addDetails()">Save</button>
+									<button id="cancel" class="btn4" onclick="Cancel()">Cancel</button>
+								</div>
+							<div class="col-md-12">
+							<div class="top-sec">
+				<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Address:</label> <textarea id ="address"
+							class="form-control" onblur="removeValid(event)"></textarea>
+					</div>
+				</div>
+				
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Country:</label>
+						<div class="select">
+							<select id="countrySid" onchange="getStateList();" onblur="removeValid(event)">
+								<option value="">--Select--</option>
+						 <option th:each="c,iter:${countryList}" th:value="${c.key}"
+									th:text="${c.name}" th:attr="code=${c.code}"></option> 
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>State:</label>
+						<div class="select">
+							<select id="stateSid" onchange="getDistList();" onblur="removeValid(event)">
+								<option value="">--Select--</option>
+								<option th:each="c,iter:${stateList}" th:value="${c.key}"
+									th:text="${c.name}" th:attr="code=${c.code}"></option> 
+							</select>
+						</div>
+						<input type ="hidden" id ="schemeId">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>District:</label>
+						<div class="select">
+							<select class="" id="distId" onblur="removeValid(event)">
+								<option value="">--Select--</option>
+								 <option th:each="c,iter:${distList}" th:value="${c.key}"
+									th:text="${c.name}"></option> 
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+						<div class="form-group">
+
+							<label>Pin:</label> <input type="text" 
+								class="form-control" id="pin" onblur="getFromPostalAPI(); removeValid(event);">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+
+							<label>Location:</label> <input type="text" 
+								class="form-control" id="location" onblur="removeValid(event)"
+								style="border: none !important;" disabled="disabled">
+						</div>
+					</div>
+				</div>			
+				</div>
+				</div>
+				<div class="col-md-12">
+               	<div class="top-sec">
+				<div class="row">
+					<div class="col-md-6">
+						<div class="form-group">
+
+							<label>Scheme Name :</label> <input type="text" 
+								class="form-control" id="schemeName" 
+								onblur="removeValid(event)">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Scheme Type :</label> <input type="text" 
+								class="form-control" id="schemeType" 
+								onblur="removeValid(event)">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>From Date:</label>
+							<input type="text" id="fromDate"
+								class="form-control" 
+								onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('fromDate','${session.DATEFORMAT_JS}')|"
+								disabled="disabled"> <i
+								class="ti-calendar picker_calendar" id="fromDateCalendar"></i>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>To Date:</label> 
+							<input type="text" id="toDate"
+								class="form-control" 
+								onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('toDate','${session.DATEFORMAT_JS}')|"
+								disabled="disabled"> <i
+								class="ti-calendar picker_calendar" id="fromDateCalendar1"></i>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Price :</label> <input type="text"  id="price"
+								class="form-control" 
+								onblur="removeValid(event)">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Discount Price :</label> <input type="text" 
+								class="form-control" id="discountPrice"
+								onblur="removeValid(event)">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Coupon Code :</label> <input type="text" 
+								class="form-control mt-14" id="couponcode"
+								onblur="removeValid(event)">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Status:</label>
+						<div class="select">
+							<select id="status"
+								onblur="removeValid(event)">
+								<option value="">--Status--</option>
+								<option value="1">Active</option>
+								<option value="0">In-Active</option>
+							</select>
+						</div>
+					</div>
+					</div>
+
+				</div>
+				</div>
+				</div>
+			</div>
+			</div>
+
+		</div>
+</body>
+</html>

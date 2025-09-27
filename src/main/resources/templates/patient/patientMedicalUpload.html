@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+.databasebox {
+	width: 100%;
+	/* box-shadow: 2px 3px 3px #d7d7d7; */
+	background: #fff;
+	background-image: url("../assets/eHealth/images/folder1.png");
+	background-repeat: no-repeat;
+	background-size: contain;
+	height: 245px;
+	display: block;
+	margin-bottom: 0px;
+	color: #81aedf;
+	font-size: 18px;
+	padding: 97px 20px;
+	font-weight: 500;
+	text-align: center;
+	cursor: pointer;
+	background-position: center;
+}
+
+.databasebox img {
+	height: 50px;
+}
+
+.fa {
+	display: inline-block;
+	font: normal normal normal 14px/1 FontAwesome;
+	font-size: inherit;
+	text-rendering: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.padding_0 {
+	padding: 0px;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+	/*
+	 * hide show for medication
+	 */
+	function documentView() {
+
+		/* 	 $("#medId").val(1);
+		 $("#documentView").show();
+		 $("#folderView").hide(); */
+		var medicationId = $("#medId").val();
+		$
+				.ajax({
+					type : "GET",
+					url : "view-patient-medical-data-upload-viewDetails?type="
+							+ medicationId,
+					success : function(response) {
+						$("#doctbodyData").empty();
+						if (response.message == "Success") {
+							var documentList = response.body[0].documentList;
+							if (documentList != null && documentList != "") {
+								$("#editBtn").show();
+								$("#addAttchmentBtn1").show();
+								$("#addAttchmentBtn").hide();
+								$("#save").hide();
+
+								for (var i = 0; i < documentList.length; i++) {
+
+									var tbl = '<tr>'
+											+ '<td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+											+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option>  </select> </div></td>'
+											+ '<td><div class="form-group"> <input type="text" style="border: none !important;"disabled="disabled" value="'
+											+ documentList[i].documnentName
+											+ '" class="form-control docNoclss" id="docnoid_0'
+											+ i
+											+ '" > </div></td>'
+											+ '<td><div class="control-group position-r"></label>'
+											+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_'
+											+ i
+											+ '"name="userImage" onchange="saveMultiFile(event)" /> </div>'
+											+ '</div> <input type="hidden" id="uploadHidden_'+i+'" value="'+documentList[i].fileName+'" class="uploadHidCls">'
+											+ '<div class="uploadicon position-l">'
+											+ documentList[i].action
+											+ '</div></div>'
+											+ '<div id="imageName_'+i+'" class="imageName">'
+											+ documentList[i].fileName
+											+ '</div>'
+											+ '<input type="hidden" id="editId_'+i+'" value="'+ documentList[i].noticeId+'">'
+											//+ '<div id="dltImage_'+i+'" class="custom-file-delete"><i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i></div> </td>'
+											+ '</tr>';
+									$("#doctbodyData").append(tbl);
+								}
+							} else {
+								$("#editBtn").hide();
+								$("#addAttchmentBtn").show();
+								$("#addAttchmentBtn1").hide();
+								$("#save").show();
+								var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+										+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+										+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+										+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <a style="color:#FFF!important;" class="btn btn-primary"><i class="ti-plus" id="clickImg_0"></i>Add</a></label>'
+										+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+										+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0"></div><input type="hidden" id="editId_0></td>'
+										+ '</tr>';
+								$("#doctbodyData").append(tbl);
+							}
+
+						} else {
+							$("#editBtn").hide();
+							$("#addAttchmentBtn").show();
+							$("#addAttchmentBtn1").hide();
+							$("#save").show();
+							var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+									+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+									+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+									+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <a style="color:#FFF!important;" class="btn btn-primary"><i class="ti-plus" id="clickImg_0"></i>Add</a> </label>'
+									+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+									+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0"></div><input type="hidden" id="editId_0></td>'
+									+ '</tr>';
+							$("#doctbodyData").append(tbl);
+						}
+
+					}
+
+				});
+
+	}
+	function editDoc() {
+
+		$("#documentView").show();
+		$("#folderView").hide();
+		$("#editBtn").hide();
+		$("#addAttchmentBtn").show();
+		$("#addAttchmentBtn1").hide();
+		$("#save").show();
+		var medicationId = $("#medId").val();
+		//alert(medicationId)
+		$
+				.ajax({
+					type : "GET",
+					url : "view-patient-medical-data-upload-viewDetails?type="
+							+ medicationId,
+					success : function(response) {
+						$("#doctbodyData").empty();
+						var documentList = response.body[0].documentList;
+						if (documentList != null && documentList != "") {
+
+							for (var i = 0; i < documentList.length; i++) {
+								var tbl = '<tr>'
+										+ '<td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+										+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option>  </select> </div></td>'
+										+ '<td><div class="form-group"> <input type="text" value="'+documentList[i].documnentName+'" class="form-control docNoclss" id="docnoid_'+i+'"> </div></td>'
+										+ '<td><div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_'+i+'" id="uploadFor_'+i+'"><a style="color:#FFF!important;"class="btn btn-primary"> <i class="ti-pencil" id="clickImg_'+i+'"></i>Add</a> </label>'
+										+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_'
+										+ i
+										+ '"name="userImage" onchange="saveMultiFile(event)" /> </div>'
+										+ '</div> <input type="hidden" id="uploadHidden_'+i+'" value="'+documentList[i].fileName+'" class="uploadHidCls">'
+										+ '<div id="uploadedBillDiv_'+i+'" align="center" class="uploadedBillCls"><div class="uploadicon position-l">'
+										+ documentList[i].action
+										+ '</div></div>'
+										+ '<div id="imageName_'+i+'" class="imageName">'
+										+ documentList[i].fileName + '</div>'
+										+ ' <i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i></tr>';
+										$("#doctbodyData").append(tbl); 
+							}
+						} else {
+							var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+									+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+									+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+									+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <a class="btn btn-primary"><i class="ti-plus" id="clickImg_0"></i> Add</a></label>'
+									+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="text" id="uploadHidden_0" class="uploadHidCls">'
+									+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0"></div><input type="text" id="editId_0></td>'
+									+ '<td> <i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i></td></tr>';
+							$("#doctbodyData").append(tbl);
+						}
+					}
+
+				});
+
+	}
+
+	/*
+	 * hide show for immunization
+	 */
+	function medication() {
+		$("#medId").val(1);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for immunization
+	 */
+	function immunizationId() {
+		$("#medId").val(2);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for allergy
+	 */
+	function allergyId() {
+		$("#medId").val(3);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for LabReport
+	 */
+	function labReportId() {
+		$("#medId").val(5);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	
+	/*
+	 * hide show for ctSacan
+	 */
+	function ctScanId() {
+		$("#medId").val(4);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for MRI
+	 */
+	function mriId() {
+		$("#medId").val(6);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for Sonography
+	 */
+	function sonographyId() {
+		$("#medId").val(7);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for Xray
+	 */
+	function xRayId() {
+		$("#medId").val(8);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for StressId
+	 */
+	function stressId() {
+		$("#medId").val(9);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+	/*
+	 * hide show for Other
+	 */
+	function otherId() {
+		$("#medId").val(10);
+		$("#documentView").show();
+		$("#folderView").hide();
+		documentView();
+	}
+
+	/*
+	 * Document upload for patient medication
+	 */
+	function canceldocument() {
+		$("#documentView").hide();
+		$("#folderView").show();
+		$("#medId").val('');
+		$("#doctbodyData").empty();
+	}
+	function checkEmpty() {
+
+		var infofileName = true;
+
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyData > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			addMore1()
+			return true;
+		}
+	}
+	function checkEmptyWhileSave() {
+
+		var infofileName = true;
+
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyData > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			return true;
+		}
+	}
+	function saveMultiFile(event) {
+		var AssignItemQty = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var currentFldId = "#" + currentFldId;
+
+		var uFile = $(currentFldId)[0].files[0];
+		var fileName = event.currentTarget.value;
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var extension = fileName.split(".");
+
+		var iURL = URL.createObjectURL(uFile);
+		$("#uploadedBillDiv_" + counter).html("");
+		if (extension[extension.length - 1] != null && extension[extension.length - 1] != "") {
+			$("#uploadHidden_" + counter).val('');
+		}
+		if (extension[extension.length - 1] == "jpg" || extension[extension.length - 1] == "png"
+				|| extension[extension.length - 1] == "jpeg") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-picture-o'>VIEW</i></a></span>";
+		} else if (extension[extension.length - 1] == "pdf") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-pdf-o'>VIEW</i> </a></span>";
+		/* } else if (extension[extension.length - 1] == "xls" || extension[extension.length - 1] == "xlsx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-excel-o'>VIEW</i></a></span>";
+		} else if (extension[extension.length - 1] == "doc" || extension[extension.length - 1] == "dox"
+				|| extension[extension.length - 1] == "docx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-word-o'>VIEW</i></a></span>";
+			*/} else {
+			swal({
+				title: "Insert Image With Extensions 'JPG'/'PNG'/'JPEG'/'PDF'",
+				type: "warning",
+				//return false;
+				})
+				var LightImg = "<span class='uploadicon position-l '> </div>";
+				fileName = "";
+			}
+		var dltImg = '<div id="dltImage_" class="custom-file-delete"><i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i></div>';
+		$("#uploadedBillDiv_" + counter).html(LightImg);
+		$("#imageName_" + counter).html(fileName);
+		$("#dltImage_" + counter).html(dltImg);
+		$("#dltImage_" + counter).addClass("custom-file-delete");
+
+		$("#clickImg_" + counter).removeClass("ti-plus");
+		$("#clickImg_" + counter).addClass("ti-pencil");
+
+	}
+	function newAttachment() {
+		//editDoc();
+		$("#documentView").show();
+		$("#folderView").hide();
+		$("#editBtn").hide();
+		$("#addAttchmentBtn").show();
+		$("#addAttchmentBtn1").hide();
+		$("#save").show();
+		var medicationId = $("#medId").val();
+		$
+				.ajax({
+					type : "GET",
+					url : "view-patient-medical-data-upload-viewDetails?type="
+							+ medicationId,
+					success : function(response) {
+						$("#doctbodyData").empty();
+						var documentList = response.body[0].documentList;
+						if (documentList != null && documentList != "") {
+
+							for (var i = 0; i < documentList.length; i++) {
+
+								var tbl = '<tr>'
+										+ '<td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+										+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option>  </select> </div></td>'
+										+ '<td><div class="form-group"> <input type="text" value="'+documentList[i].documnentName+'" class="form-control docNoclss" id="docnoid_'+i+'"> </div></td>'
+										+ '<td><div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_'+i+'" id="uploadFor_'+i+'"><a style="color:#FFF!important;"class="btn btn-primary"> <i class="ti-pencil" id="clickImg_'+i+'"></i>Add</a> </label>'
+										+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_'
+										+ i
+										+ '"name="userImage" onchange="saveMultiFile(event)" /> </div>'
+										+ '</div> <input type="hidden" id="uploadHidden_'+i+'" value="'+documentList[i].fileName+'" class="uploadHidCls">'
+										+ '<div id="uploadedBillDiv_'+i+'" align="center" class="uploadedBillCls"><div class="uploadicon position-l">'
+										+ documentList[i].action
+										+ '</div></div>'
+										+ '<div id="imageName_'+i+'" class="imageName">'
+										+ documentList[i].fileName + '</div>'
+										+ '</tr>';
+								$("#doctbodyData").append(tbl);
+							}
+							addMore1()
+						} else {
+
+							var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+									+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+									+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+									+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <a class="btn btn-primary"><i class="ti-plus" id="clickImg_0"></i> Add</a></label>'
+									+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="text" id="uploadHidden_0" class="uploadHidCls">'
+									+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0"></div><input type="text" id="editId_0></td>'
+									+ '</tr>';
+							$("#doctbodyData").append(tbl);
+						}
+					}
+
+				});
+
+	}
+
+	function addMore1() {
+
+		var lengthOfTableRow = $("#doctbodyData").children('tr').length;
+		var cloneHtml = $("#docTbl tbody tr:first").clone();
+
+		$("#docTbl tbody").append($("#docTbl tbody tr:first").clone());
+		$("#myTable tbody tr td:last").html("");
+		//var addMore = '<button type="button" class="btn btn-primary tr_clone_add" name="add" onclick="addMore1();"><span class="ti-plus"></span></button>&nbsp;'
+
+		$("#docTbl tbody tr:last").find(".documentclss").val("");
+		$("#docTbl tbody tr:last").find(".docNoclss").val("");
+		$("#docTbl tbody tr:last").find(".comNoclss").val("");
+
+		$("#docTbl tbody tr:last").find(".documentclssup").val("");
+		$("#docTbl tbody tr:last").find(".uploadedBillCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadHidCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadHidCls").val('');
+		$("#docTbl tbody tr:last").find(".imageName").empty();
+		$("#docTbl tbody tr:last").find(".dltImage").empty();
+
+		var j = 0;
+		$("#docTbl > #doctbodyData > tr").each(function(i) {
+
+			var selectInput = $(this).find('select');
+			var textInput = $(this).find('input');
+			var fileInput = $(this).find('file');
+			var divInput = $(this).find('div');
+			var label = $(this).find('label');
+			var iInput = $(this).find('i');
+
+			selectInput.eq(0).attr('id', "docid_" + i);
+			//selectInput.eq(1).attr('id', "docid_" + i);
+			textInput.eq(1).attr('id', "docnoid_" + i);
+			textInput.eq(2).attr('id', "docnoidd_" + i);
+			label.eq(1).attr('for', "uploadDoc_" + i);
+			label.eq(2).attr('for', "uploadDoc_" + i);
+			iInput.eq(0).attr('id', "clickImg_" + i);
+			textInput.eq(2).attr('id', "uploadDoc_" + i);
+			textInput.eq(3).attr('id', "uploadHidden_" + i);
+			//textInput.eq(4).attr('id', "uploadHidden_" + i);
+			divInput.eq(4).attr('id', "uploadedBillDiv_" + i);
+			divInput.eq(5).attr('id', "uploadedBillDiv_" + i);
+			divInput.eq(5).attr('id', "imageName_" + i);
+			divInput.eq(6).attr('id', "dltImage_" + i);
+
+			j++;
+		})
+		$("#clickImg_" + (j - 1)).removeClass("ti-pencil");
+		$("#clickImg_" + (j - 1)).addClass("ti-plus");
+
+	}
+
+	//function to check duplicate entry of document name
+	function checkForDuplicateEntry(event) {
+		var document = event.currentTarget.value;
+		var comment = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var count = 0;
+		$(".docNoclss").each(function() {
+			if (document == $(this).val()) {
+				count++;
+			}
+		})
+
+		if (count >= 2) {
+			$("#messageParagraph").text("Document Name Already Entered");
+			$("#msgOkModal").removeClass("btn3");
+			$("#msgOkModal").addClass("btn1");
+			$("#msgModal").modal('show');
+
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	function openDeleteConfirm() {
+		$("#dltValue").val("");
+		$('#deleteAttachment').modal('show');
+	}
+	function closeDeleteConfirm() {
+		$("#dltValue").val("");
+		$('#deleteAttachment').modal('hide');
+	}
+	function deletAttachmentRow() {
+		var lengthOfTableRow1 = 0;
+		$("#docTbl > #doctbodyData > tr").each(function() {
+			lengthOfTableRow1 = lengthOfTableRow1 + 1;
+		})
+		var id = $("#dltValue").val();
+
+		$("#" + id).closest('tr').remove();
+		closeDeleteConfirm();
+		if (lengthOfTableRow1 == 1) {
+			var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+					+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+					+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_0" onblur="checkForDuplicateEntry(event)"></div></td>'
+
+					+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+					+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+					+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" class="dltImage" ></div> </td>'
+					+ '<td><div class="form-group"> <input type="text" value="" class="form-control comNoclss" id="docnoidd_0" onblur="checkForDuplicateEntry(event)"></div></td>'
+					+ '</tr>';
+			$("#doctbodyData").append(tbl);
+		}
+	}
+
+function saveData() {
+		if(checkEmptyWhileSave()){
+		var datas = [];
+		var uploadList = [];
+		item = {};
+		$("#doctbodyData > tr").each(function(i) {
+			var uFile = $(this).find(".document")[0].files[0];
+			var fileName = $(this).find(".document").val();
+			var data = [];
+			var x = [];
+			if (fileName != '' && fileName != 'undefined' && fileName != null) {
+				var lastIndex = fileName.lastIndexOf("\\");
+				if (lastIndex >= 0) {
+					fileName = fileName.substring(lastIndex + 1);
+				}
+				var reader = new FileReader();
+				reader.readAsDataURL(uFile);
+
+				reader.onload = function() {
+					data = reader.result.split(",");
+					x.push(data[1]);
+				};
+			} else {
+				if ($("#medicationId").val()) {
+					fileName = $(this).find(".uploadHidCls").val();
+				} else {
+					x = [];
+				}
+			}
+		
+						uploadData = {};
+						uploadData['medUpldId'] = $("#medUpldId").val();
+						uploadData['medicationId'] = $("#medId").val();
+						uploadData['immunizationId'] = $("#imnId").val();
+						uploadData['documnentName'] = $(this)
+								.find('.docNoclss').val();
+						uploadData['documentFile'] = x;
+						uploadData['fileName'] = fileName;
+						uploadData['imageNameEdit'] = $(this).find(
+								".uploadHidCls").val();
+
+						uploadList.push(uploadData);
+		});	
+		setTimeout(function() {
+			
+			item.medicationId = $("#medId").val();
+			//item.immunizationId = $("#imnId").val();
+			item.medUpldId = $("#medUpldId").val();
+
+			item.documentList = uploadList;
+			datas.push(item);
+			save(datas);
+	}, 1000)
+						
+			
+			
+		}
+		
+	}
+	//To save parent table data
+	function save(data) {
+		$.ajax({
+			type : "POST",
+			url : "view-patient-medical-data-upload-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(data),
+			success : function(response) {
+				if (response.message == "Success") {
+					canceldocument();
+				}
+			},
+			error : function(response) {
+				console.log(response);
+			}
+		})
+	}
+
+	$(document)
+			.ready(
+					function() {
+
+						$('#docTbl').on('click', '.rmv1', function() {
+							openDeleteConfirm();
+							var value = $(this).parent("div").attr("id");
+							$("#dltValue").val(value);
+						});
+
+						$("#documentView").hide();
+
+						$("#doctbodyData").empty();
+						var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+								+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+								+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_0" onblur="checkForDuplicateEntry(event)"></div></td>'
+
+								+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+
+								+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+
+								+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" class="dltImage"></div><input type="hidden" id="editId_0></td>'
+								+ '<td style="display:none"><div class="form-group">  </div></td>'
+								+ '</tr>';
+
+						$("#doctbodyData").append(tbl);
+					});
+
+	//Delete doc 
+
+	function deleteAttachmentRow() {
+		var lengthOfTableRow1 = 0;
+		$("#docTbl > #doctbodyData > tr").each(function() {
+			lengthOfTableRow1 = lengthOfTableRow1 + 1;
+		})
+		var id = $("#dltValue").val();
+		$("#" + id).closest('tr').remove();
+		closeDeleteConfirm();
+		if (lengthOfTableRow1 == 1) {
+			var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+					+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0"  onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+					+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_0" onblur="checkForDuplicateEntry(event)"></div></td>'
+					+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+					+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+					+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" class="dltImage"  ></div> </td>'
+					+ '</tr>';
+			$("#doctbodyData").append(tbl);
+		}
+	}
+</script>
+</head>
+
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12">
+			<div id="PatHistory" class="tableLeft">
+				<div class="row">
+					<div class="col-md-3" id="bttn" style="padding-bottom: 10px;">
+						Medical Data Upload <span id="noticeIdSpan"></span>
+					</div>
+					<br>
+				</div>
+
+				<!-- 	folder View -->
+				<div class="col-md-12">
+					<div class="row innersticky_contentgap" id=folderView>
+						<div class="col-md-3 padding_0">
+							<input type="hidden" id="medUpldId">
+							<div class="databasebox" id="medicationId" onclick="medication()">
+								<input type="hidden" id="medId"> <img
+									src="../assets/eHealth/images/medical-prescription.png">
+								<div>Medication</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="immunizationId"
+								onclick="immunizationId()">
+
+								<img src="../assets/eHealth/images/syringe.png">
+								<div>Immunization</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="allergyId" onclick="allergyId()">
+								<img src="../assets/eHealth/images/food-allergy.png">
+								<div>Allergy</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="labReportId" onclick="labReportId()">
+								<img src="../assets/eHealth/images/blood-donation.png">
+								<div>Lab Reports</div>
+							</div>
+						</div>
+						
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="ctScanId" onclick="ctScanId()">
+								<img src="../assets/eHealth/images/ct-scan.png">
+								<div>CT-Scan</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="mriId" onclick="mriId()">
+								<img src="../assets/eHealth/images/mri.png">
+								<div>MRI</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="sonographyId"
+								onclick="sonographyId()">
+								<img src="../assets/eHealth/images/sonography.png">
+								<div>Sonography</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="xRayId" onclick="xRayId()">
+								<img src="../assets/eHealth/images/x-ray.png">
+								<div>X-Ray</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="stressId" onclick="stressId()">
+								<img src="../assets/eHealth/images/stress-test.png">
+								<div>Stresstest</div>
+							</div>
+						</div>
+						<div class="col-md-3 padding_0">
+							<div class="databasebox" id="otherId" onclick="otherId()">
+								<img src="../assets/eHealth/images/document.png">
+								<div>Other</div>
+							</div>
+						</div>
+
+					</div>
+					<!-- document upload  -->
+					<div class="row innersticky_contentgap" id=documentView>
+
+						<div class="col-lg-12" align="right">
+							<button class="btn4" id="canceldocument"
+								onclick="canceldocument();">Cancel</button>
+							<button class="btn1" id="addAttchmentBtn" onclick="checkEmpty();">New</button>
+							<button class="btn1" id="addAttchmentBtn1"
+								onclick="newAttachment();">New</button>
+							<button id="save" onclick="saveData()" class="btn1">save</button>
+
+							<button class="btn1" id="editBtn" onclick="editDoc();">Edit</button>
+						</div>
+
+
+						<table id="docTbl" class="docTblCls" cellspacing="7"
+							cellpadding="7" width="100%">
+							<thead>
+								<tr class="tr_clone">
+
+									<th width="220">Document Name</th>
+									<th>Attachment</th>
+
+
+								</tr>
+							</thead>
+							<tbody id="doctbodyData">
+
+
+							</tbody>
+						</table>
+
+					</div>
+
+
+				</div>
+
+				<!-- delete attachment modal -->
+				<div id="deleteAttachment" class="modal fade show" aria-modal="true">
+					<div class="modal-dialog modal-confirm">
+						<div class="modal-content">
+							<div class="modal-header flex-column">
+								<button type="button" class="close" data-dismiss="modal"
+									aria-hidden="true" onclick="closeDeleteConfirm()">
+									<i class="ti-close modal-close"></i>
+								</button>
+							</div>
+							<div class="modal-body">
+								<p>Do you really want to delete these records? This process
+									cannot be undone.</p>
+								<input type="hidden" id="dltValue">
+							</div>
+							<div class="modal-footer justify-content-center">
+
+								<button type="button" class="btn1" data-dismiss="modal"
+									onclick="closeDeleteConfirm();">Cancel</button>
+								<button type="button" class="btn4" id="deleteDoc"
+									onclick="deleteAttachmentRow();">Delete</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- delete attachment modal end -->
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>

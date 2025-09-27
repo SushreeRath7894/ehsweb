@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"></meta>
+<meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"></link>
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+<style type="text/css">
+table {
+	table-layout: fixed;
+	width: 100%;
+}
+
+table td {
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.dct-dtl {
+	border-bottom: 2px solid #ccc;
+}
+
+.name-head {
+	font-size: 16px;
+	font-weight: 700;
+	color: #000;
+}
+
+.name-head span {
+	font-size: 15px;
+	color: #000;
+	font-weight: 400;
+	margin-left: 10px;
+}
+
+.name {
+	font-size: 15px;
+	color: #000;
+}
+
+.mb-10 {
+	margin-bottom: 10px;
+}
+
+.table td {
+	padding: 5px;
+}
+
+.table-bordered td, .table-bordered th {
+	border: 1px solid #a5a5a5;
+}
+
+.table thead th {
+	vertical-align: bottom;
+	border-bottom: 1px solid #a5a5a5;
+}
+
+.file i {
+	color: #004eff;
+}
+
+.mt-20 {
+	margin-top: 20px;
+}
+
+@media screen and (max-width: 900px) and (min-width: 600px) {
+	.container {
+		padding-right: 0px;
+		padding-left: 0px;
+		max-width: 603px;
+	}
+}
+
+@media screen and (max-width: 540px) {
+	table {
+		border: 0;
+	}
+	table caption {
+		font-size: 1.3em;
+	}
+	table thead {
+		border: none;
+		clip: rect(0, 0, 0, 0);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		width: 1px;
+	}
+	table tr {
+		border-bottom: 2px solid #a5a5a5;
+		display: block;
+		margin-bottom: .625em;
+	}
+	table td {
+		display: block;
+		font-size: .8em;
+		text-align: right;
+	}
+	table td::before {
+		content: attr(data-label);
+		float: left;
+		font-weight: bold;
+		text-transform: uppercase;
+	}
+	table td:last-child {
+		border-bottom: 0;
+	}
+	.table-bordered {
+  	border: none;
+}
+}
+</style>
+
+</head>
+<body>
+
+	<div class="container" th:each="c,iter:${prescriptionList[0]}">
+		<div class="dct-dtl mb-10  mt-20">
+			<div class="row">
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Doctor Name:</div>
+						<div class="name" th:text="${c.doctorName}">Dr. Manasi
+							Pattnaik</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Doctor Speciality:</div>
+						<div class="name" th:text="${c.type}">926,FC
+							ROAD,SHIVAJI NAGAR ADJACENT TU TUKARAM PADUKA</div>
+					</div>
+				</div>
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Doctor Address:</div>
+						<div class="name" th:text="${fulladdress}">926,FC
+							ROAD,SHIVAJI NAGAR ADJACENT TU TUKARAM PADUKA</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Doctor Education:</div>
+						<div class="name" th:text="${c.doctorEducation}">MBBS</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Doctor Mobile No:</div>
+						<div class="name" th:text="${c.doctorMobno}">+91-70580624025</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="dct-dtl mb-10">
+			<div class="row mb-10">
+				<div class="col-md-12">
+					
+					<div class="name-head">
+						Patient Name:<span th:text="${c.patientName}">Mr Mukesh
+							Kanade</span>
+					</div>
+					<div class="name-head">
+						Date Of Birth:<span th:text="${c.pdob}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Age:<span th:text="${c.age}">15 Years</span>
+					</div>
+					<div class="name-head">
+						Gender:<span th:text="${c.pgendr}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Address:<span th:text="${c.finalAddress}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Mobile:<span th:text="${c.pmob}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Appointment Id:<span th:text="${c.apnt_no}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Prescription Date:<span th:text="${c.prescriptionDate}">03
+							May 2017</span>
+					</div>
+					<div class="name-head">
+						Prescription Id:<span th:text="${c.opd_ids}">03
+							May 2017</span>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-6">
+				<div class="name-head">Prescription:</div>
+			</div>
+			<div class="col-md-6" align="right">
+				<div class="file">
+					<i class="fa fa-file-pdf-o"></i>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<table class="table table-bordered">
+					<thead>
+						<tr>
+							<th>Medicine Name</th>
+							<th>Type</th>
+							<th>Dosages</th>
+							<th>Remarks</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="c,iter:${prescriptionMedList}">
+							<td data-label="Name"
+								th:utext="${c.medicineName + '<br> </br>' + c.medicingTiming}"></td>
+							<td data-label="Type" th:text="${c.medicineType}">Capsule</td>
+							<td data-label="Dosages" th:text="${c.dosage}">15days from 3
+								May 2017</td>
+							 
+							<td th:if="${c.remark != null || c.remark != ''}" data-label="Remarks" th:text="${c.remark}"></td>
+							<td th:unless="${c.remark != null || c.remark != ''}" data-label="Remarks" ></td> 
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	 	<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered">
+					<thead>
+						<tr>
+							<th>Test Name</th>
+							<th>Test Group</th>
+						</tr>
+						
+					</thead>
+					<tbody>
+						<tr th:each="c,iter:${prescriptionTestList}">
+							<td data-label="Test Name" th:text="${c.testName}">Name</td>
+							<td data-label="Test Group" th:text="${c.testGroup}">group</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="dct-dtl mb-10">
+			<div class="row mb-10">
+				<div class="col-md-12">
+					
+					<div class="name-head">
+						
+					<!-- 
+							 <img th:src="@{classpath:static/assets/images/sign.png}"
+												border="0" /> -->
+							  <img th:src="${digitalsign}"></img> 
+					 
+					</div>
+				
+				</div>
+				
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+	$("#fromDateCalendar2").datetimepicker({
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+	}).on("change", function() {
+		$('#streamStartDate').val($(this).val());
+	})
+
+	$('#streamStartDate').blur(function() {
+		$("#fromDateCalendar2").val($(this).val());
+	})
+		
+	$("#fromDateCalendar1").datetimepicker({
+	format : 'd-m-Y',
+	closeOnDateSelect : true,
+	timepicker : false,
+}).on("change", function() {
+	$('#streamEndDate').val($(this).val());
+})
+
+$('#streamEndDate').blur(function() {
+	$("#fromDateCalendar1").val($(this).val());
+})
+
+	
+
+//from time start
+		$("#fromTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		})
+		 
+		$("#fromTimeCalendarTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		}).on("change", function() {
+			$('#fromTime').val($(this).val());
+		})
+
+		$('#fromTime').blur(function() {
+			$("#fromTimeCalendarTime").val($(this).val());
+		}) 
+//from time end
+		//to time start
+		$("#toTimeCalendarTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		}).on("change", function() {
+			$('#toTime').val($(this).val());
+		})
+
+		$('#toTime').blur(function() {
+			$("#toTimeCalendarTime").val($(this).val());
+		})
+		$("#toTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		})
+		
+		//to time end
+		
+		agGrid.simpleHttpRequest({
+			url : "live-streaming-view"
+			}).then(function(data) {
+				var len = data.length;
+				$('#totalCandidate').find('span').html(len);
+				gridOptions2.api.setRowData(data);
+			});
+});
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	
+});
+$(document).ready(function() {
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+	 
+});
+
+function add(){
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#add1").hide();
+	$("#liveStreamId").val("")
+	$("#liveStreamName").val("");
+	$("#staticUrl").val("");
+	$("#liveStreamUrl").val("");
+	$("#streamStartDate").val("");
+	$("#streamEndDate").val("");
+	$("#fromTime").val("");
+	$("#toTime").val("");
+	$("#contentType").val("");
+	document.getElementById('f').checked = false;
+	document.getElementById('y').checked = false;
+	document.getElementById('live').checked = false;
+	document.getElementById('notlive').checked = false;
+}
+ function editLiveStream(id) {
+	
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#tab11").show();
+	$("#submit").show();
+	$("#demo").show();
+	$("#deletes").show();
+	$("#add1").hide();
+	agGrid.simpleHttpRequest({
+		url : 'live-streaming-edit?id=' + id
+	}).then(
+			function(data) {
+				console.log(data)
+			//	obj.liveStreamType = selectedValue;
+			//	obj.liveStreamStatus = selectedValue1;
+			//	obj.liveStreamactive = selectedValue2;
+				
+				 $("#liveStreamId").val(data[0].liveStreamId);
+				$("#liveStreamName").val(data[0].liveStreamName);
+				$("#liveStreamUrl").val(data[0].liveStreamUrl)
+				$("#streamStartDate").val(data[0].streamStartDate);
+				$("#streamEndDate").val(data[0].streamEndDate);
+				$("#fromTime").val(data[0].fromTime);
+				$("#toTime").val(data[0].toTime);
+				$("#contentType").val(data[0].contentType);
+				//$("#liveStreamactive").val(data[0].liveStreamactive);
+				if(data[0].liveStreamType == 'y'){
+					$("#y").prop('checked', true);
+				}
+				else{
+					$("#f").prop('checked', true);
+				}
+				//getUrl();
+				
+				
+				if(data[0].liveStreamStatus == 'true'){
+					$("#live").prop('checked', true);
+				}
+				else{
+					$("#notlive").prop('checked', true);
+				}
+				
+				
+				if(data[0].liveStreamactive == 'on'){
+					$("#on").prop('checked', true);
+				}
+				else{
+					$("#off").prop('checked', true);
+				}
+				
+				getUrl();
+			});
+
+}
+
+ 
+	/*Document Upload save*/
+
+	/* function saveMultiFile(event) {
+		var AssignItemQty = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var currentFldId = "#" + currentFldId;
+		console.log(currentFldId)
+		var uFile = $(currentFldId)[0].files[0];
+		var fileName = event.currentTarget.value;
+		console.log("fileName", fileName)
+		var lastIndex = fileName.lastIndexOf("\\");
+		console.log("lastIndex", lastIndex)
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var extension = fileName.split(".");
+
+		var iURL = URL.createObjectURL(uFile);
+		console.log(iURL)
+		$("#uploadedDocDiv_" + counter).html("");
+		if (extension[extension.length - 1] != null
+				&& extension[extension.length - 1] != "") {
+			$("#uploadHiddenDoc_" + counter).val('');
+		}
+		if (extension[extension.length - 1] == "jpg"
+				|| extension[extension.length - 1] == "png"
+				|| extension[extension.length - 1] == "jpeg") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='"
+					+ iURL
+					+ "' title='"
+					+ fileName
+					+ "' target='_balnk'><i class='fa fa-picture-o'>VIEW</i></a></span>";
+		} else if (extension[extension.length - 1] == "pdf") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='"
+					+ iURL
+					+ "' title='"
+					+ fileName
+					+ "' target='_balnk'><i class='fa fa-file-pdf-o'>VIEW</i> </a></span>";
+		} else if (extension[extension.length - 1] == "xls"
+				|| extension[extension.length - 1] == "xlsx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='"
+					+ iURL
+					+ "' title='"
+					+ fileName
+					+ "' target='_balnk'><i class='fa fa-file-excel-o'>VIEW</i></a></span>";
+		} else if (extension[extension.length - 1] == "doc"
+				|| extension[extension.length - 1] == "dox"
+				|| extension[extension.length - 1] == "docx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='"
+					+ iURL
+					+ "' title='"
+					+ fileName
+					+ "' target='_balnk'><i class='fa fa-file-word-o'>VIEW</i></a></span>";
+		} else {
+			var LightImg = "<span class='uploadicon position-l '> </div>";
+		}
+		var dltImg = '<i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i>';
+		$("#uploadedDocDiv_" + counter).html(LightImg);
+		$("#imageName_" + counter).html(fileName);
+		$("#dltImage_" + counter).html(dltImg);
+		$("#dltImage_" + counter).addClass("custom-file-delete");
+		$("#clickImg_" + counter).removeClass("ti-plus");
+		$("#clickImg_" + counter).addClass("ti-pencil");
+
+	}
+ */
+/* 	function checkEmpty() {
+		var infofileName = true;
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyData > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+					$("#addAttchmentBtn").removeAttr('href')
+					$("#addAttchmentBtn").removeAttr('data-toggle')
+				} else {
+					$("#addAttchmentBtn").attr('href', "#msgModal")
+					$("#addAttchmentBtn").attr('data-toggle', "modal")
+					$("#messageParagraph").text("Please Choose a File ");
+
+					$("#msgModal").addClass('show');
+					$("#msgModal").modal('show');
+
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					mulDocInfo = false;
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			addMore()
+		}
+	}
+	function addMore() {
+
+		var lengthOfTableRow = $("#doctbodyData").children('tr').length;
+		var cloneHtml = $("#docTbl tbody tr:first").clone();
+
+		$("#docTbl tbody").append($("#docTbl tbody tr:first").clone());
+		//$("#myTable tbody tr td:last").html("");
+		$("#docTbl tbody tr:last").find(".docNoclss").val("");
+		$("#docTbl tbody tr:last").find(".document").val("");
+		$("#docTbl tbody tr:last").find(".imageName").empty();
+		$("#docTbl tbody tr:last").find(".dltImage").empty();
+		$("#docTbl tbody tr:last").find(".uploadHidCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadedDocCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadicon").empty();
+		$("#docTbl tbody tr:last").find(".uploadicon").empty();
+		var j = 0;
+		$("#docTbl > #doctbodyData > tr").each(function(i) {
+			var textInput = $(this).find('input');//only one input for  document name
+			var divInput = $(this).find('div');
+			var spanInput = $(this).find('span');
+			var iInput = $(this).find('i');//3 i tags
+			var Ilabel = $(this).find('label');//3 i tags
+
+			textInput.eq(0).attr('id', "docname_" + i);//document name  given by user
+			textInput.eq(1).attr('id', "uploadDoc_" + i);//document name uploaded by user
+			iInput.eq(0).attr('id', "clickImg_" + i);
+			divInput.eq(3).attr('id', "uploadedDocDiv_" + i);
+			spanInput.eq(0).attr('id', "imageName_" + i);
+			spanInput.eq(1).attr('id', "dltImage_" + i);
+			Ilabel.eq(0).attr('for', "uploadDoc_" + i);
+			j++;
+		})
+		$("#clickImg_" + (j - 1)).removeClass("ti-pencil");
+		$("#clickImg_" + (j - 1)).addClass("ti-plus");
+	} */
+	/*
+	 * save Multiple Document Upload
+	 */
+
+
+	/* Function For Save
+
+	 */
+
+ 	function addDetails(data){
+		var uploadList = [];
+		var obj = {};
+		var datas = [];
+		var type = document.querySelector('input[name="liveStreamType"]:checked');
+		  if (type) {
+		    var selectedValue = type.value;
+		  }
+		  var live = document.querySelector('input[name="liveStreamStatus"]:checked');
+		  if (live) {
+		    var selectedValue1 = live.value;
+		  }
+		  var active = document.querySelector('input[name="liveStreamactive"]:checked');
+		  if (live) {
+		    var selectedValue2 = active.value;
+		  }
+		obj.liveStreamId = $("#liveStreamId").val();
+		obj.liveStreamName = $("#liveStreamName").val();		
+		obj.liveStreamType = selectedValue;
+		obj.liveStreamUrl = $("#staticUrl").val() + $("#liveStreamUrl").val();
+		obj.streamStartDate = $("#streamStartDate").val();	
+		obj.streamEndDate = $("#streamEndDate").val();	
+		obj.liveStreamStatus = selectedValue1;
+		obj.fromTime = $("#fromTime").val();	
+		obj.toTime = $("#toTime").val();
+		obj.contentType = $("#contentType").val();
+		obj.liveStreamactive = selectedValue2;
+		console.log(obj)
+
+		 			var validation = true;	
+					/* if(obj.insuranceCompany==null || obj.insuranceCompany==""){
+						validation=validationUpdated("Insurance Company Required","insuranceCompany");
+					}
+					if(obj.insuranceType==null || obj.insuranceType==""){
+						validation=validationUpdated("Insurance Type Required","insuranceType");
+					}
+					if(obj.healthInsuranceType==null || obj.healthInsuranceType==""){
+						validation=validationUpdated("Health Insurance Type Required","healthInsuranceType");
+					}
+					if(obj.thirdPartyAdmin==null || obj.thirdPartyAdmin==""){
+						validation=validationUpdated("Third Party Admin Required","thirdPartyAdmin");
+					}
+					if(obj.policyNo==null || obj.policyNo==""){
+						validation=validationUpdated("Policy No Required","policyNo");
+					}
+					if(obj.premiumAmount==null || obj.premiumAmount==""){
+						validation=validationUpdated("Premium Amount Required","premiumAmount");
+					}
+					
+					if(obj.policyStartDate==null || obj.policyStartDate==""){
+						validation=validationUpdated("Policy Start Date Required","policyStartDate");
+					}
+					if(obj.policyEndDate==null || obj.policyEndDate==""){
+						validation=validationUpdated("Policy End Date Required","policyEndDate");
+					}
+					if(obj.totalInsuranceAmount==null || obj.totalInsuranceAmount==""){
+						validation=validationUpdated("Total Insurance Amount Required","totalInsuranceAmount");
+					}
+					if(obj.sumAssuredAmount==null || obj.sumAssuredAmount==""){
+						validation=validationUpdated("Sum Assuered Amount Required","sumAssuredAmount");
+					}
+					
+					if(obj.streamStartDate==null || obj.streamStartDate==""){
+						validation=validationUpdated("Premium Due Date Required","streamStartDate");
+					}
+					if(obj.docname_==null || obj.streamStartDate==""){
+						validation=validationUpdated("Document Required","docname_");
+					}  */
+					if (validation) {
+						savedata(obj)
+					}
+		}
+	 
+	function savedata(obj) {
+		console.log("innnnn adddddddddddd---------"+JSON.stringify(obj))
+		$.ajax({				
+			type : "POST",
+			url : "live-streaming-add",
+			contentType : "application/json",
+			data : JSON.stringify(obj),
+			success : function(response){
+			console.log(response);
+			if(response.code == "success"){
+				console.log(response.message);
+			$("#myGrid").show();
+			$("#tab11").hide();
+			$("#deletes").hide();
+			$("#add").hide();
+			$("#add1").show();
+			agGrid.simpleHttpRequest({
+				url : "live-streaming-view"
+				}).then(function(data) {
+					var len = data.length;
+					$('#totalCandidate').find('span').html(len);
+					gridOptions2.api.setRowData(data);
+				});
+			}
+			},error : function(data){
+			console.log(data);
+			}
+			})
+	}
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Live Stream ID",
+		field : "liveStreamId",
+		width : 165,
+		cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.liveStreamId
+					+ '") href="javascript:void(0)">'
+					+ params.data.liveStreamId + '</a>';
+		}
+	}, {
+		headerName : "Details",
+		field : "liveStreamName",
+		width : 165,
+	}, {
+		headerName : "Content Type",
+		field : "contentType",
+		width : 165,
+	},  {
+		headerName : 'Live Stream Site',
+		field : "liveStreamType",
+		width : 165,
+	}, {
+		headerName : "Live Stream Url",
+		field : "liveStreamUrl",
+		width : 300,
+		cellRenderer : function(params) {
+			return '<a  onclick=viewLiveStream("' + params.data.liveStreamUrl
+					+ '") href="javascript:void(0)">'
+					+ params.data.liveStreamUrl + '</a>';
+		}
+	}, {
+		headerName : "Status",
+		field : "liveStreamStatus",
+		width : 120,
+	}, {
+		headerName : "Date",
+		field : "streamStartDate",
+		width : 120,
+	}, {
+		headerName : "Runtime",
+		field : "runtime",
+		width : 120,
+	},{
+		headerName : "Active Status",
+		field : "liveStreamactive",
+		width : 150,
+	},];
+	
+	function editView(id) {
+		window.open("/document/insurance/"+id, '_blank');
+	}
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function viewLiveStream(url){
+	window.open(url, '_blank');
+}
+
+function cancelEmp(){
+	$("#tab11").hide();
+	$("#myGrid").show();
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+}	
+
+function checkNum(fieldId) {
+	var tempVal = $("#" + fieldId).val().replace(/[^0-9.]/g, '');
+	$("#" + fieldId).val(tempVal);
+}
+ function getUrl(){
+	// var type = document.getElementsByName("#liveStreamType");
+	// alert(type)
+	var k;
+	 var type = document.querySelector('input[name="liveStreamType"]:checked');
+	  if (type) {
+	    var selectedValue = type.value;
+	   // alert("Selected Radio Value: " + selectedValue);
+	    if(selectedValue == "y"){
+	    	k="https://www.youtube.com/embed/";
+	    }
+	    else if(selectedValue == "f"){
+	    	k="https://www.facebook.com/plugins/";
+	    }
+	    //alert(k);
+	    $("#staticUrl").val(k);
+	    $("#insuranceId").val(data[0].insuranceId)
+	    ("#staticUrl").val(k);
+	    var l = ("#staticUrl").val();
+	    alert(l);
+	  } else {
+	    //alert("Please select a radio button.");
+	  }
+	  
+ }
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							<div class="row">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+									<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+									<button id="add1" class="btn1" onclick="add()">NEW</button>
+								</div>
+							</div>
+							<div>
+<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp">Live Streaming</div>
+										</div>
+									</div>
+								<div id="tab11">
+									
+									<div class="row" id="addData">									
+								<input type="hidden" id="liveStreamId">
+								<input type="hidden" id="patientId">
+									
+										<div class="col-md-6">
+											<div class="form-group">
+												<label>Live-Stream Name</label> <input type="text" name="liveStreamName" value=""
+													placeholder="Live-Stream Name" class="form-control" id="liveStreamName">
+											</div>
+										</div>
+								<div class="col-md-6">
+										<label>Content Type</label>
+										<div class="select">
+											<select class="form-control " id="contentType">
+												<!-- <option value="">-Select-</option>
+												<option value="music">Music</option>
+												<option value="yoga">Yoga</option>
+												<option value="zumba">Zumba</option>
+												<option value="exercise">Exercise</option> -->
+												 <option th:each="c,iter:${contentList}" th:value="${c.key}"
+													th:text="${c.name}"></option> 
+											</select>
+										</div>
+								</div>
+
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Type</label> <!-- <input type="text"
+											id="liveStreamType" placeholder="liveStreamType"
+											class="form-control"> -->
+											<div id="liveStreamType"  onchange="getUrl();">
+							                     <input type="radio" name="liveStreamType" id="f" value="f" >Facebook
+							                      <input type="radio" name="liveStreamType" id="y" value="y" >Youtube
+							                </div> 
+									</div>
+								</div>
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Url</label>
+										<div class="input-group"> 
+											<input type="text" id="staticUrl" class="form-control" readonly>
+											<input type="text"
+												id="liveStreamUrl" placeholder="Live Stream Url"
+												class="form-control">
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Status</label> 
+											<div  id="liveStreamStatus" >
+							                     <input type="radio" name="liveStreamStatus" id="live" value="true" >Live
+							                      <input type="radio" name="liveStreamStatus" id="notlive" value="false" >Not Live
+							                </div> 
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Live-Stream Start Date</label> <input type="text"
+											id="streamStartDate" class="form-control" placeholder="Start Date"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('streamStartDate','${session.DATEFORMAT_JS}')|" readonly>
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Live-Stream End Date</label> <input type="text"
+											id="streamEndDate" class="form-control" placeholder="End Date"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('streamEndDate','${session.DATEFORMAT_JS}')|" readonly>
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar1"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="calendarbox1" style="width: 100%">
+										<label>FROM TIME</label> 
+										<input type="text" id="fromTime"
+											
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('toTime','${session.DATEFORMAT_JS}')|">
+											<i class="ti-calendar picker_calendar" id="fromTimeCalendarTime"></i>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="calendarbox1" style="width: 100%">
+										<label>TO TIME</label> <input type="text" id="toTime"
+											autocomplete="off" 
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('toTime','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="toTimeCalendarTime"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Active</label> 
+											<div  id="liveStreamactive" >
+							                     <input type="radio" name="liveStreamactive" id="on" value="on" >On
+							                      <input type="radio" name="liveStreamactive" id="off" value="off" >Off
+							                </div> 
+									</div>
+								</div>				
+							
+							</div>
+
+							<!-- <div class="row">
+							<div class="col-md-12">
+								<table id="docTbl">
+									<thead>
+										<tr class="tr_clone">
+											<th></th>
+											<th style="padding-left: 20px;"></th>
+										</tr>
+									</thead>
+									<tbody id="doctbodyData">
+										<tr>
+											<td width="50%">
+												<div class="form-group">
+													<input type="text" value=""
+														placeholder="Enter Document Name"
+														class="form-control docNoclss" id="docname_"
+														autocomplete="off">
+												</div>
+											</td>
+											<td>
+												<div class="control-group position-r">
+													<label class="custom-file-upload" for="uploadDoc_0"
+														id="uploadFor_0"> <a
+														style="color: #FFF !important;" class="btn btn-primary"><i
+															class="ti-plus" id="clickImg_0"></i>Add</a>
+													</label>
+													<div class="controls">
+														<input type="file" class="document" id="uploadDoc_0"
+															name="userImage" onchange="saveMultiFile(event)" />
+													</div>
+												</div>
+											</td>
+
+											<td><SPAN id="imageName_0" class="imageName"></SPAN> <SPAN
+												id="dltImage_0" class="dltImage "></SPAN></td>
+
+											<td><input type="hidden" id="uploadHiddenDoc_0"
+												class="uploadHidCls">
+												<div id="uploadedDocDiv_0" align="center"
+													class="uploadedDocCls"></div></td>
+											<td>
+												<button class="btn1" id="addAttchmentBtn"
+													onclick="checkEmpty();">New</button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div> -->
+				</div>
+								<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+							</div>
+						
+					</div>
+					</div>
+			
+</body>
+</html>

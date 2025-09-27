@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>eHealth System</title>
+<link rel="stylesheet" href="../assets/css/jquery.datetimepicker.min.css">
+
+<!-- <link rel="stylesheet" title="blue" id="stylecss" href="../assets/dm/css/orange.css"> -->
+
+<link rel="stylesheet" title="blue" id="stylecss">
+<!--   <link rel="alternate stylesheet" title="black" href="http://matrujyoti.in/public/assets/css/style.css"> -->
+
+<link rel="stylesheet"
+	href="../assets/eHealth/icon/themify-icons/themify-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="../assets/css/lib/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.highcharts.com/stock/highstock.js"></script>
+<script src="https://code.highcharts.com/stock/modules/data.js"></script>
+
+
+
+<link rel="stylesheet" href="../assets/css/extend/style-extend.css">
+<script src="../assets/eHealth/js/jquery/jquery.min.js"></script>
+<!-- <script src="../assets/js/newbootstrap.js"></script> -->
+<script src="../assets/dm/js/bundle.js"></script>
+<script src="../assets/dm/js/hoverable-collapse.js"></script>
+<script src="../assets/dm/js/misc.js"></script>
+<script src="../assets/js/lib/bootstrap.min.js"></script>
+
+
+<!-- endinject -->
+<!-- End custom js for this page -->
+
+<script>
+
+</script>
+<style type="text/css">
+body {
+	background: #f5f5f5;
+}
+.dashtext
+{
+    padding:0px!important;
+     color:#FFF;
+}
+.calendarbox3
+{
+	position: relative;
+    width: 100%;
+    border-bottom: 1px solid #d5d5d5;
+}
+.calendarbox3 input
+{
+border:none;
+outline:none;
+width:90%;
+}
+.dashboardloader {
+	background: url("/assets/eHealth/images/dashboardloader.gif") center
+		center no-repeat;
+	left: 0;
+	bottom: 0;
+	height: 40px;
+}
+
+select {
+	min-width: auto !important;
+}
+
+.highcharts-point {
+	width: 15px !important;
+	text-transform: uppercase;
+}
+
+.grn-btn {
+	background: #00a330;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.content-wrapper {
+	background: transparent;
+	padding: 2.50rem 2.25rem;
+}
+
+.btnDisable {
+	color: #ccc !important;
+}
+
+.content-wrapper {
+	background: transparent;
+	padding: .50rem 1rem !important;
+}
+
+.card {
+	background: #FFF;
+}
+
+.highcharts-plot-band {
+	display: none;
+}
+
+.card-body a {
+	color: #000;
+}
+
+.highcharts-axis-title {
+	display: none;
+}
+/*todaychanges*/
+.card {
+	margin: 8px 0px;
+}
+
+.nav-menu .active {
+	color: #fff;
+	padding: 8px 15px;
+	font-weight: bold;
+	background: #f5f5f5;
+	border-radius: 6px;
+	line-height: 20px;
+	transition: all 0.5s;
+}
+
+.smlbox {
+	border: 1px solid #ccc;
+	background: #FFF;
+	border-radius: 5px;
+	padding: 10px;
+	margin: 5px;
+	color: #333;
+}
+
+.smlbox1 {
+	border: 1px solid #ccc;
+	background: #FFF;
+	border-radius: 5px;
+	padding: 10px;
+	margin: 11.5px 0px;
+	color: #333;
+}
+
+select::after {
+	font-family: "Font Awesome 5 Pro";
+	font-weight: 900;
+	content: "\f107";
+}
+
+.smlbox11 {
+	border-radius: 5px;
+	padding: 10px;
+	color: #0071c1;
+}
+
+.smlbox11 .title {
+	width: 100px !important;
+	color: #000;
+	float: left;
+}
+
+.smlbox2 {
+	background: transparent;
+	border-radius: 5px;
+	padding: 5px 10px;
+	margin: 5px 0px;
+	color: #FFF;
+}
+
+.smlbox2 span {
+	float: right;
+	text-align: right;
+}
+
+.mrt_5 {
+	margin-top: 8px;
+}
+
+.text-left {
+	color: #0071c1;
+}
+
+.padding_8 {
+	padding: 0px 8px;
+}
+
+.heading {
+	background: rgba(0, 0, 0, 0.5);
+	padding: 8px;
+}
+
+.card_light {
+	background: #FFF;
+	border: 1px solid #ccc;
+	padding: 10px;
+	border-radius: 10px;
+}
+
+.card_light .card-title {
+	background: #0071c1;
+	color: #FFF;
+	padding: 12px 10px;
+	margin-bottom: 18px;
+}
+
+.cardtitle1 {
+	/*background: #0071c1;*/
+	font-size: 16px;
+	color: #333;
+	padding-top: 10px;
+	padding-left: 10px;
+}
+
+.card_light p {
+	color: #ccc;
+}
+
+.card {
+	margin: 0 !important;
+	/*  margin-bottom: 8px !important; */
+}
+
+/*new*/
+.searchsec {
+	background: #dbdbdb;
+	height: 60px;
+	border-bottom: 3px solid #7bd4df;
+	padding: 5px;
+	width: 100%;
+	margin: 0px 5px;
+}
+
+.card-title {
+	/*padding:10px 3px;
+  color: #333!important;*/
+	font-size: 16px;
+}
+
+.highcharts-figure {
+	width: 100% !important;
+	margin: 0 !important;
+}
+
+.highcharts-drilldown-data-label text {
+	text-decoration: none !important;
+	color: #FFF !important;
+	fill: #FFF !important;
+}
+
+.padding_5 {
+	padding: 0px 5px;
+}
+
+.d-block {
+	display: block !important;
+	width: 100%;
+}
+
+.card-body {
+	padding: 0.5rem 0.5rem;
+	text-align: left;
+}
+
+.highcharts-xaxis-labels text {
+	color: #333 !important;
+	fill: #333 !important;
+}
+
+.highcharts-yaxis-labels text {
+	color: #333 !important;
+	fill: #333 !important;
+}
+
+#sundargarh {
+	height: 500px;
+	min-width: 310px;
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.loading {
+	margin-top: 10em;
+	text-align: center;
+	color: gray;
+}
+
+#area {
+	height: 200px;
+	position: relative;
+	right: 20px;
+	width: 300px;
+}
+
+.highcharts-a11y-proxy-button {
+	color: #333 !important;
+}
+
+#daywise {
+	height: 150px;
+	width: 150px;
+	position: relative;
+	right: 40px;
+}
+
+#daywise .highcharts-yaxis-labels {
+	display: none;
+}
+
+#chart .highcharts-a11y-proxy-button {
+	color: #333 !important;
+}
+
+.white {
+	color: #FFF;
+}
+
+/*.active
+{
+  background: #98cb4a;
+  border:1px solid #FFF;
+}*/
+.inactive {
+	background: #f76d3c;
+	color: #333;
+	border: 1px solid #FFF;
+}
+
+.inactive a {
+	color: #FFF;
+}
+
+.ulbar {
+	display: flex;
+	flex-wrap: wrap;
+	margin-right: -15px;
+	margin-left: -15px;
+	margin-bottom: 8px;
+}
+
+.card a {
+	color: #98cb4a;
+	padding: 0px 7px;
+	position: relative;
+	top: 10px;
+	right: 10px;
+}
+
+.boxicon {
+	position: absolute;
+	bottom: 8px;
+	right: 8px;
+}
+
+.card-body a {
+	color: #FFF !important;
+	padding: 9px 0px;
+	width: 100%;
+	position: relative;
+	top: 5px;
+	left: 0px;
+}
+
+.card-body a .icon {
+	position: relative;
+	top: -24px;
+	font-size: 30px;
+	width: 46px;
+	height: 46px;
+	line-height: 46px;
+	text-align: center;
+	color: #fff !important;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.1);
+	display: inline-block
+}
+
+.card h4 {
+	font-size: 30px;
+}
+
+.font-weight-normal {
+	font-size: 16px;
+	Display: block;
+}
+
+.profile {
+	/*border:2px solid #ccc;*/
+	border-radius: 80px;
+	height: 104px;
+	width: 104px;
+	position: relative;
+	left: 33%;
+}
+
+.profile img {
+	height: 100px;
+	width: 100px;
+	border-radius: 50%;
+}
+
+.edit {
+	position: absolute;
+	background: #0071c1;
+	height: 30px;
+	width: 30px;
+	border-radius: 20px;
+	color: #FFF;
+	right: 0;
+	bottom: 0px;
+	padding: 3px 8px;
+}
+
+.card-title2 {
+	/* padding: 10px 3px; */
+	color: #5b626b !important;
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.card-dsn {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 315px;
+	border-bottom: 5px solid #913ccd;
+	border-radius: 5px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+.card-emergency {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 130px;
+	border-bottom: 5px solid #f2b40c;
+	border-radius: 5px;
+}
+
+.card-family {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 130px;
+	border-bottom: 5px solid #f15f74;
+	border-radius: 5px;
+}
+
+.card-profile {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	border-bottom: 5px solid #3000c6;
+	border-radius: 5px;
+}
+
+.mt-8 {
+	margin-top: 8px;
+}
+
+.mb-20 {
+	margin-bottom: 20px;
+}
+
+.tbl-card {
+	background-color: #fff;
+	border-radius: 5px;
+	/*border-bottom: 5px solid #2ca8c2;*/
+	margin-bottom: 30px;
+	/*box-shadow: 0 1px 6px 0 rgb(32 33 36 / 28%);*/
+	height: 315px;
+}
+
+.tbl-head {
+	font-size: 16px;
+	color: #fff;
+	background-color: #29bbe3 !important;
+	padding: 5px 10px;
+	border-radius: 5px 5px 0px 0px;
+}
+
+.table thead th {
+	border: none;
+}
+
+.table td, .table th {
+	border-top: none;
+}
+
+.inr-tbl {
+	padding: 10px;
+}
+.icon_tb
+{ color:#FFF; padding-top:15px; font-weight:bold}
+.date-clnd {
+	border: 1px solid #2d9f9e;
+	border-radius: 7px;
+	text-align: center;
+	background-color: #fff;
+	font-weight: 700;
+	color: #5b626b !important;
+}
+
+.btm-txt {
+	background-color: #2ca8c2;
+	border-radius: 0px 0px 7px 7px;
+	color: #fff;
+	font-weight: 500;
+}
+
+.disble-clnd {
+	border: 1px solid #cacaca;
+	border-radius: 7px;
+	text-align: center;
+	background-color: #fff;
+	font-weight: 700;
+	color: #5b626b !important;
+}
+
+.disble-txt {
+	background-color: #cacaca;
+	border-radius: 0px 0px 7px 7px;
+	font-weight: 500;
+}
+
+.rlt-nm {
+	font-size: 16px;
+	color: #5b626b !important;
+	border-right: 2px solid #5b626b !important;
+	width: 165px;
+	float: left;
+}
+
+.rlt {
+	font-size: 16px;
+	color: #5b626b !important;
+	margin-left: 10px;
+}
+
+.ph-no {
+	font-size: 16px;
+	color: #5b626b !important;
+}
+
+.ph-no span {
+	/*color: #056fe2;*/
+	color: #5b626b !important;
+}
+
+.d-flex {
+	display: flex;
+}
+
+.user-dtlhd {
+	font-size: 16px;
+	color: #5b626b !important;
+	font-weight: 600;
+}
+
+.user-id {
+	font-size: 16px;
+	font-weight: 400;
+	/*color: #056fe2;*/
+	color: #6c757d !important;
+}
+
+.mb-10 {
+	margin-bottom: 10px;
+}
+
+.since-txt {
+	font-size: 16px;
+	color: #000;
+}
+
+.since-txt span {
+	font-size: 16px;
+	color: #000;
+	margin-left: 10px;
+}
+
+.more {
+	text-align: right;
+	font-size: 16px;
+	color: #5b626b !important;
+	margin-right: 20px;
+	margin-bottom: 8px;
+}
+
+.rpt-nm {
+	font-size: 16px;
+	color: #5b626b !important;
+}
+
+.lab-name {
+	font-size: 16px;
+	/*color: #056fe2;*/
+	color: #5b626b !important;
+}
+
+.btn-book {
+	color: #fff;
+	background-color: #3000c6;
+	border-color: #3000c6;
+}
+
+.btn-book:hover {
+	color: #fff;
+	background-color: #5129ce;
+	border-color: #5129ce;
+}
+
+.prf-ht {
+	height: 621px;
+}
+
+.mecication-head {
+	font-size: 16px;
+	color: #fff;
+	background-color: #29bbe3 !important;
+	padding: 5px 10px;
+	border-radius: 5px 5px 0px 0px;
+}
+
+.md-tbl td, .md-tbl th {
+	padding: 6px 5px;
+}
+
+.md-tbl td {
+	/*color: #056fe2;*/
+	color: #5b626b !important;
+	font-size: 14px;
+}
+
+.mecication-card {
+	background-color: #fff;
+	border-radius: 5px;
+	/*border-bottom: 5px solid #117a75;*/
+	margin-bottom: 30px;
+	-webkit-box-shadow: 0 -3px 31px 0 rgb(0 0 0/ 5%), 0 6px 20px 0
+		rgb(0 0 0/ 2%) !important;
+	box-shadow: 0 -3px 31px 0 rgb(0 0 0/ 5%), 0 6px 20px 0 rgb(0 0 0/ 2%)
+		!important;
+	height: 300px;
+	margin-top: -30px;
+}
+
+.mb-8 {
+	margin-bottom: 8px;
+}
+
+.user-dtlhd1 {
+	font-size: 14px;
+	color: #5b626b !important;
+	font-weight: 500;
+}
+
+.user-id1 {
+	font-size: 14px;
+	font-weight: 400;
+	color: #5b626b !important;
+}
+</style>
+<style>
+.ag-theme-alpine .ag-header {
+	background-color: #ffffff !important;
+	border-bottom: solid 1px;
+	border-bottom-color: #babfc7;
+	border-bottom-color: var(- -ag-border-color, #babfc7);
+}
+
+.ag-theme-alpine .ag-row {
+	height: 40px !important;
+}
+
+.ag-row {
+	min-height: 40px !important;
+}
+
+.ag-row-even {
+	height: 40px !important;
+	display: block;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+}
+
+.ag-center-cols-container {
+	height: 500px !important;
+}
+/* .ag-center-cols-viewport
+{height:500px!important;
+} */
+.ag-cell .photo {
+	border-radius: 50px !important;
+	height: 50px !important;
+	margin: 0px !important;
+}
+
+.icon_view {
+	font-size: 16px;
+	color: #006ce2;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_edit {
+	font-size: 16px;
+	color: #013064;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_delete {
+	font-size: 16px;
+	color: #ed1c24;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.ag-cell .ag-cell-not-inline-editing .ag-cell-auto-height {
+	min-height: 50px !important;
+}
+
+.ag-cell .active {
+	background: #e6f1fc;
+	color: #02356c;
+}
+
+.ag-cell span {
+	position: relative;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+}
+
+.ag-cell a {
+	background: #228b22;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+	color: #000 !important;
+	font-weight: 500 !important;
+}
+
+.sidenav {
+	height: 100%;
+	width: 0;
+	position: fixed;
+	z-index: 99;
+	top: 70px;
+	left: 0;
+	background-color: #FFF;
+	overflow-x: hidden;
+	transition: 0.5s;
+	padding-top: 60px;
+}
+
+.sidenav a {
+	padding: 8px 8px 8px 32px;
+	text-decoration: none;
+	font-size: 25px;
+	color: #818181;
+	display: block;
+	transition: 0.3s;
+}
+
+.sidenav a:hover {
+	color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+	position: absolute;
+	top: 0;
+	right: 25px;
+	font-size: 36px;
+	margin-left: 50px;
+}
+
+@media screen and (max-height: 450px) {
+	.sidenav {
+		padding-top: 15px;
+	}
+	.sidenav a {
+		font-size: 18px;
+	}
+}
+
+#preloader {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9999;
+	overflow: hidden;
+	background: #fff;
+}
+
+#preloader:before {
+	content: "";
+	position: fixed;
+	top: calc(50% - 30px);
+	left: calc(50% - 30px);
+	border: 6px solid #1977cc;
+	border-top-color: #d1e6f9;
+	border-radius: 50%;
+	width: 60px;
+	height: 60px;
+	-webkit-animation: animate-preloader 1s linear infinite;
+	animation: animate-preloader 1s linear infinite;
+}
+
+@-webkit-keyframes animate-preloader { 0% {
+	transform: rotate(0deg);
+}
+
+100%
+{
+transform
+:
+rotate(
+360deg
+);
+}
+}
+@keyframes animate-preloader { 0% {
+	transform: rotate(0deg);
+}
+100%
+{
+transform
+:
+rotate(
+360deg
+);
+}
+}
+</style>
+<link rel="stylesheet" href="../assets/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="../assets/css/jquery.datetimepicker.min.css">
+	<script src="../assets/js/jquery.datetimepicker.js"></script>
+<script>
+ $(document).ready(function() {
+	 
+	// var userIdDashboard=$("#userIdDashboard").val();
+	    $("#sidebardiseaseshow").hide();
+	    $("#arawiseHealthChkup").hide();
+	    $("#myGrid").show();
+	    $("#onclickBackbtn").show();
+	    $("#statelogo").attr("src", "");
+	    $("#statecm").attr("src", "");
+	    $("#cmname").text("");
+	    $("#pmname").text("");
+	    var logo = $("#hidLogo").val();
+
+	    var cm = $("#hidCm").val();
+	    var cmnAme = $("#cmnames").val();
+
+	    var cms = $("#hidPcm").val();
+	    var pmnAme = $("#hidPcms").val();
+	    var contactno = $("#hiddistName").val();
+	    var contactAme = $("#hiddistNames").val();
+	    $("#statecm").attr("src", "../assets/images/minister/" + cm);
+	    $("#statelogo").attr("src", "../assets/images/statelogo/" + logo);
+	    $("#cmname").text("cmName" + cmnAme);
+	    $("#pmname").text("cmName" + pmnAme);
+
+	});
+ $(document).ready(function() {
+	 var dateFormat = localStorage.getItem("dateFormat");
+		$("#dobidCalendar").datetimepicker({
+			format : 'd-m-Y',
+			closeOnDateSelect : true,
+			timepicker : false,
+			scrollMonth : false,
+			minDate : 0,
+		}).on("change", function() {
+			$('#date').val($(this).val());
+		})
+
+		$('#date').blur(function() {
+			$("#dobidCalendar").val($(this).val());
+		})
+		
+	
+			//from time start
+			$("#time").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		})
+		 
+		$("#fromTimeCalendarTime").datetimepicker({
+			format : 'H:i',
+			closeOnDateSelect : false,
+			timepicker : true,
+			datepicker : false,
+			step : 15
+		}).on("change", function() {
+			$('#time').val($(this).val());
+		})
+
+		$('#time').blur(function() {
+			$("#fromTimeCalendarTime").val($(this).val());
+		}) 
+ }) 
+	
+ </script>
+<script>
+ $(document).ready(function() {
+	 var district = "";
+	 state = $("#stId").val();
+	    var color = $("#hidName").val();
+	    $("#stylecss").attr("href", "../assets/dm/css/" + color + ".css");
+	 
+		var gridDiv1 = document.querySelector('#myGrid1');
+		new agGrid.Grid(gridDiv1, gridOptions1);
+
+
+		
+		  agGrid.simpleHttpRequest({
+		        url: "bpo-dashboard-view-details",
+		    }).then(function(data) {
+		    	
+		        gridOptions1.api.setRowData(data);
+		    });
+		//  $('#viewCallInfo').attr("disabled", true);
+	});
+ 
+ var columnDefs1 = [
+		{
+			headerCheckboxSelection : true,
+			headerCheckboxSelectionFilteredOnly : true,
+			checkboxSelection : true,
+			width : 10,
+			sortable : false,
+			filter : false,
+			resizable : true
+
+		},
+		{
+			headerName : "Call Center Id",
+			field : "regdno",
+			 width: 120,
+		} , {
+			headerName : "Organisation Name",
+			field : "patName",
+			 width: 130,
+		} ,{
+			headerName : "Owner Name",
+			field : "patMob",
+			 width: 130,
+		},{
+			headerName : "Revenue",
+			field : "ownName",
+			 width: 130,
+		},{
+			headerName : "Regd No",
+			field : "ownMob",
+			 width: 130,
+		},{
+			headerName : "Patient Name",
+			field : "riskCause",
+			 width: 130,
+		},{
+			headerName : "Mobile",
+			field : "callInfo",
+			 width: 130,
+		},
+		{
+			headerName : "Date",
+			field : "revenueid",
+			 width: 130,
+		},
+		{
+			headerName : "Time",
+			field : "date",
+			 width: 130,
+		},
+		{
+			headerName : "Remarks",
+			field : "time",
+			 width: 130,
+		} ,{
+			headerName : 'View All Details',
+			field : "status",
+			
+			cellStyle : {
+				textAlign : 'center'
+			},
+			cellRenderer : function(params) {
+				
+				if (params.data.ownMob) {
+					
+					return '<div class ="btn1"  style="color:green"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=patientInformationModal("'
+						+ params.data.ownMob + '")  > View</div>';
+			}
+			}
+		}  ];
+		
+		
+
+	var gridOptions1 = {
+		    columnDefs: columnDefs1,
+		    defaultColDef: {
+		        sortable: true,
+		        filter: true,
+		        resizable: true,
+		        width: 251,
+		        height: 10
+		    },
+		   // rowSelection: 'single',
+		   // onSelectionChanged : rowSelect1,
+		};
+/* 	function rowSelect1() {
+	
+		var selectedRows = gridOptions1.api.getSelectedRows();
+		
+		var rowCount = 0;
+		selectedRows.forEach(function(selectedRow, index) {
+			rowCount = rowCount + 1;
+		});
+
+		if (rowCount > 0) {
+		
+			$('#viewCallInfo').attr("disabled", false);
+
+		} else {
+			
+			$('#viewCallInfo').attr("disabled", true);
+		}
+
+	} */
+
+	function patientInformationModal(id){
+		 $("#myGrid2").empty();
+		 $("#myGrid2").show();
+		   // getAgGridData1();
+		   
+		   if(id){
+	        	$("#patientInformationModal").show();
+	    		$.ajax({
+					type : "GET",
+					url : "bpo-dashboard-patient-info?apptId=" + id,
+					success : function(response) {
+						if (response.message == "Success") {
+							console.log(response.body)
+							 $("#patNames").val(response.body.dname);
+							 $("#ownNames").val(response.body.id);
+							 $("#mobNames").val(response.body.logo);
+							 $("#phc").val(response.body.distId);
+						}
+					},
+				});
+			    var gridDiv2 = document.querySelector('#myGrid2');
+			    new agGrid.Grid(gridDiv2, gridOptions2);
+
+			    
+			    agGrid.simpleHttpRequest({
+			        url: "bpo-dashboard-patientwise-view?apptId=" + id,
+			    }).then(function(data) {
+			    	console.log(JSON.stringify(data));
+			        gridOptions2.api.setRowData(data);
+			    });
+	        }
+	}
+	/* function getAgGridData1() {
+		$("#patientInformationModal").show();
+		var selectedRows = gridOptions1.api.getSelectedRows();
+        var selectedRowsString = '';
+        selectedRows.forEach(function(selectedRow, index) {
+	     if (index > 0) {
+		selectedRowsString += ',';
+	   }
+	selectedRowsString += selectedRow.ownMob;
+	
+});
+        if(selectedRowsString){
+        	$("#patientInformationModal").show();
+    		$.ajax({
+				type : "GET",
+				url : "bpo-dashboard-patient-info?apptId=" + selectedRowsString,
+				success : function(response) {
+					if (response.message == "Success") {
+						console.log(response.body)
+						 $("#patNames").val(response.body.dname);
+						 $("#ownNames").val(response.body.id);
+						 $("#mobNames").val(response.body.logo);
+						 $("#phc").val(response.body.distId);
+					}
+				},
+			});
+		    var gridDiv2 = document.querySelector('#myGrid2');
+		    new agGrid.Grid(gridDiv2, gridOptions2);
+
+		    
+		    agGrid.simpleHttpRequest({
+		        url: "bpo-dashboard-patientwise-view?apptId=" + selectedRowsString,
+		    }).then(function(data) {
+		    	console.log(JSON.stringify(data));
+		        gridOptions2.api.setRowData(data);
+		    });
+        }
+	
+	}; */
+	
+	var columnDefs2 = [{
+	    headerCheckboxSelection: true,
+	    headerCheckboxSelectionFilteredOnly: true,
+	    checkboxSelection: true,
+	    width: 10,
+	    sortable: false,
+	    filter: false,
+	    resizable: true
+	}, {
+	    headerName: "Call Center Name",
+	    field: "regdno"
+	}, {
+	    headerName: "Call Date",
+	    field: "patMob",
+	    width: 200,
+	}, {
+	    headerName: "Updated By",
+	    field: "patName",
+	    width: 200,
+	}, {
+	    headerName: "Remarks",
+	    field: "ownName",
+	    width: 200
+	}];
+
+	var gridOptions2 = {
+		    columnDefs: columnDefs2,
+		    defaultColDef: {
+		        sortable: true,
+		        filter: true,
+		        resizable: true,
+		        width: 251,
+		        height: 10
+		    },
+		    rowSelection: 'multiple',
+			onSelectionChanged : rowSelect2,
+		    suppressRowClickSelection: true,
+		};
+	
+	function rowSelect2() {
+		var selectedRows = gridOptions2.api.getSelectedRows();
+		var rowCount = 0;
+		selectedRows.forEach(function(selectedRow, index) {
+			rowCount = rowCount + 1;
+		});
+
+		if (rowCount > 0) {
+			$('#patientInformationModal').attr("disabled", false);
+
+		} else {
+			$('#patientInformationModal').attr("disabled", true);
+		}
+
+	}
+ </script>
+</head>
+<body>
+
+
+
+
+
+	<div class="container-scroller">
+		<div id="mySidenav" class="sidenav">
+			<a href="javascript:void(0)" class="closebtn" onclick="closeNav()"
+				style="font-size: 20px;">&times;</a>
+		</div>
+
+		<script>
+		function hideDashboardContent() {
+			//$('#addCallInfo').attr("disabled", true);
+		    $("#myGrid").empty();
+		    $("#hidedashboard").hide();
+		    $("#showdashboard").show();
+		    $("#myGrid").show();
+		    $("#gridBack").show();
+		  //  $("#addCallInfo").show();
+		    $("#downloadAggrid").show();
+		    $("#gridBacks").show();
+		    getAgGridData();
+		    $("#modaldata").hide();
+		}
+
+		function getAgGridData() {
+			  var district = "";
+			    district = $("#stId").val();
+		    var gridDiv = document.querySelector('#myGrid');
+		    new agGrid.Grid(gridDiv, gridOptions);
+
+		    
+		    agGrid.simpleHttpRequest({
+		        url: "bpo-dashboard-aggrid_view?district=" + district,
+		    }).then(function(data) {
+		        gridOptions.api.setRowData(data);
+		    });
+		};
+
+		var columnDefs = [{
+		    headerCheckboxSelection: true,
+		    headerCheckboxSelectionFilteredOnly: true,
+		    checkboxSelection: true,
+		    width: 10,
+		    sortable: false,
+		    filter: false,
+		    resizable: true
+		}, {
+		    headerName: "Regd No",
+		    field: "regdno",
+		    width: 230,
+		}, {
+		    headerName: "Name",
+		    field: "patName",
+		    width: 230,
+		}, {
+		    headerName: "Mobile No",
+		    field: "patMob",
+		    width: 230,
+		}, {
+		    headerName: "Owner Name",
+		    field: "ownName",
+		    width: 200,
+		    hide: true
+		}, {
+		    headerName: "Owner Mobile No",
+		    field: "ownMob",
+		    width: 200,
+		    hide: true
+		}, {
+
+
+		    headerName: "Risk Cause",
+		    field: "riskCause",
+		   width: 230,
+	
+		}, /* {
+		    headerName: "Add Call Info",
+		    field: "callInfo",
+		  
+		    cellRenderer : function(params) {
+				
+				if (params.data.regdno){
+					
+					return '<button class ="btn1" id="hishriskModalOpen" style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick="hishriskModalOpen("'
+					+ params.data.regdno + '");"  >Add </button>';
+			}
+			}
+
+		}, */
+		{
+			headerName : 'Add Call Info',
+			field : "status",
+			
+			cellStyle : {
+				textAlign : 'center'
+			},
+			cellRenderer : function(params) {
+				
+				if (params.data.regdno) {
+					
+					return '<div class ="btn1"  style="color:green"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=hishriskModalOpen("'
+						+ params.data.regdno + '")  > Add</div>';
+			}
+			}
+		} 
+		, {
+		    headerName: "Appointment",
+		    field: "callInfo",
+		  
+		    cellRenderer : function(params) {
+		
+	if (params.data.regdno) {
+					
+					return '<div class ="btn1"  style="color:green"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=bookAppointment("'
+						+ params.data.regdno + '")  > Book Appointment</div>';
+			}
+			}
+		}  ];
+
+		var gridOptions = {
+			    columnDefs: columnDefs,
+			    defaultColDef: {
+			        sortable: true,
+			        filter: true,
+			        resizable: true,
+			        width: 251,
+			        height: 10
+			    },
+			    rowSelection: 'single',
+			    onSelectionChanged : rowSelect,
+			    suppressRowClickSelection: true,
+			};
+		
+		function rowSelect() {
+			
+			var selectedRows = gridOptions.api.getSelectedRows();
+			var rowCount = 0;
+			selectedRows.forEach(function(selectedRow, index) {
+				rowCount = rowCount + 1;
+			});
+
+			if (rowCount > 0) {
+				$('#addCallInfo').attr("disabled", false);
+
+			} else {
+				$('#addCallInfo').attr("disabled", true);
+			}
+
+		}
+	
+			function bookAppointment(id) {
+			
+			
+				if (id) {
+					var id = btoa(id);
+					window.open("/bpo/bpo-consultation?id=" +id);
+			
+
+				}
+			}
+			function hishriskModalOpen(id) {
+				$("#myModalHighRisk").show();
+				if (id) {
+					$("#myModalHighRisk").show();
+					$("#modaldata").show();
+					$.ajax({
+						type : "GET",
+						url : "bpo-dashboard-patient-info?apptId="
+								+ id,
+						success : function(response) {
+							if (response.message == "Success") {
+								console.log(response.body)
+								$("#patName").val(response.body.dname);
+								$("#ownName").val(response.body.id);
+								$("#patMob").val(response.body.logo);
+								$("#revenueid").val(response.body.image);
+								
+							}
+						},
+					});
+				}
+			}
+			function cancelHighRisk() {
+				$("#myModalHighRisk").hide();
+			}
+			function getOrgNameAutoComplete() {
+				var search = $("#callCenterId").val();
+				if (search == "") {
+					$("#suggesstion-box1_").hide();
+				}
+				if (search) {
+					$
+							.ajax({
+								type : "POST",
+								url : "bpo-dashboard-organisation-autosearch",
+								dataType : 'json',
+								contentType : 'application/json',
+								data : search,
+								success : function(response) {
+									if (response.message == "success") {
+										console.log("response data"
+												+ JSON.stringify(response))
+										if (response.body.length != 0) {
+											$("#callCenterId").css(
+													"background", "#FFF");
+											var content = '<ul id="autocomplete-list2" style="margin-left:0px; font-weight:100; font-size:14px; color:#ccc;">';
+											for (var i = 0; i < response.body.length; i++) {
+												content += '<li class="autocompletedata cp" onClick="selectAutocompleteValueItem2(\''
+														+ response.body[i].patName
+														+ '\',\''
+														+ response.body[i].regdno
+
+														+ '\')">'
+														+ response.body[i].patName
+														+ '</li>';
+											}
+											content += '</ul>';
+											$("#suggesstion-box1_").show();
+											$("#suggesstion-box1_").html(
+													content);
+
+										} else {
+											$("#callCenterId").css(
+													"background", "#FFF");
+											var content = '<ul id="autocomplete-list1">';
+											content += '<li onClick="selectAutocompleteValueItem3()">'
+													+ "No Data Found" + '</li>';
+											content += '</ul>';
+											$("#suggesstion-box1_").show();
+											$("#suggesstion-box1_").html(
+													content);
+										}
+									}
+								},
+								error : function(data) {
+									console.log(data);
+								}
+							})
+				}
+			}
+			function selectAutocompleteValueItem2(patName, regdno) {
+				if (patName) {
+					$("#callCenterId").val(patName);
+					$("#callCenterHiddenId").val(regdno);
+					$("#myModalHighRisk").attr('data-procat', patName);
+					$("#suggesstion-box1_").hide();
+				} else {
+					$("#callCenterHiddenId").val("");
+					$("#callCenterId").val("");
+					$("#myModalHighRisk").attr('data-procat', "");
+					$("#suggesstion-box1_").hide();
+				}
+			}
+			function selectAutocompleteValueItem3() {
+				$("#suggesstion-box1_").hide();
+			}
+			function gridBack() {
+				$("#gridBacks").hide();
+				$("#dashId").show();
+				$("#hidedashboard").show();
+				$("#showdashboard").show();
+				$("#dashId").show();
+				$("#myGrid").hide();
+				$("#gridBack").hide();
+				$("#addCallInfo").hide();
+				$("#downloadAggrid").hide();
+			}
+			function downloadAggrid() {
+				var dataset = [];
+				gridOptions.api.forEachNodeAfterFilterAndSort(function(rowNode,
+						index) {
+					dataset.push(rowNode.data);
+				});
+				gridOptions.api.exportDataAsCsv(dataset);
+
+			}
+			function cancelCallCenterModal() {
+				$("#patientInformationModal").hide();
+				$("#myModalHighRisk").hide();
+			}
+		</script>
+
+		<script>
+			$(document).ready(
+					function() {
+						var district = $("#stId").val();
+						$.ajax({
+							type : "GET",
+							url : "bpo-dashboard-count-testDetails?district="
+									+ window.btoa(district),
+							success : function(response) {
+
+								if (response.message == "success") {
+									$("#totalRegs").text(response.body.id);
+									$("#requested").text(response.body.requested);  
+									$("#confirmed").text(response.body.confirmed);
+									$("#rejected").text(response.body.rejected);
+								}
+							},
+
+						});
+
+					})
+			
+				
+				function saveHighRisk() {
+					var data = {};
+					data.regdno = $("#callCenterHiddenId").val();
+					//data.patName = $("#patName").val();
+					data.ownName = $("#ownName").val();
+					data.patMob = $("#patMob").val();
+					data.revenueid = $("#revenueid").val();
+					data.date = $("#date").val();
+					data.time = $("#time").val();
+					data.remarks = $("#remarks").val();
+					console.log(data)
+					$.ajax({
+						type : "POST",
+						url : "bpo-dashboard-save",
+						dataType : "json",
+						contentType : "application/json",
+						data : JSON.stringify(data),
+						success : function(response) {
+							if (response.message == "Success") {
+								//After save to blank all the field in modal
+								$("#callCenterId").val("");
+								$("#patName").val("");
+								$("#ownName").val("");
+								 $("#patMob").val("");
+								 $("#revenueid").val("");
+								 $("#date").val("");
+								 $("#time").val("");
+								 $("#remarks").val("");
+								 $("#showdashboard").hide();
+								 $("#hidedashboard").show();
+								//After save to blank all the field in modal end
+								$("#myModalHighRisk").hide();
+								 agGrid.simpleHttpRequest({
+								        url: "bpo-dashboard-view-details",
+								    }).then(function(data) {
+								    	
+								        gridOptions1.api.setRowData(data);
+								    });
+						
+							} else {
+								console.log(response);
+							}
+						},
+						error : function(response) {
+							console.log(response);
+						}
+					})
+				}
+		</script>
+		<nav
+			class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+			<div
+				class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+				<a class="navbar-brand brand-logo" href="javascript:void(0);"><img src="../assets/dm/img/logo.png" alt="profile"></a> <a
+					class="navbar-brand brand-logo-mini" href="javascript:void(0);">
+				</a>
+			</div>
+			<div class="navbar-menu-wrapper d-flex align-items-stretch">
+			
+				<span style="font-size: 30px; cursor: pointer; margin-top: 15px;"
+					onclick="openNav()">&#9776;</span>
+				<div class="page-name">
+				
+					<select style="width: auto;">
+						<option value="9" th:text="${dpostateIdGet[0].dname}"></option>
+					</select> <input type="hidden" id="dmdistrictId"
+						th:value="${dpostateIdGet[0].dname}"> <select
+						id="cmbDist" name="cmbDist"
+						onchange="setDataAndImage(this.value);">
+						<input type="hidden" id="stId"
+						th:value="${dpostateIdGet[0].id}">
+					</select> <a href="/cmdashboard" class="dashtext" >DASHBOARD</a>
+				</div>
+
+				<ul class="navbar-nav navbar-nav-right">
+				
+					<li class="nav-item nav-profile dropdown"><select>
+							<option>English</option>
+							<option>ଓଡ଼ିଆ</option>
+					</select></li>
+
+					<li class="nav-item nav-logout d-lg-block"><a href="/logout"
+						title="Sign Out" class="nav-link"> <i class="fa fa-power-off"
+							style="color: #000;"></i>
+					</a></li>
+				</ul>
+				<button
+					class="navbar-toggler navbar-toggler-right d-lg-none align-self-center"
+					type="button" data-toggle="offcanvas">
+					<span class="mdi mdi-menu"></span>
+				</button>
+			</div>
+		</nav>
+		<!-- partial -->
+		<div class="container-fluid page-body-wrapper padding_0">
+			<nav class="sidebar sidebar-offcanvas" id="sidebar">
+				<div
+					class="nav-profile-text d-flex flex-column text-center logoname">
+					<div class="mb-2"></div>
+
+				</div>
+				<div align="center"
+					style="margin-top: 30px; font-size: 16px; color: #FFF;">
+					e-Swasthya</div>
+				<ul class="nav">
+					<li class="nav-item nav-profile"><a href="javascript:void(0);"
+						class="nav-link"> <input type="hidden" th:value="${logo}"
+							id="hidLogo" /> <input type="hidden" th:value="${cm}" id="hidCm" />
+							<input type="hidden" th:value="${countryId}" id="hidPcm" /> <input
+							type="hidden" th:value="${distName}" id="hiddistName" /> <input
+							type="hidden" th:value="${dname}" id="hidName" /> <input
+							type="hidden" th:value="${dmName}" id="cmnames" /> <input
+							type="hidden" th:value="${countryId}" id="hidPcms" /> <input
+							type="hidden" th:value="${distName}" id="hiddistNames" />
+							  <input type="hidden" id ="userIdDashboard" th:value="${session.USER_ID}">
+							<div style="height: 70px; width: 70px; margin: 0 auto;">
+								<img id="statelogo" class="img-fluid"
+									style="border-radius: 50%; height: 70px;">
+							</div>
+
+							<div align="center" style="margin-top: 5px; font-size: 16px;"
+								th:text="${dpostateIdGet[0].dname+' Government'}"></div>
+
+					</a></li>
+					<li class="nav-item nav-profile"><a href="javascript:void(0);"
+						class="nav-link">
+							<div style="height: 70px; width: 70px; margin: 0 auto;">
+								<img id="statecm" class="img-fluid" style="border-radius: 50%;">
+							</div>
+							<div align="center" style="margin-top: 15px; font-size: 16px;"
+								th:text="${dpostateIdGet[0].dmName}"></div>
+							<div align="center" style="margin-top: 5px; font-size: 16px;"
+								th:text="${dpostateIdGet[0].countryId}">Hon'ble
+								District Magistrate Of</div>
+							<div align="center" style="margin-top: 5px; font-size: 16px;"
+								th:text="${dpostateIdGet[0].dname}"></div>
+					</a></li>
+					<li class="nav-item nav-profile"><a href="javascript:void(0);"
+						class="nav-link">
+							<div align="center">
+								<i class="fa fa-phone fa-5x"></i> <span
+									class="login-status online"></span>
+								<!--change to offline or busy as needed-->
+							</div>
+							<div class="clearfix  mb-2"></div>
+							<div class="nav-profile-text d-flex flex-column text-center">
+								<span class="font-weight-bold mb-2">Contact No.</span> <span
+									class="dashtext" style="font-size: 24px;"
+									th:text="${dpostateIdGet[0].distName}">+91
+									9923848800</span>
+							</div>
+					</a></li>
+				</ul>
+			</nav>
+			<!-- partial -->
+			<div class="container-fluid" id="dashId">
+				<!-- partial -->
+				<div class="main-panel">
+
+					<div class="content-wrapper" id="showdashboard"
+						style="display: none;">
+							<input type="hidden" id=id>
+						<div class="col-xl-12" align="right" id="gridBacks">
+					<!-- 	<button id="addCallInfo" class="btn btn-primary"
+								onclick="addCallInfo()">Add Call Info</button> -->
+							<button id="gridBack" class="btn btn-primary"
+								onclick="gridBack()">Back</button>
+
+							<button id="downloadAggrid" class="btn btn-primary"
+								onclick="downloadAggrid()">
+								<i class="fa fa-download"></i>
+							</button>
+						</div>
+						<div id="myGrid" style="width: 100%; height: 550px;"
+							class="ag-theme-alpine"></div>
+					</div>
+					<div class="content-wrapper" id="hidedashboard">
+						<input type="hidden" id="moduleList" value="[MOD001]">
+						<div class="row" id="hidecontents">
+							<div class="col-md-12">
+								<div class="row">
+									<div class="col-md-3 stretch-card padding_5">
+										<div class="card card-img-holder text-white mini-stat"
+											style="background: #913ccd; height: 60px;">
+											<div class="card-body mini-stat-img">
+												<a href="#" onclick="hideDashboardContent()"> <span
+													class="font-weight-normal">High Risk</span> <span
+													id="totalRegs"></span> <i
+													class="fa fa-file fa-lg mdi-36px float-right icon"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+									
+									<div class="col-md-3 stretch-card padding_5">
+										<div class="card card-img-holder text-white mini-stat"
+											style="background: #2ca8c2; height: 60px;">
+											<div class="card-body mini-stat-img">
+												<a href="#" onclick="hideDashboardContent()"> <span
+													class="font-weight-normal">Requested</span> <span
+													id="requested"></span> <i
+													class="fa fa-file fa-lg mdi-36px float-right icon"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+									
+									<div class="col-md-3 stretch-card padding_5">
+										<div class="card card-img-holder text-white mini-stat"
+											style="background:#3000c6; height: 60px;">
+											<div class="card-body mini-stat-img">
+												<a href="#" onclick="hideDashboardContent()"> <span
+													class="font-weight-normal">Confirmed</span> <span
+													id="confirmed"></span> <i
+													class="fa fa-file fa-lg mdi-36px float-right icon"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+									
+									<div class="col-md-3 stretch-card padding_5">
+										<div class="card card-img-holder text-white mini-stat"
+											style="background: #839098; height: 60px;">
+											<div class="card-body mini-stat-img">
+												<a href="#" onclick="hideDashboardContent()"> <span
+													class="font-weight-normal">Rejected</span> <span
+													id="rejected"></span> <i
+													class="fa fa-file fa-lg mdi-36px float-right icon"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- partial -->
+						</div>
+
+						<div class="row">
+							<div class="col-md-12 padding_5">
+								<div class="row margin_topbot" id="hideTbl">
+									<div class="btn-hs">
+										<div class="input-style row">
+											<input type="text" id="searchBar" placeholder="Search.."
+												name="search" class="searchboxinput" onkeyup="cancelBar()"
+												oninput="onQuickFilterChanged()">
+											<div class="searchicon">
+												<a href="#"><span style="display: none" id="closeKey"
+													onclick="gridVendorOptions.api.setQuickFilter(null);$('#searchBar').val('');document.getElementById('closeKey').style.display='none';"
+													class="close_i">X</span></a> <a href="#"><i
+													class="fa fa-search"></i></a>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row" id="reqTable">
+									<div class="col-md-6 btn-hs">
+										<div class="font-design" id="totalReq">Call Info</div>
+									</div>
+									<input type="hidden" id="patientId">
+
+
+									<!-- <div class="col-xl-12" align="right" id="viewCallInfos">
+										
+											<button id="viewCallInfo" class="btn btn-primary"
+								onclick="patientInformationModal()">View Call Info</button>
+									</div> -->
+								</div>
+								<div id="myGrid1" style="width: 100%; height: 450px;"
+									class="ag-theme-alpine"></div>
+							</div>
+						</div>
+						<!-- main-panel ends -->
+					</div>
+					<!-- page-body-wrapper ends -->
+				</div>
+				<!-- container-scroller -->
+				<!-- plugins:js -->
+				<!-- plugins:js -->
+
+				<!-- End custom js for this page -->
+			</div>
+		</div>
+	</div>
+	
+	
+		<div id="myModalHighRisk" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content-md">
+						<div align="right">
+							<button class="btn4" id="BloodBankCancelBtnId"
+								onclick="cancelHighRisk()">CANCEL</button>
+							<button class="btn1" id="BloodBankBookBtnId"
+								onclick="saveHighRisk()">SAVE</button>
+						</div>
+				<div class="row">
+					<div class="col-md-6 ">
+						<div class="form-group">
+							<form autocomplete="off">
+								<div class="autocomplete">
+									<div>Call Center Name</div>
+									<input type="text" id="callCenterId" class="form-control"
+										onkeyup="getOrgNameAutoComplete()" style="line-height: 33px;">
+									<input type="hidden" id="callCenterHiddenId">
+								</div>
+							</form>
+							<div id="suggesstion-box1_" class="sugg-cls"></div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div>Patient Name</div>
+						<input type="text" class="form-control" id="patName"
+							autocomplete="off">
+					</div>
+					<div class="col-md-6">
+						<div>Regd No</div>
+						<input type="text" class="form-control" id="ownName"
+							autocomplete="off">
+					</div>
+					<div class="col-md-6">
+						<div>Mobile No</div>
+						<input type="text" class="form-control" id="patMob"
+							autocomplete="off">
+					</div>
+					<div class="col-md-6">
+						<div>Revenue id</div>
+						<input type="text" class="form-control" id="revenueid"
+							autocomplete="off">
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<div class="calendarbox3">
+								<label> DATE</label> <input type="text" id="date"
+									autocomplete="off" onblur="removeValid(event)"
+									th:attr="onkeyup=|formatDate('date','${session.DATEFORMAT_JS}')|">
+								<i class="ti-calendar picker_calendar" id="dobidCalendar"></i>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<div class="calendarbox3">
+								<label> TIME</label> <input type="text" id="time"
+									autocomplete="off" onblur="removeValid(event)"
+									th:attr="onkeyup=|formatDate('time','${session.DATEFORMAT_JS}')|">
+								<i class="ti-time picker_calendar" id="fromTimeCalendarTime"></i>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div>Remarks</div>
+						<textarea id="remarks" class="form-control"></textarea>
+					</div>
+				</div>
+			</div>
+			</div>
+			</div>
+			
+			<div id="patientInformationModal" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content-md">
+						<div align="right">
+							<button class="btn4" id="BloodBankCancelBtnId"
+								onclick="cancelCallCenterModal()">CANCEL</button>
+						</div>
+						<div class="row">
+							<div class="col-md-3">
+								<div>Patient Name</div>
+								<input type="text" class="form-control" id="patNames"
+									autocomplete="off">
+									<!-- <div id="patName"></div> -->
+							</div>
+							<div class="col-md-3">
+								<div>Regd No</div>
+							<input type="text" class="form-control" id="ownNames"
+									autocomplete="off">
+									<!-- <div  id="ownName"></div> -->
+							</div>
+							
+							<div class="col-md-3">
+								<div>Mobile No</div>
+							<input type="text" class="form-control" id="mobNames"
+									autocomplete="off">
+									<!-- <div  id="ownName"></div> -->
+							</div>
+							
+							<div class="col-md-3">
+								<div>Phc</div>
+							<input type="text" class="form-control" id="phc"
+									autocomplete="off">
+									<!-- <div  id="ownName"></div> -->
+							</div>
+							<div id="myGrid2" style="width: 100%; height: 300px;"
+						class="ag-theme-alpine"></div>
+					</div>
+				</div>
+			</div>
+			</div>
+	<!-- main-panel ends -->
+	<script src="../assets/js/extend/grid.js"></script>
+	<script src="../assets/js/extend/tree-table.js"></script>
+	<script src="../assets/js/extend/new-extend.js"></script>
+	<script src="../assets/js/extend/date-format.js"></script>
+
+	<script src="https://code.highcharts.com/highcharts.js"></script>
+	<script src="https://code.highcharts.com/modules/exporting.js"></script>
+	<script src="https://code.highcharts.com/modules/series-label.js"></script>
+	<script src="https://code.highcharts.com/modules/export-data.js"></script>
+	<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+	<script src="https://code.highcharts.com/highcharts-3d.js"></script>
+	<script src="https://code.highcharts.com/modules/no-data-to-display.js"></script>
+</body>
+</html>

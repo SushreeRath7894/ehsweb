@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+
+//get State list on change of Country
+function getStateList() {
+	var country = $("#country").val();
+
+	if (country) {
+
+		$("#state").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select State --");
+		$("#state").append(option);
+		$("#dist").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select District --");
+		$("#dist").append(option);
+		$("#city").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select City --");
+		$("#city").append(option);
+		$.ajax({
+			type : 'GET',
+			url : 'govt-scheme-getStateList?country=' + country,
+			contentType : false,
+			success : function(response) {
+				if (response.message == "success") {
+					$("#state").empty();
+					var option = $("<option>-- Select State --</option>");
+					$(option).val(null);
+					$(option).html("-- Select State --");
+					$("#state").append(option);
+					for (var i = 0; i < response.body.length; i++) {
+						var option = $("<option></option>");
+						$(option).val(response.body[i].key);
+						$(option).html(response.body[i].name);
+						$(option).attr("code", response.body[i].code);
+						$("#state").append(option);
+					}
+				}
+			},
+			error : function(e) {
+				alert("error");
+			}
+		});
+	} else {
+		$("#state").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select State --");
+		$("#state").append(option);
+		$("#dist").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select District --");
+		$("#dist").append(option);
+		$("#city").empty();
+		var option = $("<option></option>");
+		$(option).val(null);
+		$(option).html("-- Select City --");
+		$("#city").append(option);
+
+	}
+
+}
+
+function searchGovtScheme(){
+	var country=$("#country").val();
+	var state=$("#state").val();
+	var dist=$("#dist").val();
+	var city=$("#city").val();
+	$.ajax({
+		type : "GET",
+		url : "govt-scheme-search-list?country="+ country + "&state=" + state,
+		success : function(response) {
+			if (response.code == "success") {
+				var div = "";
+				if(response.body.length > 0) {
+					for(var i = 0; i < response.body.length; i++) {
+						$("#govtimg").empty();
+						var encodeurl = window.btoa(response.body[i].code);
+						div = div + '<div class="col-md-6"><div class="designbox"> <img style="width:100%;height: 300px;object-fit: cover;object-position: bottom;cursor:pointer;" src="'+response.body[i].name+'" class="img-fluid" onclick=openPdfInOtherTab("'+encodeurl+'")></div><div class="img-hover" onclick=openPdfInOtherTab("'+encodeurl+'")>'+response.body[i].key+'</div></div>';
+					}
+				} else {
+					$("#govtimg").empty();
+					div = '<div class="col-md-12"><div class="designbox">No Data Found</div></div>';
+				}
+				$("#govtimg").append(div)
+				
+			} else {
+				$("#govtimg").empty();
+				div = '<div class="col-md-12"><div class="nodatafoundcls">No Data Found</div></div>';
+				$("#govtimg").append(div)
+			}
+		},
+
+	});
+}
+
+function openPdfInOtherTab(encodeurl) {
+	var url = window.atob(encodeurl);
+	window.open(url,"_blank");
+}
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							
+							
+								<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp">GOVERNMENT SCHEME</div>
+										</div>
+									</div>
+								<div id="tab11" class="row">
+								<div class="col-md-11">
+									<div class="row" id="addData">
+											<div class="col-lg-3 col-md-6" id="a11">
+										<label for="email"></label>
+										<div class="form-group">
+											<div class="select">
+												<select id="country"
+													onchange="getStateList();getCountryCode();"
+													class="form-control">
+													<option value="">-- Select Country --</option>
+													<option th:each="c,iter:${countryList}" th:value="${c.key}"
+														th:text="${c.name}" th:attr="code=${c.code}"></option>
+												</select>
+											</div>
+										</div>
+									</div>
+										
+								<div class="col-lg-3 col-md-6" id="a12">
+										<label for="email"></label>
+										<div class="form-group">
+											<div class="select">
+												<select id="state" onchange="getDistList();"
+													class="form-control">
+													<option value="">-- Select State --</option>
+													<option th:each="c,iter:${stateList}" th:value="${c.key}"
+														th:text="${c.name}" th:attr="code=${c.code}"></option>
+												</select>
+											</div>
+										</div>
+									</div>
+
+								<!-- 
+									<div class="col-lg-3 col-md-6" id="a13">
+										<label for="email"></label>
+										<div class="form-group">
+											<div class="select">
+												<select id="dist" onchange="getCityList();"
+													class="form-control">
+													<option value="">-- Select District --</option>
+													<option th:each="c,iter:${distList}" th:value="${c.key}"
+														th:text="${c.name}"></option>
+												</select>
+											</div>
+										</div>
+									</div>
+
+								<div class="col-md-3" id="a14">
+										<label for="email"></label>
+										<div class="form-group">
+											<div class="select">
+												<select id="city" class="form-control">
+													<option value="">-- Select City --</option>
+													<option th:each="c,iter:${cityList}" th:value="${c.key}"
+														th:text="${c.name}"></option>
+												</select>
+											</div>
+										</div>
+									</div> -->
+									</div>
+									</div>
+									<div class="col-md-1">
+									
+									<button id="add1" class="btn1" onclick="searchGovtScheme()" style="margin-top:24px;" data-toggle="collapse" href="#multiCollapseExample1">Search</button>
+									</div>
+									
+
+									</div>
+									
+									<div class="collapse multi-collapse" id="multiCollapseExample1">
+										<div class="row" id="govtimg">
+											<!-- <div class="col-md-6">
+											    <div class="designbox"> <img id="govtimg" class="img-fluid"></div>
+											</div> -->
+											<!-- <div class="col-md-6">
+											    <div class="designbox"> <img src="../assets/images/ehsmainlogo.png" alt="" class="img-fluid"> </div>
+											</div> -->
+										</div>
+									</div>
+
+				
+							</div>
+						
+					</div>
+			
+</body>
+</html>

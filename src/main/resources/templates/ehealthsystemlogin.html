@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Login</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="../assets/js/lib/jquery-3.4.1.min.js"></script>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="../index-assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/validate.js"></script> -->
+
+
+<link type="text/css" rel="stylesheet"
+	href="../assets/css/lib/bootstrap.min.css">
+<script src="../assets/js/lib/jquery-3.4.1.min.js"></script>
+<script src="../assets/js/jquery.js"></script>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="../index-assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/validate.js"></script>
+
+<style type="text/css">
+.icon-crl .fa {
+	padding: 14px;
+	font-size: 25px;
+	width: 50px;
+	height: 50px;
+	text-align: center;
+	text-decoration: none;
+	background-color: #80bbdd;
+	margin: 5px 2px;
+	border-radius: 50%;
+	color: #fff;
+}
+
+.btn-reg a {
+	color: #fff
+}
+
+.login-container {
+	margin-top: 5%;
+	margin-bottom: 5%;
+}
+
+.login-form-1 {
+	padding-left: 5%;
+	padding-right: 5%;
+	background: #0076ba;
+	box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 9px 26px 0
+		rgba(0, 0, 0, 0.19);
+	height: 600px;
+}
+
+.login-form-1 h3 {
+	text-align: center;
+	color: #333;
+}
+
+.login-form-2 {
+	padding: 15% 5% 5%;
+	box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 9px 26px 0
+		rgba(0, 0, 0, 0.19);
+	height: 600px;
+}
+
+.login-form-2 h3 {
+	text-align: center;
+	color: #fff;
+}
+
+.login-container form {
+	padding: 10%;
+}
+.btnSubmit {
+	width: 50%;
+	border-radius: 1rem;
+	padding: 1.5%;
+	border: none;
+	cursor: pointer;
+}
+
+.login-form-1 .btnSubmit {
+	font-weight: 600;
+	color: #fff;
+	background-color: #0062cc;
+}
+
+.login-form-2 .btnSubmit {
+	font-weight: 600;
+	color: #0062cc;
+	background-color: #fff;
+}
+
+.login-form-2 .ForgetPwd {
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.login-form-1 .ForgetPwd {
+	color: #ccc;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.right-text {
+	font-size: 14px;
+	color: #0076ba;
+	vertical-align: middle;
+	font-weight: 600;
+	text-align: center;
+	position: relative;
+	top: 25%;
+}
+.logo img {
+	margin-bottom: 20px;
+	height: 90px;
+}
+
+.signin-txt {
+	font-size: 36px;
+	font-weight: 200;
+	margin: 3rem 0rem 2rem 0rem;
+	text-align: center;
+	color: #fff;
+}
+
+.form-control1 {
+	display: block;
+	width: 100%;
+	height: calc(1.5em + .75rem + 2px);
+	padding: .375rem .75rem;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #495057;
+	background-color: #fff;
+	background-clip: padding-box;
+	border-bottom: 1px solid #ced4da;
+	border-left: none;
+	border-right: none;
+	border-top: none;
+	border-radius: .25rem;
+	transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.form-control1:focus {
+	outline: none;
+	border-bottom: 1px solid #ced4da;
+}
+
+input[type='password'], input[type='text'] {
+	padding-left: 30px;
+}
+
+.input_icon i {
+	position: absolute;
+	bottom: 2px;
+	left: 5px;
+	width: 24px;
+	height: 24px;
+	color: #979797;
+}
+
+.btn-login {
+	color: #fff;
+	background-color: #ed1b24;
+	border-color: #d90710;
+	border-radius: 20px;
+	cursor: pointer;
+}
+
+.btn-login:hover {
+	color: #fff;
+	background-color: #d80e17;
+	border-color: #d90710;
+	border-radius: 20px;
+}
+
+.btn-reg {
+	color: #0076b9;
+	background-color: #ffffff;
+	border-color: #0076ba;
+	border-radius: 20px;
+}
+
+.btn-reg:hover {
+	color: #fff;
+	background-color: #0074f0;
+	border-color: #0074f0;
+	border-radius: 20px;
+	cursor: pointer;
+}
+
+.btn-reg2 {
+	color: #0076b9;
+	background-color: #ffffff;
+	border-color: #0076ba;
+	border-radius: 20px;
+}
+
+.btn-reg2:hover {
+	color: #0074f0;
+	background-color: #ffffff;
+	border-color: #0076ba;
+	border-radius: 20px;
+}
+
+.message {
+	color: red;
+	margin-bottom: 10px;
+	font-size: 12px;
+}
+</style>
+<script>
+	/* <!-- ############## Function to check Valid indian Mobile number with digit 0-9 and length=10 ############# -->
+	 <!-- ex:  9861098610 --> */
+	function checkMobileNumberIN(fieldId, message) {
+		var mobile = $('#' + fieldId).val();
+		var mobileReg = /^\d{10}$/;
+		/* /^[0][1-9]\d{9}$|^[1-9]\d{9}$/g; */
+		if (mobile != '') {
+			if (mobileReg.test(mobile)) {
+				return true;
+			} else {
+
+				$('#' + fieldId).focus();
+				$("#successDiv").empty()
+				$("#successDiv").append(message)
+				$("#successDiv").show();
+				return false;
+			}
+		} else {
+			$('#' + fieldId).focus();
+			$("#successDiv").empty()
+			$("#successDiv").append(message)
+			$("#successDiv").show();
+			return false;
+		}
+
+	}
+	function blankValidation(fieldId, fieldType, message) {
+
+		if (fieldType == "TextField") {
+			if ($('#' + fieldId).val() == '') {
+				$('#' + fieldId).focus();
+				$("#successDiv").empty()
+				$("#successDiv").append(message)
+				$("#successDiv").show();
+				return false;
+			}
+			return true;
+		}
+		if (fieldType == "password") {
+			if ($('#' + fieldId).val() == '') {
+				$('#' + fieldId).focus();
+				$("#invalidpassword").empty()
+				otpstatus = $("#otpstatus").val();
+				if (otpstatus == '0') {
+					$("#invalidpassword").append("Enter Otp")
+				} else {
+					$("#invalidpassword").append(message)
+				}
+				$("#invalidpassword").show();
+				return false;
+			}
+			return true;
+		}
+	}
+	function validateForm() {
+		otpstatus = $("#otpstatus").val();
+		if (!blankValidation("username", "TextField",
+				"Username can not be left blank")) {
+			return false;
+		}
+		if (!blankValidation("password", "password",
+				"Password can not be left blank")) {
+			return false;
+		} else {
+			if (otpstatus != "0") {
+				clearOtp();
+			} else {
+				if ($("#password").val() != $("#otpinsession").val()) {
+					$("#invalidpassword").show();
+					$("#invalidpassword").text("OTP didn't match")
+					return false;
+				} else
+					return true;
+			}
+		}
+	}
+	$(document)
+			.ready(
+					function() {
+						$("#userAcntOtpDiv").hide();
+						$("#otpDiv").hide();
+						$("#successDiv").hide();
+						$("#failureDiv").hide();
+						$("#invalidOTP").hide();
+						$("#invalidpassword").hide();
+						$("#passwordDiv").empty();
+						div = '<input type="password" class="form-control1" id="password" name="password" placeholder="Enter Password" onclick = "clearOtp()"> <span'
+			'class="input_icon"><i class="fa fa-lock"></i></span>';
+						$("#passwordDiv").append(div);
+					})
+	function registration() {
+		window.location.href = '/';
+		// window.open('register');
+
+	}
+	function emergencyResgistration() {
+		window.location.href = '/guest-register';
+	}
+
+	function clearOtp() {
+		mobile = window.btoa($("#username").val());
+		$.ajax({
+			type : "GET",
+			url : "login-clear-otp-column?mobile=" + mobile,
+			success : function(response) {
+				if (response.message == "success") {
+				}
+			}
+		})
+	}
+	function loginWithOtp() {
+		if (checkMobileNumberIN("username", "Please Enter Valid Mobile No...")) {
+			$("#username").attr("readonly", "readonly");
+			$("#passwordDiv").empty();
+			div = '<input type="password" class="form-control1" id="password" name="password" placeholder="Enter Otp.." autocomplete="off">'
+			$("#passwordDiv").append(div);
+			$("#passwordDiv").show();
+			$("#otpDiv").show();
+			$("#loginwithotpdiv").hide();
+			$("#invalidpassword").hide();
+			var mobile = $("#username").val();
+
+			$.ajax({
+				type : "GET",
+				url : "login-send-otp?mobile=" + mobile,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#otpinsession").val(response.code);
+						$("#submitDiv").removeClass("col-md-6")
+						$("#submitDiv").addClass("col-md-12")
+						$("#otpstatus").val("0")//otp status
+						$("#successDiv").show();
+						$("#failureDiv").hide();
+						$("#invalidOTP").hide();
+						$("#submit").text("Submit Otp");
+						$("#password").attr('maxlength','4');
+					} else {
+						$("#successDiv").hide();
+						$("#invalidOTP").hide();
+						$("#failureDiv").show();
+
+						$("#username").removeAttr("disabled");
+						$("#passwordDiv").show();
+						$("#otpDiv").hide();
+						$("#loginwithotpdiv").show();
+					}
+				},
+				error : function(response) {
+					console.log(response)
+					$("#successDiv").hide();
+					$("#invalidOTP").hide();
+					$("#failureDiv").show();
+					$("#username").removeAttr("disabled");
+					$("#passwordDiv").show();
+					$("#otpDiv").hide();
+					$("#loginwithotpdiv").show();
+					$("#submitotpdiv").hide();
+				}
+			});
+		}
+	}
+	function openUserAccountModal() {
+		$("#okModal").modal('show');
+	}
+	var globalotp = "";
+	function UserAccountOtpGenerate() {
+		$("#error_uhid").text('');
+		$("#error_useracnt").text('');
+		var uhid = $("#uhid").val();
+		$("#acntOtp").val('');
+		var user_account = $("#userAccount").val();
+		validate= true;
+		if(uhid.length == 0){
+			$("#error_uhid").text("User ID can't left blank")
+			validate = false
+		}
+		if(user_account.length < 8){
+			$("#error_useracnt").text("User Account Must be between 8 - 15 character")
+			validate = false
+		}
+		if(validate){
+			$.ajax({
+				type : "GET",
+				url : "user-account-check?uhid=" + uhid + "&username="
+						+ user_account,
+				success : function(response) {
+					if (response.code == "success") {
+						$("#error_otp").text(response.message)
+						globalotp = response.body.otp;
+						$("#userAcntDiv").hide();
+						$("#userAcntOtpDiv").show();
+						$("#otpButton").text("SUBMIT")
+						$("#otpButton").attr("onclick", 'submitOtp()')
+					} else {
+						if (response.message == "UHID is not exist") {
+							$("#error_uhid").text(response.message)
+							$("#uhid").focus();
+						}
+						if (response.message == "Username is already exist") {
+							$("#error_useracnt").text(response.message)
+							$("#userAccount").focus();
+						}
+					}
+				}
+			})
+		}
+	}
+	function submitOtp() {
+		tempotp = $("#acntOtp").val();
+		if (globalotp == tempotp) {
+			var uhid = $("#uhid").val();
+			var user_account = $("#userAccount").val();
+			$.ajax({
+				type : "GET",
+				url : "update-user-account?uhid=" + uhid + "&username="
+						+ user_account,
+				success : function(response) {
+						if(response.code=="success"){
+							if(response.message == "Username updated successfully"){
+								$("#userAcntOtpDiv").hide();
+								$("#userAcntDiv").hide();
+								var div = '<div>Updated Scuccessfully</div>'
+								$("#modalBody").append(div);
+								$("#otpButton").text("OK");
+								$("#otpButton").attr("onclick", 'clsoeModal()')
+							}
+						}
+					}
+				})
+		} else {
+			$("#error_otp").text("Otp didn't match.")
+		}
+	}
+	function clsoeModal(){
+		location.reload();
+	}
+	
+$(document).ready(function(){
+		var wrong=$("#wrongCredential").html();
+		if(wrong){
+			var userId = $("#hiddenUserId").val();
+	 		$.ajax({
+ 				type : "GET",
+ 				url : "/index-wrong-credentials?userId="+userId+"&wrong="+wrong,
+ 				dataType : "json",
+ 				success : function(response) {
+ 			
+ 				if (response.message == "Success") {
+ 			
+ 				} else {
+ 					console.log(response.message)
+ 				}
+ 			},
+ 			error : function(response) {
+ 				console.log(response);
+ 			}
+ 		})
+		}
+	
+	})
+</script>
+</head>
+<body>
+
+	<div class="container pt-3">
+		<div class="row justify-content-sm-center">
+			<div class="col-sm-9 col-md-9">
+				<div class="row">
+					<div class="col-md-6 login-form-1">
+						<div class="signin-txt">Sign In</div>
+						<div th:if="${param.error}"
+						 class="text-danger"   id="wrongCredential">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]
+						</div>
+						<input type="hidden" id = "hiddenUserId" th:value = "${session.USER_ID}">	
+						<span class="message" id="successDiv">OTP sent successfully
+							to your mobile number</span>
+						<span class="message" id="failureDiv">Something went wrong !
+							Please try again</span>
+						<span class="message" id="invalidOTP">Please enter valid otp</span>
+						<input type="hidden" id="otpstatus"> <input type="hidden"
+							id="otpinsession">
+						<form th:action="@{/login}" method="post"
+							onsubmit="return validateForm()">
+							<div class="input-group mb-3">
+								<input type="text" class="form-control1" id="username"
+									name="username" placeholder="Mobile Number"> <span
+									class="input_icon"><i class="fa fa-phone"></i></span>
+							</div>
+							<span class="message" id="invalidpassword">Password can't
+								blank</span>
+							<div class="input-group mb-3" id="passwordDiv"></div>
+							<div class="form-group" align="center">
+								<a href="/forgot-password" class="ForgetPwd">Forgot
+									Password?</a>
+							</div>
+							<div class="row">
+								<div class="col-md-12"  id="submitDiv">
+									<button class="btn btn-login btn-block mb-3" type="submit"
+										id="submit">Log In</button>
+								</div>
+								<div class="col-md-12" 
+									id="loginwithotpdiv">
+									<input type="button" class="btn btn-reg btn-block mb-3"
+										onclick="loginWithOtp();" value="Log In with OTP" />
+								</div>
+								<div class="col-md-12">
+									<button type="button" class="btn btn-reg2 btn-block mb-3"
+										style="background-color: #fff; cursor: pointer;"
+										onclick="openUserAccountModal()">Create User Account</button>
+								</div>
+								<div class="col-md-12">
+									<button type="button" class="btn-reg2 btn-block mb-3"
+										style="background-color: #fff; height: 60px; border:none; cursor:pointer" 
+										onclick="emergencyResgistration()">Doctor/Health Care
+										Professional Emergency Access</button>
+								</div>
+								<div class="col-md-12">
+									<input type="button" class="btn btn-reg btn-block mb-3"
+										onclick="registration();" value="Register" />
+								</div>
+							</div>
+							<!-- <div class="row">
+												<div class="col-md-12 mt-20" align="center">
+													<div class="icon-crl">
+														<a href="#" class="fa fa-facebook"></a> <a href="#"
+															class="fa fa-google"></a>
+													</div>
+												</div>
+											</div> -->
+						</form>
+					</div>
+					<div class="col-md-6 login-form-2">
+
+						<div class="logo" align="center">
+							<img src="assets/images/ehs_logo.png">
+						</div>
+						<div class="right-text">Internationally Patented Technology
+							interconnecting all Healthcare Service Providers on one single
+							Platform.</div>
+					</div>
+				</div>
+				<div id="okModal" class="modal fade" aria-modal="true"  
+					style="display: none; background-color:rgb(7 29 41 / 52%);">
+					<div class="modal-dialog modal-md" style="margin-top:230px;">
+						<div class="modal-content">
+							<div class="modal-header flex-column"></div>
+							<div class="modal-body" id="modalBody">
+								<div id="userAcntDiv">
+									<span id="error_uhid" class="message"></span>
+									<div class="input-group mb-3">
+										<input type="text" class="form-control1" id="uhid"
+											placeholder="Enter UHID..">
+									</div>
+									<span id="error_useracnt" class="message"></span>
+									<div class="input-group  mb-3">
+										<input type="text" class="form-control1" id="userAccount"
+											placeholder="Enter User Account" maxlength="15">
+									</div>
+								</div>
+								<div id="userAcntOtpDiv">
+									<div id="error_otp" class="message"></div>
+									<div class="input-group mb-3">
+										<input type="text" class="form-control1" id="acntOtp"
+											placeholder="Enter Otp" maxlength="4"
+											onkeyup="checkNum('acntOtp')">
+									</div>
+									<div class="form-group mb-3" align="center" >
+										<span style="cursor:pointer" onclick= "UserAccountOtpGenerate()">Re-Generate OTP</span>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer justify-content-center">
+								<button type="button" class="btn btn-primary"
+									onclick="UserAccountOtpGenerate()" style="cursor: pointer;"
+									id="otpButton">Generate Otp</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

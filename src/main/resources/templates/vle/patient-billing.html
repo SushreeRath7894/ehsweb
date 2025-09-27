@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>eHealthSystem</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style type="text/css">
+table {
+	table-layout: fixed;
+	width: 100%;
+}
+
+table td {
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.dct-dtl {
+	border-bottom: 2px solid #ccc;
+}
+
+.name-head {
+	font-size: 16px;
+	font-weight: 700;
+	color: #000;
+}
+
+.name-head span {
+	font-size: 15px;
+	color: #000;
+	font-weight: 400;
+	margin-left: 10px;
+}
+
+.name {
+	font-size: 15px;
+	color: #000;
+}
+
+.mb-10 {
+	margin-bottom: 10px;
+}
+
+.table td {
+	padding: 5px;
+}
+
+.table-bordered td, .table-bordered th {
+	border: 1px solid #a5a5a5;
+}
+
+.table thead th {
+	vertical-align: bottom;
+	border-bottom: 1px solid #a5a5a5;
+}
+
+.file i {
+	color: #004eff;
+}
+
+.mt-20 {
+	margin-top: 20px;
+}
+
+@media screen and (max-width: 900px) and (min-width: 600px) {
+	.container {
+		padding-right: 0px;
+		padding-left: 0px;
+		max-width: 603px;
+	}
+}
+
+@media screen and (max-width: 540px) {
+	table {
+		border: 0;
+	}
+	table caption {
+		font-size: 1.3em;
+	}
+	table thead {
+		border: none;
+		clip: rect(0, 0, 0, 0);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		width: 1px;
+	}
+	table tr {
+		border-bottom: 2px solid #a5a5a5;
+		display: block;
+		margin-bottom: .625em;
+	}
+	table td {
+		display: block;
+		font-size: .8em;
+		text-align: right;
+	}
+	table td::before {
+		content: attr(data-label);
+		float: left;
+		font-weight: bold;
+		text-transform: uppercase;
+	}
+	table td:last-child {
+		border-bottom: 0;
+	}
+	.table-bordered {
+  	border: none;
+}
+}
+</style>
+
+</head>
+<body>
+
+	<div class="container" th:each="c,iter:${BillingList}">
+		<div class="dct-dtl mb-10  mt-20">
+			<div class="row">
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Date:</div>
+						<div class="name" >Dr. Manasi
+							Pattnaik</div>  <!--  th:text="${c.doctorName}" -->
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head"> Address:</div>
+						<div class="name" >926,FC
+							ROAD,SHIVAJI NAGAR ADJACENT TU TUKARAM PADUKA</div>  <!-- th:text="${fulladdress}" -->
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Age:</div>
+						<div class="name" >MBBS</div>      <!-- th:text="${c.doctorEducation}" -->
+					</div>
+				</div>
+
+				<div class="col-md-6 col-6">
+					<div class="mb-10">
+						<div class="name-head">Patient Name:</div>
+						<div class="name" >+91-70580624025</div>    <!-- th:text="${c.doctorMobno}" -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-6">
+				<div class="name-head">Billing:</div>
+			</div>
+			<div class="col-md-6" align="right">
+				<div class="file">
+					<i class="fa fa-file-pdf-o"></i>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<table class="table table-bordered">
+					<thead>
+						<tr>
+							<th>Test Name</th>
+							<th>Quantity</th>
+							<th>Amount</th>
+						</tr>
+					</thead>
+					<tbody>
+						<!-- <tr th:each="c,iter:${prescriptionMedList}">
+							<td data-label="Name"
+								th:utext="${c.medicineName + '<br>' + c.medicingTiming}"></td>
+							<td data-label="Type" th:text="${c.medicineType}">Capsule</td>
+							<td data-label="Dosages" th:text="${c.dosage}">15days from 3
+								May 2017</td>
+							<td th:if="${c.remark != null && c.remark != ''}" data-label="Remarks" th:text="${c.remark}">&nbsp;</td>
+							<td th:unless="${c.remark != null && c.remark != ''}" data-label="Remarks" >&nbsp;</td>
+						</tr> -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style>
+</style>
+
+<style type="text/css">
+.padding_5 {
+	padding: 0px 5px;
+}
+
+.padding_right {
+	padding-right: 5px;
+}
+
+.padding_left {
+	padding-left: 5px;
+}
+
+.profile_sec {
+	background-color: #fff;
+	border-radius: 5px;
+	height: 630px;
+}
+
+.profile-img img {
+	height: 100px;
+	width: 100px;
+	border-radius: 50%;
+	border: 1px solid #0071c1;
+	margin: 20px 0px 10px;
+	position: relative;
+}
+
+.change-pf {
+	height: 35px;
+	width: 35px;
+	background-color: #056fe2;
+	color: #fff;
+	border-radius: 50%;
+	position: absolute;
+	padding: 5px;
+	right: 50%;
+	top: 85px;
+	margin-right: -50px;
+}
+
+.user-nm {
+	font-size: 16px;
+	color: #000;
+	text-align: center;
+	font-weight: 500;
+	padding-bottom: 10px;
+}
+
+.user-dtl {
+	border-top: 1px dashed #0071c1;
+	padding: 10px;
+}
+
+/* . {
+	margin-bottom: 10px;
+}
+ */
+.mb-8 {
+	margin-bottom: 4px;
+}
+
+.right_tbl_sec {
+	background-color: #fff;
+	border-radius: 5px;
+	margin-bottom: 10px;
+	height: 270px;
+}
+
+.maincontentsec {
+	float: left;
+	padding: 10px 0;
+	width: 97%;
+	max-height: 800px;
+	margin-left: 8px;
+}
+
+.tbl-scrl {
+	height: 220px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+.tbl-scrl2 {
+	height: 312px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+.vital_card {
+	background-color: #fff;
+	border-radius: 5px;
+	margin-bottom: 10px;
+	height: 349px;
+}
+
+.col-md-pd {
+	padding-right: 0px !important;
+	padding-left: 14px !important
+}
+
+#upload-photo {
+	opacity: 0;
+	position: absolute;
+	/* z-index: -1; */
+	height: 35px;
+	width: 35px;
+	right: 0px;
+	z-index: 999;
+	border-radius: 50%;
+}
+
+.pd-10 {
+	padding: 10px;
+}
+
+.modal-body {
+	width: 375px;
+	margin-right: 16px;
+	position: relative;
+	top: 0px;
+	float: none;
+}
+
+.modal-content-md {
+	padding: 15px 14px;
+	position: relative;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	background-color: #fff;
+	background-clip: padding-box;
+	border: 7px solid rgba(0, 0, 0, .2);
+	border-radius: .3rem;
+	outline: 0;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script>
+	$(document)
+			.ready(
+					function() {
+						//date Formater
+
+						//var dateFormat = localStorage.getItem("dateFormat");
+                        var maxBirthdayDate = new Date();
+						maxBirthdayDate.setFullYear(maxBirthdayDate
+								.getFullYear() -21);
+						$("#dobidCalendar").datetimepicker({
+							format : 'd-m-Y',
+							closeOnDateSelect : true,
+							timepicker : false,
+							maxDate : maxBirthdayDate,
+						}).on("change", function() {
+							$('#birthDates').val($(this).val());
+						})
+
+						$('#birthDates').blur(function() {
+							$("#dobidCalendar").val($(this).val());
+						})
+						
+						
+	/* 		
+	var dateFormat = localStorage.getItem("dateFormat");
+						var maxBirthdayDate = new Date();
+						maxBirthdayDate.setFullYear(maxBirthdayDate
+								.getFullYear() - 18);
+						//Personal Details
+						$("#dobidCalendar").datetimepicker({
+							format : dateFormat,
+							closeOnDateSelect : true,
+							timepicker : false,
+							maxDate : maxBirthdayDate,
+						}).on("change", function() {
+							$('#birthDates').val($(this).val());
+						})
+						$('#birthDates').blur(function() {
+							$("#dobidCalendar").val($(this).val());
+						})
+						 */
+						
+
+						$("#imageHideShow").hide();
+						$("#tab12").hide();
+						$("#tab14").hide();
+						$("#tab16").hide();
+						$("#save").hide();
+						$("#cancel").hide();
+						$("#cancel1").hide();
+						$("#cancel2").hide();
+						$("#save1").hide();
+						$("#save2").hide();
+						//Doctor Profile
+						$
+								.ajax({
+									type : "GET",
+									url : "view-my-profile-edit",
+									success : function(response) {
+										if (response.message == "Success") {
+											//alert(response.body.profileImg)
+											$("#doctorName").html(
+													response.body.doctorName);
+											$("#birthDate").html(
+													response.body.birthDate);
+											$("#gender").html(
+													response.body.gender);
+											$("#education").html(
+													response.body.education);
+											$("#speciality").html(
+													response.body.speciality);
+											$("#organisation").html(
+													response.body.organisation);
+
+											$('#imgemp').attr('src', '');
+											if (response.body.profileImg != null
+													&& response.body.profileImg != "") {
+												$('#imgemp')
+														.attr(
+																'src',
+																response.body.profileImg);
+											} else {
+												$('#imgemp')
+														.attr('src',
+																'../assets/images/user_img.jpg');
+											}
+											var ex = response.body.docExperience;
+											if (ex != null) {
+												$("#docExperience").html(
+														ex + "years");
+											} else {
+												$("#docExperience").html(" ");
+											}
+
+										}
+									},
+								});
+
+						//Doctor Identification
+						$
+								.ajax({
+									type : "GET",
+									url : "view-my-profile-identification",
+									success : function(response) {
+										if (response.message == "Success") {
+											//alert(response.body.drProfDoc)
+											$("#imaNo").html(
+													response.body.imaNo);
+											$("#panCardNo").html(
+													response.body.panCardNo);
+											$("#passportNo").html(
+													response.body.passportNo);
+											$("#adharNo").html(
+													response.body.adharNo);
+											$("#votorCardNo").html(
+													response.body.votorCardNo);
+											$("#licenseNo").html(
+													response.body.licenseNo);
+											$("#licenseAuthority")
+													.html(
+															response.body.licenseAuthority);
+
+											$('#imgLocs').attr('src', '');
+											if (response.body.drProfDoc != null
+													&& response.body.drProfDoc != "") {
+												$('#imgLocs')
+														.attr(
+																'src',
+																response.body.drProfDoc);
+											} else {
+												$('#imgLocs')
+														.attr('src',
+																'../assets/images/noimage.jpg');
+											}
+										}
+									},
+								});
+
+						//Home Address
+						$
+								.ajax({
+									type : "GET",
+									url : "view-my-profile-home-address-view",
+									success : function(response) {
+
+										if (response.message == "Success") {
+
+											$("#countryName").html(
+													response.body.countryName);
+											$("#stateName").html(
+													response.body.stateName);
+											$("#districtName").html(
+													response.body.districtName);
+											$("#cityName").html(
+													response.body.cityName);
+											$("#address").html(
+													response.body.address);
+											$("#zipCode").html(
+													response.body.zipCode);
+											$("#email").html(
+													response.body.email);
+											$("#mobile").html(
+													response.body.mobile);
+											$("#office").html(
+													response.body.office);
+											$("#workLocation").html(
+													response.body.workLocation);
+
+										}
+									},
+								});
+
+						$
+								.ajax({
+									type : "GET",
+									url : "view-my-profile-my-attachment",
+									success : function(response) {
+										//console.log(response);
+										if (response.message == "Success") {
+											$("#tbodyid").empty();
+											var documentList = response.body[0].documentList;
+											for (var i = 0; i < documentList.length; i++) {
+												var filenm = documentList[i].fileName;
+												var ext = filenm.split(".");
+												var atid = i + 1;
+												documentList[i].attachmentId = atid;
+												if (ext[1] == "pdf") {
+													var div2 = '<tr>'
+															+ '<td class="user-id"  onclick="editDocumentAttachment()">'
+															+ documentList[i].attachmentId
+															+ '</td>'
+															+ '<td>'
+															+ documentList[i].documnentName
+															+ '</td>'
+															+ '<td>'
+															+ '<i class ="fa fa-file-pdf-o"  style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=downloadFile("'
+															+ filenm
+															+ '")></i>'
+															+ '</td>' + '</tr>';
+													$("#tbodyid").append(div2)
+												} else {
+													var div2 = '<tr>'
+															+ '<td class="user-id"  onclick="editDocumentAttachment()">'
+															+ documentList[i].attachmentId
+															+ '</td>'
+															+ '<td>'
+															+ documentList[i].documnentName
+															+ '</td>'
+															+ '<td>'
+															+ '<i class ="fa fa-image" style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=downloadFile("'
+															+ filenm
+															+ '")></i>'
+															+ '</td>' + '</tr>';
+													$("#tbodyid").append(div2)
+												}
+
+											}
+										}
+									},
+								});
+
+					});
+	/*onclick Download*/
+	function downloadFile(id) {
+		window.open("/document/profile/" + id, '_blank');
+	}
+	//Edit Button For Doctor Profile
+	function editDoctorProfile() {
+		$("#cancel").show();
+		$("#save").show();
+		$("#edit").hide();
+		$("#tab12").show();
+		$("#tab11").hide();
+		$("#imageHideShow").show();
+
+		$.ajax({
+			type : "GET",
+			url : "view-my-profile-edit",
+			success : function(response) {
+				if (response.message == "Success") {
+
+					$("#birthDates").val(response.body.birthDate);
+					$("#genders").html(response.body.gender);
+					$("#educations").val(response.body.education);
+					$("#specialitys").html(response.body.speciality);
+					$("#organisations").html(response.body.organisation);
+					$("#docExperiences").val(response.body.docExperience);
+
+				}
+			},
+		});
+	}
+
+	//Edit Button For Doctor Identification
+	function editDoctorIdentification() {
+		$("#save1").show();
+		$("#cancel1").show();
+		$("#tab14").show();
+		$("#tab13").hide();
+		$("#edit1").hide();
+		$
+				.ajax({
+					type : "GET",
+					url : "view-my-profile-identification",
+					success : function(response) {
+						if (response.message == "Success") {
+
+							$("#imaNos").val(response.body.imaNo);
+							$("#panCardNos").val(response.body.panCardNo);
+							$("#passportNos").val(response.body.passportNo);
+							$("#adharNos").val(response.body.adharNo);
+							$("#votorCardNos").val(response.body.votorCardNo);
+							$("#licenseNos").val(response.body.licenseNo);
+							$("#licenseAuthoritys").val(
+									response.body.licenseAuthority);
+
+							$('#imgLoc').attr('src', '');
+							if (response.body.drProfDoc != null
+									&& response.body.drProfDoc != "") {
+								$('#imgLoc').attr('src',
+										response.body.drProfDoc);
+							} else {
+								$('#imgLoc').attr('src',
+										'../assets/images/noimage.jpg');
+							}
+						}
+					},
+				});
+	}
+
+	//Home Address Edit
+
+	function editDoctorContactDetails() {
+		$("#tab16").show();
+		$("#tab15").hide();
+		$("#save2").show();
+		$("#cancel2").show();
+		$("#edit2").hide();
+		$.ajax({
+			type : "GET",
+			url : "view-my-profile-home-address",
+			success : function(response) {
+				if (response.message == "Success") {
+					$("#countrys").val(response.body.country);
+					$("#selectedCountryId").val(response.body.country);
+					$("#selectedCountryId").text(
+							$("#countrys option:selected").text());
+					$("#states").val(response.body.state);
+					$("#selectedStateIdId").val(response.body.state);
+					$("#selectedStateIdId").text(
+							$("#states option:selected").text());
+
+					$("#districts").val(response.body.district);
+					$("#citys").val(response.body.city);
+					var con = response.body.country;
+					var st = response.body.state;
+					getStateListtEdit(con, st);
+
+					var dt = response.body.district;
+					getdistListtEdit(st, dt);
+
+					var ct = response.body.city;
+					getCityListEdit(dt, ct);
+
+					$("#addresss").val(response.body.address);
+					$("#zipCodes").val(response.body.zipCode);
+					$("#emails").val(response.body.email);
+					$("#mobiles").val(response.body.mobile);
+					$("#offices").val(response.body.office);
+					$("workLocations").val(response.body.workLocation)
+				}
+			},
+		});
+
+	}
+
+	// Function for Doctor Profile Save
+
+	function saveDoctorProfile() {
+		$("#cancel").show();
+		$("#imageHideShow").hide();
+		var obj = {};
+		var validation = true;
+		obj.doctorId = $("#doctorId").val();
+		obj.education = $("#educations").val();
+		obj.profileImg = $("#fileUploadProfile").val();
+		obj.birthDate = $("#birthDates").val();
+		obj.docExperience = $("#docExperiences").val();
+		if (obj.education == null || obj.education == "") {
+			validation = validationUpdated("Education  Required", "educations");
+		}
+
+		if (obj.birthDate == null || obj.birthDate == "") {
+			validation = validationUpdated("BirthDate  Required", "birthDates");
+		}
+
+		if (obj.docExperience == null || obj.docExperience == "") {
+			validation = validationUpdated("Experience  Required",
+					"docExperiences");
+		}
+		if (validation) {
+			$
+					.ajax({
+						type : "POST",
+						url : "view-my-profile-add",
+						contentType : "application/json",
+						data : JSON.stringify(obj),
+						success : function(response) {
+
+							if (response.message == "Success") {
+								$("#cancel").hide();
+								$("#tab11").show();
+								$("#tab12").hide();
+								$("#edit").show();
+								$("#save").hide();
+								$
+										.ajax({
+											type : "GET",
+											url : "view-my-profile-edit",
+											success : function(response) {
+												if (response.message == "Success") {
+
+													$("#education")
+															.html(
+																	response.body.education);
+													$('#imgemp')
+															.attr('src', '');
+													if (response.body.profileImg != null
+															&& response.body.profileImg != "") {
+														$('#imgemp')
+																.attr(
+																		'src',
+																		response.body.profileImg);
+													} else {
+														$('#imgemp')
+																.attr('src',
+																		'../assets/images/user_img.jpg');
+													}
+													$("#birthDate")
+															.html(
+																	response.body.birthDate);
+
+													var ex = response.body.docExperience;
+													if (ex != null) {
+														$("#docExperience")
+																.html(
+																		ex
+																				+ "years");
+													} else {
+														$("#docExperience")
+																.html(" ");
+													}
+												}
+											},
+										});
+
+							}
+						},
+						error : function(data) {
+							console.log(data);
+						}
+					})
+		}
+
+	}
+	// Function for Doctor Identification Save
+	function saveDoctorIdentification() {
+		$("#cancel1").show();
+
+		var obj = {};
+		obj.doctorId = $("#doctorId").val();
+		obj.imaNo = $("#imaNos").val();
+		obj.panCardNo = $("#panCardNos").val();
+		obj.passportNo = $("#passportNos").val();
+		obj.adharNo = $("#adharNos").val();
+		obj.votorCardNo = $("#votorCardNos").val();
+		obj.licenseNo = $("#licenseNos").val();
+		obj.licenseAuthority = $("#licenseAuthoritys").val();
+		obj.digitalSign = $("#fileUpload").val();
+		pancardVal();
+		passportVal();
+		adharaVal();
+		votercardVal();
+		licenseVal();
+		var validation = true;
+		if (obj.imaNo == null || obj.imaNo == "") {
+			validation = validationUpdated("IMA No  Required", "imaNos");
+		}
+		if (obj.panCardNo == null || obj.panCardNo == "") {
+			validation = validationUpdated("PanCard No  Required", "panCardNos");
+		}
+		if (obj.passportNo == null || obj.passportNo == "") {
+			validation = validationUpdated("Passport No  Required",
+					"passportNos");
+		}
+		if (obj.aadharNo == null || obj.aadharNo == "") {
+			validation = validationUpdated("Aadhar No  Required", "adharNos");
+		}
+		if (obj.votarNo == null || obj.votarNo == "") {
+			validation = validationUpdated("Votar No  Required", "votorCardNos");
+		}
+		if (obj.licenseNo == null || obj.licenseNo == "") {
+			validation = validationUpdated("License No  Required", "licenseNos");
+		}
+		if (obj.licenseAuthority == null || obj.licenseAuthority == "") {
+			validation = validationUpdated("LicenseAuthority Required",
+					"licenseAuthoritys");
+		}
+		if (obj.digitalSign == null || obj.digitalSign == "") {
+			validation = validationUpdated("LicenseAuthority Required",
+					"fileUpload");
+		}
+		if (validation && pancardValid && passportValid && adharaValid
+				&& votercardValid && licenseValid) {
+
+			$
+					.ajax({
+						type : "POST",
+						url : "view-my-profile-add-identification",
+						contentType : "application/json",
+						data : JSON.stringify(obj),
+						success : function(response) {
+
+							if (response.message == "Success") {
+								$("#cancel1").hide();
+								$("#tab14").hide();
+								$("#tab13").show();
+								$("#save1").hide();
+								$("#edit1").show();
+
+								$
+										.ajax({
+											type : "GET",
+											url : "view-my-profile-identification",
+											success : function(response) {
+												if (response.message == "Success") {
+													$("#imaNo")
+															.html(
+																	response.body.imaNo);
+													$("#panCardNo")
+															.html(
+																	response.body.panCardNo);
+													$("#passportNo")
+															.html(
+																	response.body.passportNo);
+													$("#adharNo")
+															.html(
+																	response.body.adharNo);
+													$("#votorCardNo")
+															.html(
+																	response.body.votorCardNo);
+													$("#licenseNo")
+															.html(
+																	response.body.licenseNo);
+													$("#licenseAuthority")
+															.html(
+																	response.body.licenseAuthority);
+
+													$('#imgLocs').attr('src',
+															'');
+													if (response.body.drProfDoc != null
+															&& response.body.drProfDoc != "") {
+														$('#imgLocs')
+																.attr(
+																		'src',
+																		response.body.drProfDoc);
+													} else {
+														$('#imgLocs')
+																.attr('src',
+																		'../assets/images/noimage.jpg');
+													}
+												}
+											},
+										});
+
+							}
+						},
+						error : function(data) {
+							console.log(data);
+						}
+					})
+		}
+	}
+
+	// Function for Doctor Contact Details Save
+	function saveDoctorContactDetails() {
+		$("#cancel2").hide();
+		var obj = {};
+		obj.doctorId = $("#doctorId").val();
+		obj.country = $("#countrys").val();
+		obj.state = $("#states").val();
+		obj.district = $("#districts").val();
+		obj.city = $("#citys").val();
+		obj.address = $("#addresss").val();
+		obj.zipCode = $("#zipCodes").val();
+		obj.mobile = $("#mobiles").val();
+		obj.office = $("#offices").val();
+		obj.email = $("#emails").val();
+		obj.workLocation = $("#workLocations").val();
+		zipcodeVal();
+		mailVal();
+		mobVal3();
+		var validation = true;
+		if (validation && mailValid && zipcodeValid) {
+
+			$
+					.ajax({
+						type : "POST",
+						url : "view-my-profile-contact-details-add",
+						contentType : "application/json",
+						data : JSON.stringify(obj),
+						success : function(response) {
+
+							if (response.message == "Success") {
+								$("#cancel2").hide();
+								$("#tab16").hide();
+								$("#tab15").show();
+								$("#save2").hide();
+								$("#edit2").show();
+								$
+										.ajax({
+											type : "GET",
+											url : "view-my-profile-home-address-view",
+											success : function(response) {
+
+												if (response.message == "Success") {
+
+													$("#countryName")
+															.html(
+																	response.body.countryName);
+													$("#stateName")
+															.html(
+																	response.body.stateName);
+													$("#districtName")
+															.html(
+																	response.body.districtName);
+													$("#cityName")
+															.html(
+																	response.body.cityName);
+													$("#address")
+															.html(
+																	response.body.address);
+													$("#zipCode")
+															.html(
+																	response.body.zipCode);
+													$("#email")
+															.html(
+																	response.body.email);
+													$("#mobile")
+															.html(
+																	response.body.mobile);
+													$("#office")
+															.html(
+																	response.body.office);
+													$("#workLocation")
+															.html(
+																	response.body.workLocation);
+
+												}
+											},
+										});
+
+							}
+						},
+						error : function(data) {
+							console.log(data);
+						}
+					})
+		}
+	}
+
+	//get State list on change of Country
+	function getStateList(id) {
+		appendDiv(this.event);
+		var country = id;
+		if (country) {
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getStateList?country=' + country,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#states").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#states").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#states").append(option);
+						}
+						getDropDown("custom-select-state", "stateOptionid",
+								"selectedStateIdId", "getDistList");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#dist").append(option);
+
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#city").append(option);
+
+		}
+		getDropDown("custom-select-state", "stateOptionid",
+				"selectedStateIdId", "getDistList");
+		getDropDown("custom-select-dist", "distOptionid", "selectedDistId",
+				"getCityList");
+		getDropDown("custom-select-city", "cityOptionid", "selectedCityId",
+				"setCity");
+	}
+	//get State list on change of Country Edit
+	function getStateListtEdit(con, st) {
+		var country = con;
+		if (country) {
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getStateList?country=' + country,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#states").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#states").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#states").append(option);
+						}
+						$("#states").val(st);
+						getDropDown("custom-select-state", "stateOptionid",
+								"selectedStateIdId", "getDistList");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#city").append(option);
+
+		}
+
+	}
+
+	//get Dist list on change of State
+	function getDistList(id) {
+		appendDiv(this.event);
+		var state = id;
+		if (state) {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getDistList?state=' + state,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+
+						$("#districts").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#districts").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#districts").append(option);
+						}
+						getDropDown("custom-select-dist", "distOptionid",
+								"selectedDistId", "getCityList");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+		}
+		getDropDown("custom-select-dist", "distOptionid", "selectedDistId",
+				"getCityList");
+		getDropDown("custom-select-city", "cityOptionid", "selectedCityId",
+				"setCity");
+	}
+	//get Dist list on change of Country Edit
+	function getdistListtEdit(st, dt) {
+		var state = st;
+
+		if (state) {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getDistList?state=' + state,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+
+						$("#districts").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#districts").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#districts").append(option);
+						}
+
+						$("#districts").val(dt);
+						getDropDown("custom-select-dist", "distOptionid",
+								"selectedDistId", "getCityList");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#city").append(option);
+		}
+	}
+	//get City list on change of Dist
+	function getCityList(id) {
+		appendDiv(this.event);
+		var dist = id;
+		if (dist) {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getCityList?dist=' + dist,
+				contentType : false,
+				success : function(response) {
+					console.log(response)
+					if (response.message == "success") {
+						$("#citys").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#citys").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#citys").append(option);
+						}
+						getDropDown("custom-select-city", "cityOptionid",
+								"selectedCityId", "setCity");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+		}
+		getDropDown("custom-select-city", "cityOptionid", "selectedCityId",
+				"setCity");
+	}
+	//get City list on change of Dist Edit
+	function getCityListEdit(dt, ct) {
+		var dist = dt;
+		if (dist) {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'view-my-profile-getCityList?dist=' + dist,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#citys").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#citys").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#citys").append(option);
+						}
+						$("#citys").val(ct);
+						getDropDown("custom-select-city", "cityOptionid",
+								"selectedCityId", "setCity");
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+		}
+	}
+	function setCity(id) {
+		appendDiv(this.event);
+		$("#citys").val(id);
+	}
+	//Profile Image Upload & Delete Strats
+
+	function saveFile() {
+
+		var uFile = $('#fileUpload')[0].files[0];
+		var fileName = $('#fileUpload').val();
+		var iURL = URL.createObjectURL(uFile);
+		var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class=''></i></a></div>";
+		$("#uploadedBillDocDiv_").html(LightImg);
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var iURL = URL.createObjectURL(uFile);
+
+		$('#imgLoc').attr('src', '');
+		$('#imgLoc').attr('src', iURL);
+
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+
+		$.ajax({
+			type : "POST",
+			url : "view-my-profile-upload-file",
+			enctype : "multipart/form-data",
+			contentType : false,
+			data : fileData,
+			processData : false,
+			cache : false,
+			success : function(response) {
+
+			},
+			error : function(e) {
+
+			}
+		});
+	}
+
+	/*Modal Attachment show*/
+
+	function editDoctorAttachment() {
+
+		$("#myModalAttachment").show()
+		$("#doctbodyDatamulti").empty();
+		var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+				+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+				+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_0" onblur="checkForDuplicateEntry(event)"></div></td>'
+
+				+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDocName_0" id="uploadForDoc_0"> <i class="ti-plus" id="clickImgDoc_0"></i> </label>'
+
+				+ '<div class="controls"> <input type="file" class="document" id="uploadDocName_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadDocHidden_0" class="uploadHidCls">'
+
+				+ '<div id="uploadedDocBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageDocName_0" class="imageName"></div><div id="dltImageDoc_0" class="dltImage"></div><input type="hidden" id="editId_0></td>'
+				+ '<td style="display:none"><div class="form-group">  </div></td>'
+				+ '</tr>';
+
+		$("#doctbodyDatamulti").append(tbl);
+
+	}
+
+	/*cancel modals */
+
+	function cancelModalBtn() {
+
+		$("#myModalAttachment").hide();
+
+	}
+
+	/*Document Upload save*/
+
+	function saveMultiFile(event) {
+
+		var AssignItemQty = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var currentFldId = "#" + currentFldId;
+
+		var uFile = $(currentFldId)[0].files[0];
+		var fileName = event.currentTarget.value;
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var extension = fileName.split(".");
+
+		var iURL = URL.createObjectURL(uFile);
+		$("#uploadedDocBillDiv_" + counter).html("");
+		if (extension[1] != null && extension[1] != "") {
+			$("#uploadDocHidden_" + counter).val('');
+		}
+		if (extension[1] == "jpg" || extension[1] == "png"
+				|| extension[1] == "jpeg") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-picture-o'></i></a></span>";
+		} else if (extension[1] == "pdf") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-pdf-o'></i> </a></span>";
+		} else if (extension[1] == "xls" || extension[1] == "xlsx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-excel-o'></i></a></span>";
+		} else if (extension[1] == "doc" || extension[1] == "dox"
+				|| extension[1] == "docx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-word-o'></i></a></span>";
+		} else {
+			var LightImg = "<span class='uploadicon position-l '> </div>";
+		}
+		var dltImg = "<i class='ti-close position-l rmv1' onclick='openDeleteConfirm()'></i>";
+		$("#uploadedDocBillDiv_" + counter).html(LightImg);
+		$("#imageDocName_" + counter).html(fileName);
+		$("#dltImageDoc_" + counter).html(dltImg);
+		$("#dltImageDoc_" + counter).addClass("custom-file-delete");
+
+		$("#clickImgDoc_" + counter).removeClass("ti-plus");
+		$("#clickImgDoc_" + counter).addClass("ti-pencil");
+
+	}
+
+	//addmore doc fun 
+
+	function addMore1() {
+
+		var lengthOfTableRow = $("#doctbodyDatamulti").children('tr').length;
+		var cloneHtml = $("#docTblMulti tbody tr:first").clone();
+
+		$("#docTblMulti tbody")
+				.append($("#docTblMulti tbody tr:first").clone());
+		$("#myTable tbody tr td:last").html("");
+		//var addMore = '<button type="button" class="btn btn-primary tr_clone_add" name="add" onclick="addMore1();"><span class="ti-plus"></span></button>&nbsp;'
+
+		$("#docTblMulti tbody tr:last").find(".documentclss").val("");
+		$("#docTblMulti tbody tr:last").find(".docNoclss").val("");
+		$("#docTblMulti tbody tr:last").find(".documentclssup").val("");
+		$("#docTblMulti tbody tr:last").find(".uploadedBillCls").empty();
+		$("#docTblMulti tbody tr:last").find(".uploadHidCls").empty();
+		$("#docTblMulti tbody tr:last").find(".uploadHidCls").val('');
+		$("#docTblMulti tbody tr:last").find(".imageName").empty();
+		$("#docTblMulti tbody tr:last").find(".dltImage").empty();
+
+		var j = 0;
+		$("#docTblMulti > #doctbodyDatamulti > tr").each(function(i) {
+
+			var selectInput = $(this).find('select');
+			var textInput = $(this).find('input');
+			var fileInput = $(this).find('file');
+			var divInput = $(this).find('div');
+			var label = $(this).find('label');
+			var iInput = $(this).find('i');
+
+			selectInput.eq(0).attr('id', "docid_" + i);
+			textInput.eq(1).attr('id', "docnoid_" + i);
+			label.eq(1).attr('for', "uploadDocName_" + i);
+			iInput.eq(0).attr('id', "clickImgDoc_" + i);
+			textInput.eq(2).attr('id', "uploadDocName_" + i);
+			textInput.eq(3).attr('id', "uploadDocHidden_" + i);
+			divInput.eq(4).attr('id', "uploadedDocBillDiv_" + i);
+			divInput.eq(5).attr('id', "imageDocName_" + i);
+			divInput.eq(6).attr('id', "dltImageDoc_" + i);
+
+			j++;
+		})
+		$("#clickImgDoc_" + (j - 1)).removeClass("ti-pencil");
+		$("#clickImgDoc_" + (j - 1)).addClass("ti-plus");
+
+	}
+
+	//checkEmpty() for Document 
+
+	function checkEmpty() {
+		var infofileName = true;
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyDatamulti > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			addMore1()
+		}
+	}
+
+	//function to check duplicate entry of document name
+	function checkForDuplicateEntry(event) {
+		var document = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var count = 0;
+		$(".docNoclss").each(function() {
+			if (document == $(this).val()) {
+				count++;
+			}
+		})
+		if (count >= 2) {
+			$("#messageParagraph").text("Document Name Already Entered");
+			$("#msgOkModal").removeClass("btn3");
+			$("#msgOkModal").addClass("btn1");
+			$("#msgModal").modal('show');
+
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+	function saveData() {
+		var infofileName = true;
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyDatamulti > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			saveDataFinal()
+		}
+	}
+	/*
+	 * save Multiple Document Upload
+	 */
+
+	function saveDataFinal() {
+		var datas = [];
+		var uploadList = [];
+
+		$("#doctbodyDatamulti > tr").each(function(i) {
+			var uFile = $(this).find(".document")[0].files[0];
+			var fileName = $(this).find(".document").val();
+			var data = [];
+			var x = [];
+			if (fileName != '' && fileName != 'undefined' && fileName != null) {
+				var lastIndex = fileName.lastIndexOf("\\");
+				if (lastIndex >= 0) {
+					fileName = fileName.substring(lastIndex + 1);
+				}
+				var reader = new FileReader();
+				reader.readAsDataURL(uFile);
+
+				reader.onload = function() {
+					data = reader.result.split(",");
+					x.push(data[1]);
+				};
+			} else {
+				if ($("#roleId").val()) {
+					fileName = $(this).find(".uploadHidCls").val();
+				} else {
+					x = [];
+				}
+			}
+			uploadData = {};
+			uploadData['doctorId'] = $("#doctorId").val();
+			uploadData['roleId'] = $("#roleId").val();
+			uploadData['documnentName'] = $(this).find('.docNoclss').val();
+			uploadData['documentFile'] = x;
+			uploadData['fileName'] = fileName;
+			uploadData['imageNameEdit'] = $(this).find(".uploadHidCls").val();
+
+			uploadList.push(uploadData);
+
+			item = {};
+
+			item.doctorId = $("#doctorId").val();
+			item.roleId = $("#roleId").val();
+
+			item.documentList = uploadList;
+			datas.push(item);
+
+		});
+		setTimeout(function() {
+
+			save(datas);
+		}, 1000)
+	}
+	//To save parent table data
+	function save(data) {
+
+		$
+				.ajax({
+					type : "POST",
+					url : "view-my-profile-data-upload-add",
+					dataType : "json",
+					contentType : "application/json",
+					data : JSON.stringify(data),
+					success : function(response) {
+						if (response.message == "Success") {
+							cancelModalBtn();
+							$
+									.ajax({
+										type : "GET",
+										url : "view-my-profile-my-attachment",
+										success : function(response) {
+											if (response.message == "Success") {
+												$("#tbodyid").empty();
+												var documentList = response.body[0].documentList;
+												for (var i = 0; i < documentList.length; i++) {
+													var filenm = documentList[i].fileName;
+													var ext = filenm.split(".");
+													var atid = i + 1;
+													documentList[i].attachmentId = atid;
+													if (ext[1] == "pdf") {
+														var div2 = '<tr>'
+																+ '<td class="user-id">'
+																+ documentList[i].attachmentId
+																+ '</td>'
+																+ '<td>'
+																+ documentList[i].documnentName
+																+ '</td>'
+																+ '<td>'
+																+ '<i class ="fa fa-file-pdf-o"  style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=downloadFile("'
+																+ filenm
+																+ '")></i>'
+																+ '</td>';
+													} else {
+														var div2 = '<tr>'
+																+ '<td class="user-id">'
+																+ documentList[i].attachmentId
+																+ '</td>'
+																+ '<td>'
+																+ documentList[i].documnentName
+																+ '</td>'
+																+ '<td>'
+																+ '<i class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=downloadFile("'
+																+ filenm
+																+ '")></i>'
+																+ '</td>';
+													}
+													$("#tbodyid").append(div2)
+												}
+											}
+										},
+									});
+
+						}
+					},
+					error : function(response) {
+						console.log(response);
+					}
+				})
+	}
+
+	//Profile Image Upload & Delete Strats
+	function checkFileDetails() {
+		var fileName = $('#fileUploadProfile').val();
+		var fileExtension = fileName.replace(/^.*\./, '');
+		if (fileExtension == 'png' || fileExtension == 'jpg'
+				|| fileExtension == 'jpeg') {
+			// readImageFile(fi.files.item(i));
+			// GET IMAGE INFO USING fileReader().
+			saveProfileFile();
+		} else {
+			swal({
+				title : "Insert Image With Extensions 'JPG'/'PNG'/'JPEG'",
+				type : "warning",
+			//return false;
+			})
+			$("#fileUpload").val("");
+		}
+	}
+	function saveProfileFile() {
+
+		var uFile = $('#fileUploadProfile')[0].files[0];
+		var fileName = $('#fileUploadProfile').val();
+
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var iURL = URL.createObjectURL(uFile);
+
+		$('#imgemp').attr('src', '');
+		$('#imgemp').attr('src', iURL);
+
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+
+		$.ajax({
+			type : "POST",
+			url : "view-my-profile-upload-profileImage",
+			enctype : "multipart/form-data",
+			contentType : false,
+			data : fileData,
+			processData : false,
+			cache : false,
+			success : function(response) {
+
+			},
+			error : function(e) {
+
+			}
+		});
+	}
+	//cancel profile
+	function cancelDoctorProfile() {
+		$("#save").hide();
+		$("#edit").show();
+		$("#tab12").hide();
+		$("#tab11").show();
+		$("#cancel").hide();
+		$("#imageHideShow").hide();
+
+	}
+
+	//cancelIdentification
+
+	function cancelDoctorIdentification() {
+		$("#save1").hide();
+		$("#tab14").hide();
+		$("#tab13").show();
+		$("#edit1").show();
+		$("#cancel1").hide();
+	}
+
+	//cancelContactDetails
+
+	function cancelDoctorContactDetails() {
+
+		$("#tab16").hide();
+		$("#tab15").show();
+		$("#save2").hide();
+		$("#edit2").show();
+		$("#cancel2").hide();
+	}
+	//Email validation
+	var mailValid;
+
+	function mailVal() {
+		var mail = $('#emails').val();
+		var mid = /^[A-Za-z0-9\-_\.]+@+[A-Za-z0-9\-\.]+\.+[A-Za-z]{2,10}$/;
+		if (mail != "") {
+			if (mail.match(mid)) {
+				$("#error2").hide();
+				mailValid = true;
+				return true;
+			} else {
+				$("#error2").show();
+				$("#error2").html("Please enter a valid email id.");
+				mailValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error2").hide();
+			mailValid = true;
+			return true;
+		}
+
+	}
+
+	//Adhara No  validation 
+
+	var adharaValid;
+
+	function adharaVal() {
+
+		var adhara = $('#adharNos').val();
+
+		var adharaid = /^[2-9]{1}[0-9]{11}$/;
+		if (adhara != '') {
+			if (adhara.match(adharaid)) {
+
+				$("#error7").hide();
+				adharaValid = true;
+				return true;
+			} else {
+				$("#error7").show();
+				$("#error7").html("Please enter a valid Addhara No.");
+				adharaValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error7").hide();
+			adharaValid = false;
+			return false;
+		}
+
+	}
+
+	//panhfhtyhty card validation 
+
+	var pancardValid;
+
+	function pancardVal() {
+
+		var pancard = $('#panCardNos').val();
+
+		var pancardid = /([A-Z]){5}([0-9]){4}([A-Z]){1}$/;
+		if (pancard != '') {
+			if (pancard.match(pancardid)) {
+
+				$("#error1").hide();
+				pancardValid = true;
+				return true;
+
+			} else {
+				$("#error1").show();
+				$("#error1").html("Please enter a valid pancard No.");
+				pancardValid = false;
+				return false;
+
+			}
+
+		} else {
+			$("#error1").hide();
+			pancardValid = false;
+			return false;
+		}
+
+	}
+
+	//Voter Card No  validation 
+
+	var votercardValid;
+
+	function votercardVal() {
+
+		var votercard = $('#votorCardNos').val();
+
+		var votercardid = /^([a-zA-Z]){3}([0-9]){7}?$/;
+		if (votercard != '') {
+			if (votercard.match(votercardid)) {
+
+				$("#error8").hide();
+				votercardValid = true;
+				return true;
+			} else {
+				$("#error8").show();
+				$("#error8").html("Please enter a valid voter card No.");
+				votercardValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error8").hide();
+			votercardValid = false;
+			return false;
+		}
+
+	}
+	//License No  validation 
+
+	var licenseValid;
+
+	function licenseVal() {
+
+		var license = $('#licenseNos').val();
+
+		var licenseid = /^(([A-Z]{2}[0-9]{2})( )|([A-Z]{2}-[0-9]{2}))((19|20)[0-9][0-9])[0-9]{7}$/;
+		if (license != '') {
+			if (license.match(licenseid)) {
+
+				$("#error9").hide();
+				licenseValid = true;
+				return true;
+			} else {
+				$("#error9").show();
+				$("#error9").html("Please enter a valid License No.");
+				licenseValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error9").hide();
+			licenseValid = false;
+			return false;
+		}
+
+	}
+
+	//Passport sssssssss    No  validation 
+
+	var passportValid;
+
+	function passportVal() {
+
+		var passport = $('#passportNos').val();
+
+		var passportid = /^[A-PR-WY][1-9]\d\s?\d{4}[1-9]$/;
+		if (passport != '') {
+			if (passport.match(passportid)) {
+
+				$("#error6").hide();
+				passportValid = true;
+				return true;
+			} else {
+				$("#error6").show();
+				$("#error6").html("Please enter a valid passport No.");
+				passportValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error6").hide();
+			passportValid = false;
+			return false;
+		}
+
+	}
+
+	//Zip Code  validation 
+
+	var zipcodeValid;
+
+	function zipcodeVal() {
+
+		var zipcode = $('#zipCodes').val();
+
+		var zipcodeid = /^\d{6}(-\d{5})?$/;
+		var zipcodeid1 = /^\d{5}(-\d{4})?$/;
+		if (zipcode != '') {
+			if (zipcode.match(zipcodeid) || zipcode.match(zipcodeid1)) {
+
+				$("#error10").hide();
+				zipcodeValid = true;
+				return true;
+			} else {
+				$("#error10").show();
+				$("#error10").html("Please enter a valid ZipCode No.");
+				zipcodeValid = false;
+				return false;
+			}
+
+		} else {
+			$("#error10").hide();
+			zipcodeValid = true;
+			return true;
+		}
+
+	}
+
+	var mobValid3;
+
+	function mobVal3() {
+		var mob = $('#mobiles').val();
+
+		var phoneno = /^\d{10}$/;
+
+		if (mob != '') {
+			if (mob.match(phoneno)) {
+				$("#error5").hide();
+
+				mobValid3 = true;
+				return true;
+			} else {
+				$("#error5").html(
+						"please enter  10 digit mobile number  ex:7089451278");
+
+				mobValid3 = false;
+				return false;
+			}
+		} else {
+			$("#error5").html(" Mobile No is Required");
+
+			mobValid3 = false;
+			return false;
+		}
+
+	}
+
+	function checkNum(fieldId) {
+		var tempVal = $("#" + fieldId).val().replace(/[^0-9]/g, '');
+		//var tempVal = $("#" + fieldId).val().replace(/[0-9]{10}');
+
+		$("#" + fieldId).val(tempVal);
+	}
+	function checkNum1(fieldId) {
+		var tempVal = $("#" + fieldId).val().replace(/[^0-9 .]/g, '');
+		//var tempVal = $("#" + fieldId).val().replace(/[0-9]{10}');
+
+		$("#" + fieldId).val(tempVal);
+	}
+</script>
+<script>
+	$(
+			function() {
+				getDropDown("custom-select", "countryOptionid",
+						"selectedCountryId", "getStateList");
+				getDropDown("custom-select-state", "stateOptionid",
+						"selectedStateIdId", "getDistList");
+				getDropDown("custom-select-dist", "distOptionid",
+						"selectedDistId", "getCityList");
+				getDropDown("custom-select-city", "cityOptionid",
+						"selectedCityId", "setCity");
+			})
+</script>
+</head>
+
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12">
+			<div class="row mt-10">
+				<div class="col-lg-4 col-md-5 padding_5">
+					<div class="profile_sec2">
+						<div class="vital">
+							<div class="row">
+								<div class="col-lg-6 col-md-6 col-sm-6 col-6">Profile</div>
+								<div class="col-lg-6 col-md-6 col-sm-6 col-6" align="right">
+
+									<button class="btn btn-outline-default bg-wt btn-sm"
+										onclick="editDoctorProfile()" id="edit">
+										<i class="fa fa-edit"></i>Edit
+									</button>
+
+									<button class="btn btn-outline-default bg-wt btn-sm" id="save"
+										onclick="saveDoctorProfile()">Save</button>
+									<button class="btn btn-outline-default bg-wt btn-sm"
+										id="cancel" onclick="cancelDoctorProfile()">Cancel</button>
+								</div>
+							</div>
+						</div>
+
+						<div class="profile-img" align="center">
+							<img th:src="${profile}" id="imgemp"></img>
+							<div class="change-pf" id="imageHideShow">
+								<input type="file" id="fileUploadProfile"
+									onchange="checkFileDetails();" /> <span><label
+									for="fileUploadProfile"><i class="fa fa-edit"
+										style="cursor: pointer;"></i></label></span>
+							</div>
+						</div>
+
+						<div class="user-nm" id="doctorName"></div>
+						<!-- <div class="col-md-12" align="right">
+							<button class="btn btn-outline-default bg-wt btn-sm"
+								onclick="editDoctorProfile()" id="edit">
+								<i class="fa fa-edit"></i>Edit
+							</button>
+
+							<button class="btn btn-outline-default bg-wt btn-sm"
+								id="save" onclick="saveDoctorProfile()">Save</button>
+								<button class="btn btn-outline-default bg-wt btn-sm"
+								id="cancel" onclick="cancelDoctorProfile()">Cancel</button>
+						</div> -->
+						<div class="user-dtl" id="tab11">
+
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">DOB :</div>
+									<div class="user-id" id="birthDate"></div>
+									<input type="hidden" id="doctorId"> <input
+										type="hidden" id="roleId">
+
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Gender :</div>
+									<div class="user-id" id="gender"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Education :</div>
+									<div class="user-id" id="education"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Speciality :</div>
+									<div class="user-id" id="speciality"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Organization :</div>
+									<div class="user-id" id="organisation"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Experience :</div>
+									<div class="user-id" id="docExperience"></div>
+								</div>
+							</div>
+
+						</div>
+						<div class="user-dtl" id="tab12">
+
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">DOB :</div>
+									<div class="calendarbox">
+										<input type="text" id="birthDates" disabled ="disabled"
+											th:attr="onkeyup=|formatDate('birthDates','${session.DATEFORMAT_JS}')|"
+											onblur="removeValid(event)"> <i
+											class="ti-calendar picker_calendar" id="dobidCalendar"></i>
+									</div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Gender :</div>
+									<div class="user-id" id="genders"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Education :</div>
+
+									<input type="text" name="educations" value=""
+										placeholder="Education"
+										class="form-control_auto firstnameclss" id="educations"
+										onblur="removeValid(event)">
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Speciality :</div>
+									<div class="user-id" id="specialitys"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Organization :</div>
+									<div class="user-id" id="organisations"></div>
+								</div>
+							</div>
+							<div class="">
+								<div class="d-flex">
+									<div class="user-dtlhd">Experience :</div>
+									<input type="text" name="Experience" value=""
+										placeholder="Experience"
+										class="form-control_auto firstnameclss" id="docExperiences"
+										onblur="removeValid(event)">
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-8 col-md-7 padding_5">
+					<div class="row">
+						<div class="col-md-6 padding_right">
+							<div class="right_tbl_sec">
+								<div class="vital">
+									<div class="row">
+										<div class="col-lg-6 col-md-6 col-sm-6 col-6">My
+											Identification</div>
+
+										<div
+											class="col-lg-6 col-md-6 col-sm-6 col-6 d-flex justify-content-end">
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="edit1" onclick="editDoctorIdentification()">
+												<i class="fa fa-edit"></i>Edit
+											</button>
+
+
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="save1" onclick="saveDoctorIdentification()">Save</button>
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="cancel1" onclick="cancelDoctorIdentification()">Cancel</button>
+										</div>
+									</div>
+								</div>
+
+								<div class="tbl-scrl" id="tab13">
+
+									<div class="pd-10">
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">IMA No :</div>
+												<div class="user-id " id="imaNo"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">PAN Card No :</div>
+												<div class="user-id " id="panCardNo"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Passport No :</div>
+												<div class="user-id" id="passportNo"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">Aadhaar Card No :</div>
+												<div class="user-id" id="adharNo"></div>
+											</div>
+										</div>
+
+
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">Voter Card No :</div>
+												<div class="user-id " id="votorCardNo"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">License No :</div>
+												<div class="user-id " id="licenseNo"></div>
+											</div>
+											<!-- </div>
+											<div class=""> -->
+											<div class="d-flex">
+												<div class="user-dtlhd ">License Authority :</div>
+												<div class="user-id " id="licenseAuthority"></div>
+											</div>
+											<!-- </div>
+											<div class=""> -->
+											<div class="d-flex">
+												<div class="user-dtlhd ">Digital Signature :</div>
+												<!-- <div class="user-id " id="imgLocs"></div> -->
+												<img th:src="${profile}" id="imgLocs"
+													style="height: 50px; weight: 50px"></img>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+
+								<div class="tbl-scrl" id="tab14">
+
+									<div class="pd-10">
+
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">IMA No :</div>
+
+												<input type="text" name="imaNo" value=""
+													placeholder="IMA No"
+													class="form-control_auto firstnameclss" id="imaNos"
+													onkeyup="checkNum('imaNos')" maxLength="10"
+													onblur="removeValid(event)">
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">PAN Card No :</div>
+
+												<input type="text" name="panCardNo" value=""
+													placeholder="Pan Card No"
+													class="form-control_auto firstnameclss" id="panCardNos"
+													autocomplete="off" maxLength="10"
+													onblur="removeValid(event)"><span id="error1"
+													class="formValidation1"></span>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">Passport No :</div>
+
+												<input type="text" name="passportNo" value=""
+													placeholder="Passport No"
+													class="form-control_auto firstnameclss" id="passportNos"
+													autocomplete="off" maxLength="8"
+													onblur="removeValid(event)"><span id="error6"
+													class="formValidation1"></span>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd ">Aadhaar Card No :</div>
+												<input type="text" name="adharNo" value=""
+													placeholder="Aadhaar No"
+													class="form-control_auto firstnameclss" id="adharNos"
+													maxLength="12" onblur="removeValid(event)"><span
+													id="error7" class="formValidation1"></span>
+											</div>
+										</div>
+
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd ">Voter Card No :</div>
+
+											<input type="text" name="votorCardNo" value=""
+												placeholder="Voter Card No"
+												class="form-control_auto firstnameclss" id="votorCardNos"
+												maxLength="10" onblur="removeValid(event)"><span
+												id="error8" class="formValidation1"></span>
+										</div>
+
+										<!-- <div class=""> -->
+										<div class="d-flex">
+											<div class="user-dtlhd ">License No :</div>
+
+											<input type="text" name="licenseNo" value=""
+												placeholder="License No"
+												class="form-control_auto firstnameclss" id="licenseNos"
+												maxLength="16" onblur="removeValid(event)"><span
+												id="error9" class="formValidation1"></span>
+										</div>
+										<!-- </div>
+										<div class=""> -->
+										<div class="d-flex">
+											<div class="user-dtlhd ">License Authority :</div>
+
+											<input type="text" name="licenseAuthority" value=""
+												placeholder="License Authority No"
+												class="form-control_auto firstnameclss"
+												id="licenseAuthoritys" onblur="removeValid(event)">
+										</div>
+										<!-- <div class=""> -->
+										<div class="d-flex">
+											<div class="user-dtlhd ">Digital Signature :</div>
+											<table id="docTbl">
+
+												<tbody id="doctbodyData">
+
+
+													<td><div class="form-group">
+															<img th:src="${profile}" id="imgLoc"
+																style="height: 50px; weight: 50px"></img>
+														</div></td>
+
+													<td>
+														<div class="control-group position-r">
+															<label class="custom-file-upload" for="fileUpload"
+																id="uploadFor_0"> <a class="btn btn-primary"
+																style="color: #FFF !important;"> <i id="clickImg_0"
+																	class="ti ti-plus"></i> Add
+															</a>
+																<div id="uploadedBillDiv_" align="center"
+																	class="uploadedBillCls">
+																	<div class=""></div>
+																</div>
+															</label>
+															<div class="controls">
+
+																<input type="file" id="fileUpload" name="userImage"
+																	accept="image/*" onchange="saveFile()"
+																	/
+																	onblur="removeValid(event)">
+
+															</div>
+														</div> <input type="hidden" id="uploadHidden_0"
+														class="uploadHidCls">
+														<div id="uploadedBillDiv_0" align="center"
+															class="uploadedBillCls"></div>
+														<div id="imageName_0" class="imageName"></div>
+														<div id="dltImage_0"></div>
+													</td>
+												</tbody>
+											</table>
+										</div>
+										<!-- </div> -->
+										<!-- </div> -->
+										<!-- </div> -->
+									</div>
+
+								</div>
+
+
+							</div>
+						</div>
+						<div class="col-md-6 padding_left">
+
+
+							<div class="right_tbl_sec">
+								<div class="vital">
+
+									<div class="row">
+										<div class="col-lg-6 col-md-6 col-sm-6 col-6">Contact
+											Details</div>
+
+										<div
+											class="col-lg-6 col-md-6 col-sm-6 col-6 d-flex justify-content-end">
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="edit2" onclick="editDoctorContactDetails()">
+												<i class="fa fa-edit"></i>Edit
+											</button>
+
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="save2" onclick="saveDoctorContactDetails()">Save</button>
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="cancel2" onclick="cancelDoctorContactDetails()">Cancel</button>
+										</div>
+									</div>
+								</div>
+								<div class="tbl-scrl" id="tab15">
+									<div class="pd-10">
+
+										<div class="dct-name">Home Address</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Country :</div>
+												<div class="user-id" id="countryName"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">State :</div>
+												<div class="user-id" id="stateName"></div>
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">District :</div>
+												<div class="user-id" id="districtName"></div>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">City :</div>
+												<div class="user-id" id="cityName"></div>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Address :</div>
+												<textarea id="address" class="user-id border_none" readonly></textarea>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Pin Code :</div>
+												<div class="user-id" id="zipCode"></div>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Mobile :</div>
+												<div class="user-id" id="mobile"></div>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Office :</div>
+												<div class="user-id" id="office"></div>
+
+											</div>
+										</div>
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Email :</div>
+												<div class="user-id" id="email"></div>
+
+											</div>
+										</div>
+										
+										<div class="">
+											<div class="d-flex">
+												<div class="user-dtlhd">Work Location :</div>
+												<div class="user-id" id="workLocation"></div>
+
+											</div>
+										</div>
+										
+									</div>
+								</div>
+
+								<div class="tbl-scrl" id="tab16">
+									<div class="pd-10">
+										<div class="dct-name">Home Address</div>
+
+										<!-- <h2>Custom Select</h2>
+
+										surround the select box with a "custom-select" DIV element. Remember to set the width:
+										<div class="custom-select" style="width: 200px;">
+											<select>
+												<option value="0">Select car:</option>
+												<option value="1">Audi</option>
+												<option value="2">BMW</option>
+												<option value="3">Citroen</option>
+												<option value="4">Ford</option>
+												<option value="5">Honda</option>
+												<option value="6">Jaguar</option>
+												<option value="7">Land Rover</option>
+												<option value="8">Mercedes</option>
+												<option value="9">Mini</option>
+												<option value="10">Nissan</option>
+												<option value="11">Toyota</option>
+												<option value="12">Volvo</option>
+											</select>
+										</div> -->
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Country :</div>
+											<div class="profile_select">
+												<div class="custom-select customselectbox">
+													<select id="countrys">
+														<option value="">----Select----</option>
+														<option th:each="c,iter:${countryList}"
+															th:value="${c.key}" th:text="${c.name}"
+															th:attr="code=${c.code}"></option>
+													</select>
+												</div>
+											</div>
+
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">State :</div>
+											<div class="profile_select">
+												<div class="custom-select-state customselectbox">
+													<select id="states">
+														<option value="">----Select----</option>
+														<option th:each="c,iter:${stateList}" th:value="${c.key}"
+															th:text="${c.name}" th:attr="code=${c.code}"></option>
+													</select>
+												</div>
+											</div>
+										</div>
+
+										<div class="d-flex">
+											<div class="user-dtlhd">District :</div>
+											<div class="profile_select">
+												<div class="custom-select-dist customselectbox">
+													<select id="districts">
+														<option value="">--Select--</option>
+														<option th:each="c,iter:${distList}" th:value="${c.key}"
+															th:text="${c.name}"></option>
+													</select>
+												</div>
+											</div>
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">City :</div>
+											<div class="profile_select">
+												<div class="custom-select-city customselectbox">
+													<select id="citys" style="width: 200px;">
+														<option value="">--Select--</option>
+														<option th:each="c,iter:${citysList}" th:value="${c.key}"
+															th:text="${c.name}"></option>
+													</select>
+												</div>
+											</div>
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Address :</div>
+											<input type="text" name="addresss" value=""
+												placeholder="Address"
+												class="form-control_auto firstnameclss" id="addresss">
+
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Pin Code :</div>
+											<input type="hidden" id="attachmentId"> <input
+												type="text" name="zipCodes" value="" placeholder="Pin Code"
+												class="form-control_auto firstnameclss" id="zipCodes"
+												onkeyup="checkNum('zipCodes')" maxLength="6"><span
+												id="error10" class="formValidation1"></span>
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Mobile :</div>
+											<input type="text" name="mobiles" value=""
+												placeholder="Mobile" class="form-control_auto firstnameclss"
+												id="mobiles" autocomplete="off"
+												onkeyup="checkNum('mobiles')" maxLength="10"> <span
+												id="error5" class="formValidation1"></span>
+
+										</div>
+
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Office :</div>
+											<input type="text" name="offices" value=""
+												placeholder="Office" class="form-control_auto firstnameclss"
+												id="offices">
+
+										</div>
+
+										<div class="d-flex">
+											<div class="user-dtlhd">Email :</div>
+											<input type="text" name="emails" value="" placeholder="Email"
+												class="form-control_auto firstnameclss" id="emails"
+												autocomplete="off"><span id="error2"
+												class="formValidation1"></span>
+										</div>
+										<div class="d-flex">
+											<div class="user-dtlhd">Work Location :</div>
+											<input type="text" name="WorkLocation" value="" placeholder="WorkLocation"
+												class="form-control_auto firstnameclss" id="workLocations"
+												autocomplete="off">
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="vital_card">
+
+								<div class="vital">
+									<div class="row">
+										<div class="col-lg-6 col-md-6 col-sm-6 col-6">My
+											Attachment</div>
+
+										<div
+											class="col-lg-6 col-md-6 col-sm-6 col-6 d-flex justify-content-end">
+											<button class="btn btn-outline-default bg-wt btn-sm"
+												id="edit4" onclick="editDoctorAttachment()">
+												<i class="fa fa-plus"></i>
+											</button>
+
+										</div>
+									</div>
+								</div>
+								<div class="tbl-scrl2">
+									<div class="row">
+										<div class="col-md-12">
+											<table class="table table-bordered">
+												<thead>
+
+													<th>Sl. No</th>
+													<th>Attachment Name</th>
+													<th>Action</th>
+
+												</thead>
+												<tbody class="tbodyCls" id="tbodyid">
+
+
+												</tbody>
+											</table>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<!-- 	Document Attachment Modal -->
+		<div id="myModalAttachment" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content-md">
+
+					<div class="row">
+						<div class="col-lg-12" align="right">
+							<button class="btn4" id="cancelModalBtn"
+								onclick="cancelModalBtn();">Cancel</button>
+							<button id="save" onclick="saveData()" class="btn1">save</button>
+							<button class="btn1" id="addAttchmentBtn" onclick="checkEmpty();">New</button>
+						</div>
+
+						<table id="docTblMulti" class="docTblCls" cellspacing="7"
+							cellpadding="7" width="100%">
+							<thead>
+								<tr class="tr_clone">
+
+									<th width="220">Document Name</th>
+									<th>Attachment</th>
+								</tr>
+							</thead>
+							<tbody id="doctbodyDatamulti">
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="utf-8"></meta>
+<meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+<meta name="description" content=""></meta>
+<meta name="author" content=""></meta>
+<meta name="generator" content="Hugo 0.80.0"></meta>
+
+<link rel="canonical"
+	href="https://getbootstrap.com/docs/5.0/examples/starter-template/"></link>
+
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Bootstrap core CSS -->
+<link href="public/print_icard/assets/dist/css/bootstrap.min.css"
+	rel="stylesheet"></link>
+
+<style>
+   body * {
+	padding: 0;
+	margin: 0;
+}
+
+.container {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.flex-container {
+	display: flex;
+	flex-direction: column;
+	max-width: 690px;
+	margin: 0 auto;
+}
+
+header.regular {
+	background-image: url("../assets/images/top-header-with-icons.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	height: 114px;
+	width: 690px;
+}
+
+header.setu {
+	background-image: url("../assets/images/top-header.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	height: 114px;
+	width: 690px;
+	display: inline-flex;
+}
+
+.setu img.setu-img {
+	position: relative;
+	top: 0;
+	left: 300px;
+	width: 235px;
+}
+
+.setu img.ndhm-img {
+	position: relative;
+	top: 8px;
+	left: 21px;
+	width: 172px;
+	height: 101px;
+}
+
+.abha-body {
+	display: flex;
+	border: 7px solid #232b5c;
+	border-top-width: 0;
+	border-bottom-width: 10px;
+	height: 300PX;
+	align-items: flex-end;
+	padding: 15px;
+	padding-bottom: 30px;
+}
+
+.image-container img {
+	width: 100px;
+	height:125px;
+	
+}
+
+.qr-container img {
+	width: 125px;
+	height:125px;
+	padding: 10px;
+	border: 2px solid black;
+}
+
+.info-container {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 8px;
+	padding-bottom: 0;
+}
+		
+</style>
+<!-- Custom styles for this template -->
+
+</head>
+
+<body style="margin: 0px;">
+	<div class="container">
+
+		
+		<!--Front-->
+		<div class="flex-container"></div>
+			
+		<div class="regular" th:attr="style='height:114px; width: 690px; background-size:cover;
+			background: #fff url(\''+${bg9}+'\') no-repeat center'">
+			<div class="abha-body">
+		<table width="670" style="padding-top:130px;">
+		<tr>
+		<td><div class="image-container">
+					<img th:src="${profileimg}" alt=""  height="100" width="100"  style="padding-top: 2px; padding:2px; border:solid 1px #ccc;"/>
+				</div></td>
+		<td width="400">
+		<div class="info-container">
+				<p class="namtitle" th:text="${cardDetails.cardHldrName}">Shivshankar Dnyanewshar Pethakar</p>
+			     <p class="namtitle" >ABHA Number: <span th:text="${cardDetails.abhaHealthId}"></span></p>
+					<!-- -->
+				<p class="details">ABHA Address:<span th:text="${cardDetails.stateName}"></span></p>
+				<p class="details">Date of Birth:<span th:text="${cardDetails.dob}"></span></p>
+				<p class="details">Gender:<span th:text="${cardDetails.gender}"></span></p>
+			    <p class="details"> Mobile:<span th:text="${cardDetails.mobile}"></span></p> 
+			    <input type="hidden" th:value="${cardDetails.patientId}" id="patientId" /> 
+			     <input type="hidden" th:value="${cardDetails.eHealthCardNo}" id="uhidSeession" />	
+				</div></td>
+		<td><div class="qr-container">
+					<img th:src="${qRCode}" alt="" height="120" width="120"  style="padding-top: 2px; padding:2px; border:solid 1px #ccc;" />
+				</div></td>
+		</tr>
+		</table>
+		</div>
+		</div>
+		<!--Front End-->
+		
+		
+
+		
+	</div>
+	
+	<!-- /.container -->
+	<!--  <script src="public/print_icard/assets/dist/js/bootstrap.bundle.min.js"></script> -->
+	
+	
+	
+	
+
+
+</body>
+</html>

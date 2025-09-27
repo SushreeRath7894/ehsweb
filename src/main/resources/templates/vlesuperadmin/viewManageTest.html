@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+	//Document Ready For Page load
+
+	$(document).ready(function() {
+		$("#addTestList").hide();
+		$("#add").show();
+		$("#tab11").hide();
+		$("#edit").hide();
+		$("#deletes").show();
+		$("#add").show();
+	});
+
+	$(document).ready(function() {
+		$("#showTab").show();
+		 var gridDiv2 = document.querySelector('#myGrid');
+			new agGrid.Grid(gridDiv2, gridOptions2);
+
+			agGrid.simpleHttpRequest({
+				url : "manage-test-name-lists"
+			}).then(function(data) {
+				var len = data.length;
+				$('#totalCandidate').find('span').html(len);
+				gridOptions2.api.setRowData(data);
+			});
+	});
+		
+	var columnDefs2 = [ /* {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, */{
+		headerName : "Group Name",
+		field : "groupName",
+		width:300,
+	}, {
+		headerName : 'Test Name',
+		field : "testName",
+		width:300
+	} ,
+	, {
+		headerName : 'Test Price',
+		field : "groupPrice",
+		width:350
+	}, {
+		headerName : 'Type',
+		field : "type",
+		width:300
+	}];
+
+	var gridOptions2 = {
+		columnDefs : columnDefs2,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 300,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		suppressRowClickSelection : true,
+		//onSelectionChanged : saveTestManage1
+
+	};
+
+function editTestname(testId){
+
+	
+}
+
+function cancelEmp(){
+	$("#managetestlist").show();
+	$("#addTestList").hide();
+}
+
+	
+	function saveTest() {
+		var item1 = {};
+		var validation =true;
+				item1.testId = $("#testId").val();
+				item1.groupName = $("#groupName").val();
+				item1.testName = $("#testName").val();
+				item1.groupPrice = $("#groupPrice").val();
+				item1.type = $("#type").val();
+				console.log(item1)
+				
+		if (item1.groupName == null || item1.groupName == "") {
+			validation = validationUpdated("Group Name  Required", "groupName");
+		}
+		if (item1.testName == null || item1.testName == "") {
+			validation = validationUpdated("Test Name  Required", "testName");
+		}
+		if (item1.groupPrice == null || item1.groupPrice == "") {
+			validation = validationUpdated("Group Price  Required", "groupPrice");
+		}
+		if (item1.type == null || item1.type == "") {
+			validation = validationUpdated("Type   Required", "type");
+		}
+		if(validation){
+		$.ajax({
+			type : "POST",
+			url : "manage-test-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(item1),
+			success : function(response) {
+				if (response.message == "Success") {
+					console.log(response)
+					closeNav();
+					agGrid.simpleHttpRequest({
+						url : "manage-test-name-lists"
+					}).then(function(data) {
+						var len = data.length;
+						$('#totalCandidate').find('span').html(len);
+						gridOptions2.api.setRowData(data);
+					});
+				}
+			},
+			error : function(response) {
+				console.log(response);
+			}
+		})
+		}
+	}
+
+	function openNav() {
+		  $('#add').attr('disabled', true);
+		$('#groupName').val("");
+		$('#testName').val("");
+		$('#groupPrice').val("");
+		$('#type').val("");
+		document.getElementById("mySidenav").style.cssText = "width: 321px; position: absolute; right:-5.4px; overflow: hidden; height:auto; top:7px;";
+
+		document.getElementById("main_content").style.width = "75%";
+	}
+
+	function closeNav() {
+		 $('#add').attr('disabled', false);
+		document.getElementById("mySidenav").style.width = "0";
+		document.getElementById("main_content").style.width = "100%";
+	}
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div id="managetestlist">
+						<div id ="main_content">		
+									<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+								Test LIST
+							</div>
+						</div>
+						<div class="col-md-6">
+							<button id="add" onclick="openNav()" class="btn1">NEW</button>
+						</div>
+					</div>
+
+					<!-- <div id="myGridassinlist" style="width: 100%; height: 500px;"
+											class="ag-theme-alpine"></div>
+									</div> -->
+									
+						<div id="myGrid" style="width: 100%; height: 300px;"
+					class="ag-theme-alpine"></div>			
+								
+							</div>
+							</div>
+		
+			<div id="mySidenav" class="sidenav">
+				<div class="slidebox">
+					<div class="row">
+						<div class="col-md-9">
+							<div class="edit">Test</div>
+						</div>
+						<div class="col-md-3">
+							<div class="arrow">
+								<a href="javascript:void(0)" class="closebtn"
+									onclick="closeNav()"><i class="ti-arrow-right"></i></a>
+							</div>
+						</div>
+
+						<div class="chartbtnsec1">
+							<div align="right">
+								<button class="btn4" onclick="closeNav()">CANCEL</button>
+								<button class="btn1" onclick="saveTest()">SAVE</button>
+
+							</div>
+						</div>
+
+
+						<div class="col-md-12">
+							<div class="form-group">
+								<label>Group Name</label> <input type="text"
+									class="form-control transparenttxtbox" placeholder="Name"
+									id="groupName">
+									<input type ="hidden" id ="testId">
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label>Test Name</label> <input type="text"
+									class="form-control transparenttxtbox" id="testName">
+							</div>
+						</div>
+
+						<div class="col-md-12">
+							<div class="form-group">
+								<label>Price</label> <input type="text"
+									class="form-control transparenttxtbox" id="groupPrice">
+							</div>
+						</div>
+
+							<div class="col-md-12">
+								<div class="form-group">
+									<label>Type</label>
+									<div class="select">
+										<select id="type" onblur="removeValid(event)">
+											<option value="">--Type--</option>
+											<option value="INVASIVE">INVASIVE</option>
+											<option value="NON-INVASIVE">NON-INVASIVE </option>
+											<option value="Os">OS </option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+
+				</div>
+			</div>
+			
+						
+							
+		<div class="col-md-12 padding_5" id="addTestList">
+			<div class="row" id="showTab">
+				<div class="col-md-5 buttonsec btn-hs"></div>
+				<div class="col-md-7 buttonsec btn-hs">
+					<button id="add" class="btn1" onclick="addTestNameDetails()">SAVE</button>
+					<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+					<input type="hidden" id="pckgId">
+				</div>
+			</div>
+		</div>
+	</div>	
+</div>
+</body>
+</html>

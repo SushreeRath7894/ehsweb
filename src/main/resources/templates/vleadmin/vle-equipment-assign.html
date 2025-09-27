@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+ .grn-btn{
+    background:#00a330;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+    }
+</style>
+<script>
+
+var patientId="";
+$(document).ready(function() {
+	$('#assign').attr('disabled', true);
+	//$('#vleApprove').attr('disabled', true);
+     $("#afterAssign").hide();
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+
+	
+	
+	var gridDiv = document.querySelector('#myGridAssign');
+	new agGrid.Grid(gridDiv, gridOptionsAssign);
+
+	
+	agGrid.simpleHttpRequest({
+		url : "equipment-assign-view-assign"
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalReq').find('span').html(len);
+		gridOptions.api.setRowData(data);
+	});
+	
+
+	agGrid.simpleHttpRequest({
+		url : "equipment-assign-view-assignedlist"
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalReq').find('span').html(len);
+		gridOptionsAssign.api.setRowData(data);
+	});
+});
+
+
+	
+	var columnDefs = [ 	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	} ,{
+
+		headerName : 'Equipment Id',
+		field : "machineId",
+		width:650,
+	}, {
+
+		headerName : 'Equipment Name',
+		field : "machineName",
+		width:650,
+	}, {
+
+		headerName : 'Address',
+		field : "machineAddress",
+		width:430,
+		hide:true
+	}];
+	
+var gridOptions = {
+		columnDefs : columnDefs,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		rowSelection : 'single',
+		onSelectionChanged : onSelectionChanged,
+	};
+	
+
+var columnDefsAssign = [ 	{
+	headerCheckboxSelection : true,
+	headerCheckboxSelectionFilteredOnly : true,
+	checkboxSelection : true,
+	width : 10,
+	sortable : false,
+	filter : false,
+	resizable : true
+
+} ,{
+
+	headerName : 'Equipment Id',
+	field : "equipmentMachineId",
+	width:350,
+}, {
+
+	headerName : 'Equipment Name',
+	field : "equipmentMachineName",
+	width:350,
+}, {
+
+	headerName : 'Test Name',
+	field : "testName",
+	width:430,
+	
+}];
+
+var gridOptionsAssign = {
+	columnDefs : columnDefsAssign,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 225,
+		height : 10
+	},
+	rowSelection : 'single',
+	
+};
+
+function onSelectionChanged() {
+
+	var selectedRows = gridOptions.api.getSelectedRows();
+	var rowCount = 0;
+	selectedRows.forEach(function(selectedRow, index) {
+		rowCount = rowCount + 1;
+	});
+
+	if (rowCount > 0) {
+		$('#assign').attr('disabled', false);
+		//$('#vleApprove').attr('disabled', false);
+	} else {
+		$('#assign').attr('disabled', true);
+		//$('#vleApprove').attr('disabled', true);
+	}
+
+}
+//for equipment assign
+ 
+
+function assignFun() {
+	$("#myModalAssin").show();
+	$("#myGridassign").empty();
+	var selectedRows = gridOptions.api.getSelectedRows();
+	var selectedRowsString = '';
+	selectedRows.forEach(function(selectedRow, index) {
+		if (index > 0) {
+			selectedRowsString += ',';
+		}
+		selectedRowsString += selectedRow.machineId;
+	});
+	//alert(selectedRowsString)
+	var gridDiv1 = document.querySelector('#myGridassign');
+	new agGrid.Grid(gridDiv1, gridOptions1);
+	agGrid.simpleHttpRequest({
+			url: 'equipment-assign-test-view',
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalReqAssign').find('span').html(len);
+		
+		gridOptions1.api.setRowData(data);
+		/*  var ddata=data;
+       	    var datas = [];
+		gridOptions1.api.forEachNode(function(rowNode, index) {
+			for (var i = 0; i < ddata.length; i++) {
+				if (rowNode.data.groupName == ddata[i].groupName) { 
+					gridOptions1.api.selectNode(rowNode, true);
+				}
+			}
+		});  */ 
+	});
+	/*    agGrid.simpleHttpRequest({
+           url: 'manage-test-scheme-editTest?selectedRowsString=' + selectedRowsString,
+       }).then(function(data) {
+       	var ddata=data;
+       	    var datas = [];
+       	gridOptions2.api.forEachNode(function(rowNode, index) {
+				for (var i = 0; i < ddata.length; i++) {
+					if (rowNode.data.testId == ddata[i].testId) { 
+						gridOptions2.api.selectNode(rowNode, true);
+					}
+				}
+			}); 
+       	
+       });  */
+
+}
+var columnDefs1 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, {
+		headerName : "Test Id",
+		field : "testId",
+		hide : true
+	}, {
+		headerName : "Group Id",
+		field : "groupId",
+		hide : true
+	}, {
+		headerName : "Group Name",
+		field : "groupName",
+		width:200,
+		
+	}, {
+		headerName : 'Test Name',
+		field : "testName",
+		width:320
+	} ,
+	, {
+		headerName : 'Test Price',
+		field : "testPrice",
+		editable:true,
+		width:300
+	}];
+	
+	
+var gridOptions1 = {
+		columnDefs : columnDefs1,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		onSelectionChanged : selectrowschange,
+	};
+	
+	function cancelAssign(){
+		$("#myModalAssin").hide();
+		$('#assign').attr('disabled', true);
+	}
+	
+	function cancelModalBtnTestModal(){
+		$("#myModalAssinged").modal('hide');
+		
+	}
+	
+	function getRandomizer(bottom, top) {
+	    return function() {
+	        return Math.floor(Math.random() * (1 + top - bottom)) + bottom;
+	    }
+	}	
+	//for Save Equipment
+	
+	function selectrowschange(){
+		var selectedRows = gridOptions.api.getSelectedRows();
+		console.log('selectedRows',selectedRows)
+		var equipmentMachineId ="";
+		var equipmentMachineName ="";
+		var equipmentMachineAddress ="";
+	for (var i = 0; i < selectedRows.length; i++) {
+
+		equipmentMachineId = equipmentMachineId + '' +(selectedRows[i].machineId) ;
+		equipmentMachineName = equipmentMachineName + '' +(selectedRows[i].machineName) ;
+		equipmentMachineAddress = equipmentMachineAddress + '' +(selectedRows[i].machineAddress) ;
+			console.log('equipmentMachineId',equipmentMachineId)
+		}
+
+	const date = new Date();
+
+		let day = date.getDate();
+		let month = date.getMonth() + 1;
+		let year = date.getFullYear();
+
+		// This arrangement can be altered based on how we want the date's format to appear.
+		let currentDate = `${day}-${month}-${year}`;
+		//console.log(currentDate);
+
+/* 		var rollDie = getRandomizer(1, 9);
+
+var results = ""
+for (var i = 0; i < 5; i++) {
+    results += rollDie(); //make a string filled with 9 random numbers in the range 1-9.
+}
+var str = "ASSIGN";
+var res = str.substring(0, 3);
+var uid = res.toUpperCase();
+var assignId = uid + results; */
+
+
+		var selectedRows1 = gridOptions1.api.getSelectedRows();
+		console.log('selectedRows1',selectedRows1)
+
+		listItem = [];
+
+		if (selectedRows1.length > 0) {
+			for (var j = 0; j < selectedRows1.length; j++) {
+				item1 = {};
+
+				item1.testId = selectedRows1[j].testId;
+				item1.testName = selectedRows1[j].testName;
+				item1.machineId = equipmentMachineId;
+				item1.machineName = equipmentMachineName;
+				item1.machineAddress = equipmentMachineAddress;
+				item1.date = currentDate;
+//item1.id=assignId;
+				listItem.push(item1)
+				console.log('listItem',listItem)
+				console.log('item1',item1)
+
+				
+			}
+		} else {
+			iitem1.testId = selectedRows1[j].testId;
+			item1.id = null;
+			item1.id1 = null;
+			item1.id2 = null;
+			item1.date = currentDate;
+
+			listItem.push(item1)
+			
+		}
+		console.log("list======="+listItem)
+		
+		
+	}
+	function submitAssign(){
+		$.ajax({
+			type : "POST",
+			url : "equipment-assign-vle-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(listItem),
+			success : function(response) {
+			if (response.message == "Success") {
+				
+				$("#myModalAssinged").modal('show');
+				$("#myModalAssin").hide();
+				$("#afterAssign").show();
+				$("#beforeAssign").hide();
+				agGrid.simpleHttpRequest({
+					url : "equipment-assign-view-assignedlist"
+				}).then(function(data) {
+					var len = data.length;
+					$('#totalReq').find('span').html(len);
+					gridOptionsAssign.api.setRowData(data);
+				});
+			}
+			},
+			error : function(response) {
+			console.log(response);
+			}
+			})
+	}
+	function cancelEqui(){
+		$("#afterAssign").hide();
+		$("#beforeAssign").show();
+	}	
+	
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+		<div class="panel-body">
+			<div class="row" id="main_content">
+				<div class="col-md-12" id ="beforeAssign">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+								MACHINE LIST 
+							</div>
+						</div>
+						<div class="col-md-6">
+							<button id="assign" onclick="assignFun()" class="btn1">ASSIGN</button>
+
+						</div>
+					</div>
+
+					<div id="myGrid" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+				
+				<div class="col-md-12" id ="afterAssign">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalAssigned">
+								ASSIGNED LIST 
+							</div>
+						</div>
+						<div class="col-md-6">
+							<button class="btn4" id="cancelEqui"
+							onclick="cancelEqui();">Cancel</button>
+						</div>
+						
+					</div>
+
+					<div id="myGridAssign" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+			</div>
+
+			<div id="myModalAssin" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">ASSIGN
+											EQUIPMENT</div>
+									</div>
+									<div class="col-md-6">
+										<button class="btn1" id="submitAssign"
+											onclick="submitAssign();">Save</button>
+										<button class="btn4" id="cancelAssign"
+											onclick="cancelAssign();">Cancel</button>
+									</div>
+								</div>
+								<div id="myGridassign" style="width: 100%; height: 260px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			
+			<div id="myModalAssinged" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalBtnTestModal()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+				
+					<div class="modal-body">
+							
+						<p>Assigned Successfully</p>	
+					</div>
+					
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -30px;">
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		</div>
+	</div>
+</body>
+</html>

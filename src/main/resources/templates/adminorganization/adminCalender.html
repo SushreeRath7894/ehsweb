@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<script type="text/javascript">
+$(document).ready(function() {
+	$("#fromDateCalendar").datetimepicker({
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+	}).on("change", function() {
+		$('#date').val($(this).val());
+	})
+
+	$('#date').blur(function() {
+		$("#fromDateCalendar").val($(this).val());
+	})
+})
+	//get State list on change of Country
+	function getStateList() {
+		var country = $("#country").val();
+		if (country) {
+			$("#state").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select State --");
+			$("#state").append(option);
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select District --");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'admin-calender-statelist?country=' + country,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#state").empty();
+						var option = $("<option>-- Select State --</option>");
+						$(option).val(null);
+						$(option).html("-- Select State --");
+						$("#state").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#state").append(option);
+						}
+					}
+				},
+				error : function(e) {
+					console.log("error");
+				}
+			});
+		} else {
+			$("#state").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select State --");
+			$("#state").append(option);
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select District --");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+
+		}
+	}
+
+	//get Dist list on change of State
+	function getDistList() {
+		var state = $("#state").val();
+		if (state) {
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select District --");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+			$
+					.ajax({
+						type : 'GET',
+						url : 'admin-calender-getDistList?state=' + state,
+						contentType : false,
+						success : function(response) {
+							if (response.message == "success") {
+								$("#dist").empty();
+								var option = $("<option>-- Select District --</option>");
+								$(option).val(null);
+								$(option).html("-- Select District --");
+								$("#dist").append(option);
+								for (var i = 0; i < response.body.length; i++) {
+									var option = $("<option></option>");
+									$(option).val(response.body[i].key);
+									$(option).html(response.body[i].name);
+									$(option).attr("code",
+											response.body[i].code);
+									$("#dist").append(option);
+								}
+							}
+						},
+						error : function(e) {
+							alert("error");
+						}
+					});
+		} else {
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select District --");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+		}
+	}
+	//get City list on change of Dist
+	function getCityList() {
+		var dist = $("#dist").val();
+
+		if (dist) {
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'admin-calender-getCityList?dist=' + dist,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#city").empty();
+						var option = $("<option>--Select city --</option>");
+						$(option).val(null);
+						$(option).html("-- Select City --");
+						$("#city").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#city").append(option);
+						}
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("-- Select City --");
+			$("#city").append(option);
+		}
+	}
+	/*
+	 image upload fn
+	 */
+
+	function saveSingleFile() {
+
+		var uFile = $('#fileUpload1')[0].files[0];
+		var fileName = $('#fileUpload1').val();
+		var iURL = URL.createObjectURL(uFile);
+		var LightImg = "<div class='uploadicon position-l' ><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'>Preview</a></div>";
+		$("#uploadedPrwviewDiv").html(LightImg);
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var iURL = URL.createObjectURL(uFile);
+
+		$('#imgLoc1').attr('src', '');
+		$('#imgLoc1').attr('src', iURL);
+
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+		
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+		$.ajax({
+			type : "POST",
+			url : "news-and-media-multipart",
+			enctype : "multipart/form-data",
+			contentType : false,
+			data : fileData,
+			processData : false,
+			cache : false,
+			success : function(response) {
+
+			},
+			error : function(e) {
+
+			}
+		});
+	}
+
+
+	
+	
+	// Function for Doctor Identification Save
+	function submitdata() {
+		var obj = {};
+		obj.adminId = $("#adminId").val();
+		obj.country = $("#country").val();
+		obj.state = $("#state").val();
+		obj.dist = $("#dist").val();
+		obj.city = $("#city").val();
+		obj.date = $("#date").val();
+		obj.changeDay = $("#changeDay").val();
+		obj.docName = $("#docName").val();
+		obj.fileupload = $("#fileUpload").val();
+
+		var validation = true;
+		if (validation) {
+			$
+					.ajax({
+						type : "POST",
+						url : "admin-calender-add",
+						contentType : "application/json",
+						data : JSON.stringify(obj),
+						success : function(response) {
+
+							if (response.message == "Success") {
+							}
+						},
+						error : function(data) {
+							console.log(data);
+						}
+					})
+		}
+	}
+	
+	function saveFile() {
+
+		var uFile = $('#fileUpload')[0].files[0];
+		var fileName = $('#fileUpload').val();
+		var iURL = URL.createObjectURL(uFile);
+		var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class=''></i></a></div>";
+		$("#uploadedBillDocDiv_").html(LightImg);
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var iURL = URL.createObjectURL(uFile);
+
+		$('#imgLoc').attr('src', '');
+		$('#imgLoc').attr('src', iURL);
+
+		var fileData = new FormData();
+		fileData.append('file', uFile);
+		fileData.append('path', 'none');
+
+		$.ajax({
+			type : "POST",
+			url : "admin-calender-upload-file",
+			enctype : "multipart/form-data",
+			contentType : false,
+			data : fileData,
+			processData : false,
+			cache : false,
+			success : function(response) {
+
+			},
+			error : function(e) {
+
+			}
+		});
+	}
+	
+	//Profile Image Upload & Delete Strats
+	function checkFileDetails() {
+			var fileName = $('#fileUploadProfile').val();
+			var fileExtension = fileName.replace(/^.*\./, '');
+			if (fileExtension == 'png' || fileExtension == 'jpg' || fileExtension == 'jpeg') {
+				// readImageFile(fi.files.item(i));
+				// GET IMAGE INFO USING fileReader().
+				saveProfileFile();
+			} else {
+			swal({
+			title: "Insert Image With Extensions 'JPG'/'PNG'/'JPEG'",
+			type: "warning",
+			//return false;
+			})
+			$("#fileUpload").val("");
+		}
+	}
+	
+	
+	</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<input type="hidden" id="userRole" th:value="${session.USER_ROLES}">
+		<div class="maincontentsec">
+			<div class="wrapper center-block">
+				<div class="row">
+								<div class="col-md-12" style="padding-top: 10px;">
+									<div class="col-md-12 buttonsec btn-hs">
+										<button class="btn1" id="submitdataid" onclick="submitdata()">Submit</button>
+									</div>
+								</div>
+
+
+							</div>
+				<div class="panel-group" id="accordion1" role="tablist"
+					aria-multiselectable="true">
+					<div class="panel panel-default">
+						<div class="panel-heading" role="tab" id="headingtwo">
+							<h1 class="panel-title">
+								<a role="button" data-toggle="collapse"
+									data-parent="#accordion1" href="#collapsetwo"
+									aria-expanded="true" aria-controls="collapsetwo">Admin Calender</a>
+							</h1>
+						</div>
+						<div id="collapsetwo" class="panel-collapse collapse show"
+							role="tabpanel" aria-labelledby="headingtwo">
+
+							<div class="row">
+								<div class="col-md-12">
+							
+									<div class="row">
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Country :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<div class="select">
+													<select id="country" class="form-control"
+														onchange="getStateList()">
+														<option value="">--Select Country--</option>
+														<option th:each="c,iter:${countryList}"
+															th:value="${c.key}" th:text="${c.name}"></option>
+													</select>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>State :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<div class="select">
+													<select id="state" class="form-control"
+														onchange="getDistList()">
+														<option value="">--Select State--</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>District :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<div class="select">
+													<select id="dist" class="form-control"
+														onchange="getCityList()">
+														<option value="">--Select District--</option>
+													</select>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>City :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<div class="select">
+													<select id="city" class="form-control">
+														<option value="">--Select City--</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+									
+									<div class="row">
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Date :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="calendarbox">
+												<input type="text" id="date" class="form-control"
+													placeholder="Date" onblur="removeValid(event)"
+													th:attr="onkeyup=|formatDate('date','${session.DATEFORMAT_JS}')|">
+												<i class="ti-calendar picker_calendar" id="fromDateCalendar"></i>
+
+											</div>
+										</div>
+										
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Day :</label>
+											</div>
+										</div>
+									<!-- 	<div class="col-md-4">
+											<div class="form-group" >
+												<input type="text" id="changeDay" class="form-control"
+													placeholder="Day" onblur="removeValid(event)">
+											</div>
+										</div> -->
+										<div class="col-md-4">
+											<div class="form-group">
+												<input type="text" name="pets" value=""
+													placeholder="Enter Day" class="form-control" id="changeDay">
+											</div>
+										</div>
+									</div>
+										<div class="row">
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Document Name :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<input type="text" name="pets" value=""
+													placeholder="Enter Document Name" class="form-control" id="docName">
+											</div>
+										</div>
+
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Attachment :</label>
+											</div>
+										</div>
+									<div class="col-lg-4">
+											<table id="docTbl">
+												
+												<tbody id="doctbodyData">
+
+													
+													<td><div class="form-group">															
+															<img th:src="${profile}" id="imgLoc"
+																style="height: 50px; weight: 50px"></img>
+														</div>
+													</td>
+
+													<td>
+														<div class="control-group position-r">
+															<label class="custom-file-upload" for="fileUpload"
+																id="uploadFor_0">
+																<a class="btn btn-primary" style="color:#FFF!important;"> <i id="clickImg_0"
+																class="ti ti-plus"></i> Add </a>
+																<div id="uploadedBillDiv_" align="center"
+																	class="uploadedBillCls">
+																	<div class=""></div>
+																</div>
+															</label>
+															<div class="controls">
+
+																<input type="file" id="fileUpload" name="userImage"
+																	accept="image/*" onchange="saveFile()" />
+
+															</div>
+														</div> <input type="hidden" id="uploadHidden_0"
+														class="uploadHidCls">
+														<div id="uploadedBillDiv_0" align="center"
+															class="uploadedBillCls"></div>
+														<div id="imageName_0" class="imageName"></div>
+														<div id="dltImage_0"></div>
+													</td>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								
+
+								</div>
+							</div>
+						
+						</div>
+					</div>
+				</div>
+
+
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>

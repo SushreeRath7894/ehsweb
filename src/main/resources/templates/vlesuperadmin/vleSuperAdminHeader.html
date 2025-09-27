@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.custom-tooltip {
+	position: absolute;
+	width: 150px;
+	height: 70px;
+	border: 1px solid cornflowerblue;
+	overflow: hidden;
+	pointer-events: none;
+	transition: opacity 1s;
+}
+
+.custom-tooltip.ag-tooltip-hiding {
+	opacity: 0;
+}
+
+.custom-tooltip p {
+	margin: 5px;
+	white-space: nowrap;
+}
+
+.custom-tooltip p:first-of-type {
+	font-weight: bold;
+}
+
+.mt-14 {
+	margin-top: 14px;
+}
+
+.top-sec {
+	box-shadow: 0 1px 6px 0 rgb(25 27 30/ 20%);
+	padding: 12px;
+	border-radius: 5px;
+	margin-bottom: 20px;
+}
+</style>
+
+<script>
+$(document).ready(function() {
+	
+});
+
+function uploadImage() {
+
+	var uFile = $('#fileUpload1')[0].files[0];
+	var fileName = $('#fileUpload1').val();
+	var iURL = URL.createObjectURL(uFile);
+	var file_size = $('#fileUpload1')[0].files[0].size;
+	
+	var fileUpload = $("#fileUpload1")[0];
+	var regex = new RegExp("([a-zA-Z0-9\s_\\.\-:])+(.jpg|.png|.gif|.jpeg)$");
+	/* if (file_size < 15000) {
+		
+		$("#file_error").html("File size is less than 15.0 KB");
+	} else { */
+		if (regex.test(fileUpload.value.toLowerCase())) {
+			$("#file_error").html("");
+			var reader = new FileReader();
+			if (typeof (fileUpload.files) != "undefined") {
+				//Initiate the FileReader object.
+				var reader = new FileReader();
+				//Read the contents of Image File.
+				reader.readAsDataURL(fileUpload.files[0]);
+				reader.onload = function(e) {
+					//Initiate the JavaScript Image object.
+					var image = new Image();
+					//Set the Base64 string return from FileReader as source.
+					image.src = e.target.result;
+					image.onload = function() {
+						//Determine the Height and Width.
+						var height = this.height;
+						var width = this.width;
+						
+						if (height !=100|| width != 793) {
+							
+							$("#file_error").html("Width and Height must be 793x100.");
+						} else {
+							
+							var LightImg = "<div class='uploadicon position-l' ><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'>Preview</a></div>";
+							$("#uploadedPrwviewDiv").html(LightImg);
+							var lastIndex = fileName.lastIndexOf("\\");
+							if (lastIndex >= 0) {
+								fileName = fileName.substring(lastIndex + 1);
+							}
+							var iURL = URL.createObjectURL(uFile);
+							$('#imgLoc1').attr('src', '');
+							$('#imgLoc1').attr('src', iURL);
+
+							var fileData = new FormData();
+							fileData.append('file', uFile);
+							fileData.append('path', 'none');
+							$.ajax({
+								type : "POST",
+								url : "manage-header-upload-image-file",
+								enctype : "multipart/form-data",
+								contentType : false,
+								data : fileData,
+								processData : false,
+								cache : false,
+								success : function(response) {
+
+								},
+								error : function(e) {
+
+								}
+							});
+						}
+					};
+				}
+			} 				
+		} else {
+			$("#file_error").html("Upload a valid image");
+		}
+	
+}
+
+
+
+
+//Submit image
+function saveImage(){
+	var obj = {};
+	
+	obj.vleId = $("#userId").val();
+	obj.title = $("#title").val();
+	obj.image = $("#fileUpload1").val();
+	
+	var validation = true;
+	
+	if (obj.title == null || obj.title == "") {
+		validation = validationUpdated("Title Required", "title");
+	}
+	if (obj.image == null || obj.image == "") {
+		validation = validationUpdated("Image  Required", "fileUpload1");
+	}
+	
+	
+	if (validation) {
+		 $.ajax({
+		        type: "POST",
+		        url: "manage-header-submit-image",
+		        dataType: "json",
+		        contentType: "application/json",
+		        data: JSON.stringify(obj),
+		        success: function(response) {
+		            if (response.message == "Success") {
+	             $("#myModalSumbit").modal('show');
+		               
+		            } 
+		        },
+		        error: function(response) {
+		            console.log(response);
+		        }
+		    })
+	}
+	      
+		
+}
+</script>
+</head>
+<body>
+
+	<div layout:fragment="content" class="maincontent">
+		<input type="hidden" id="userRole" th:value="${session.USER_ROLES}">
+		<div class="maincontentsec">
+			<div class="wrapper center-block">
+				<div class="row">
+					<div class="col-md-12" style="padding-top: 10px;">
+						<div class="col-md-12 buttonsec btn-hs">
+							<button class="btn1" id="saveImage" onclick="saveImage()">Submit</button>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="panel-group" id="accordion1" role="tablist"
+					aria-multiselectable="true">
+					<div class="panel panel-default">
+						<div class="panel-heading" role="tab" id="headingtwo">
+							<h1 class="panel-title">
+								<a role="button" data-toggle="collapse"
+									data-parent="#accordion1" href="#collapsetwo"
+									aria-expanded="true" aria-controls="collapsetwo">Upload
+									Header Image</a>
+							</h1>
+						</div>
+						<div id="collapsetwo" class="panel-collapse collapse show"
+							role="tabpanel" aria-labelledby="headingtwo">
+
+							<div class="row">
+								<div class="col-md-12">
+
+									<div class="row">
+
+
+
+
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Scheme ID :</label>
+											</div>
+										</div>
+
+										<div class="col-md-4">
+											<div class="form-group">
+												<input type="text" name="pets" th:value="${session.USER_ID}"
+													placeholder="Enter Day" class="form-control" id="userId"
+													disabled="disabled">
+											</div>
+										</div>
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Title :</label>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group">
+												<input type="text" name="pets" value=""
+													placeholder="Enter Title Name" class="form-control"
+													id="title"onblur="removeValid(event)">
+											</div>
+										</div>
+									<!-- 	
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Notes:</label>
+											</div>
+										</div>
+
+										<div class="col-md-4">
+											<div class="form-group">
+												<textarea id="notes" maxLength="400"></textarea>
+												<span id = file_error"style="color: #fe0303"></span>	
+											</div>
+										</div> -->
+									</div>
+									<div class="row">
+										
+
+										<div class="col-md-2">
+											<div class="form-group">
+												<label>Upload Image :</label>
+											</div>
+										</div>
+										<div class="col-lg-10">
+											<table id="docTbl">
+
+												<tbody id="doctbodyData">
+
+
+													<td><div class="form-group">
+															<img th:src="${document}" id="imgLoc1"
+																style="height: 50px; weight: 50px"></img>
+														</div></td>
+
+													<td>
+														<div class="control-group position-r">
+															<label class="custom-file-upload" for="fileUpload1"
+																id="uploadFor_0"> <a class="btn btn-primary"
+																style="color: #FFF !important;"> <i id="clickImg_0"
+																	class="ti ti-plus"></i> Add
+															</a>
+																<div id="uploadedBillDiv_" align="center"
+																	class="uploadedBillCls">
+																	<div class=""></div>
+																</div>
+															</label>
+															<div class="controls">
+
+																<input type="file" id="fileUpload1" 
+																onblur="removeValid(event)" name="userImage"
+																	accept="image/*" onchange="uploadImage()" /> <span
+																	id="uploadedPrwviewDiv"></span><span id="file_error"
+																	style="color: #fe0303"></span>
+															</div>
+														</div> <input type="hidden" id="uploadHidden_0"
+														class="uploadHidCls">
+														<div id="uploadedBillDiv_0" align="center"
+															class="uploadedBillCls"></div>
+														<div id="imageName_0" class="imageName"></div>
+														<div id="dltImage_0"></div>
+													</td>
+												</tbody>
+											</table>
+										</div>
+									</div>
+
+
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				<div id="myModalSumbit" class="modal fade show" aria-modal="true">
+					<div class="modal-dialog modal-confirm">
+						<div class="modal-content">
+							<div class="modal-header flex-column">
+								<button type="button" class="close" data-dismiss="modal"
+									aria-hidden="true" onclick="cancelModalBtnTestModal()">
+									<i class="ti-close modal-close"></i>
+								</button>
+							</div>
+
+							<div class="modal-body">
+
+								<p>Submitted Successfully</p>
+							</div>
+
+							<div class="modal-footer justify-content-center"
+								style="margin-top: -30px;"></div>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>

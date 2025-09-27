@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+let datalist = [];
+// let baseurl = 'http://localhost:8061/document/document/';
+let baseurl = 'https://www.ehealthsystem.com/document/document/';
+var columnDefs2 = [
+	/* {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, */
+	{
+		headerName : "ID",
+		field : "govtschemeid",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a  onclick=editGovtScheme("' + params.data.govtschemeid
+					+ '") href="javascript:void(0)">'
+					+ params.data.govtschemeid + '</a>';
+		}
+	}, {
+		headerName : "Govt Scheme Type",
+		field : "govtschemetype",
+		width : 200,
+	}, {
+		headerName : "Title",
+		field : "gs_title",
+		width : 300,
+	}, {
+		headerName : "State",
+		field : "statename",
+		width : 200,
+	}, {
+		headerName : "Created On",
+		field : "gc_created_on",
+		width : 200,
+	}, {
+		headerName : "Action",
+		field : "govtschemeid",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a  onclick=setSchemeDetails("' + params.data.govtschemeid
+					+ '","' + window.btoa(params.data.gs_title)
+					+ '") href="javascript:void(0)">'
+					+ '<strong>Details</strong>' + '</a> | <a style="color:red" onclick=deleteModal("' + params.data.govtschemeid
+					+ '") href="javascript:void(0)">'
+					+ '<strong>Delete</strong>' + '</a>';
+		}
+	}];
+	
+var gridOptions2 = {
+		columnDefs : columnDefs2,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 300,
+			height : 10
+		},
+		rowSelection : 'single',
+		suppressRowClickSelection : true,	
+
+	};
+
+let deleteId= ''
+function deleteModal(id) {
+	deleteId = id
+	$("#deleteCustModel").modal('show');
+}
+
+function cancelModalCustomerBtn() {
+	deleteId = ''
+	$("#deleteCustModel").modal('hide');
+}
+
+function deleteCustonClick() {
+	
+	let obj = {}
+	
+	obj.govtSchemeId = deleteId;
+	obj.flag = "D";
+	
+	console.log(obj)
+	
+	$.ajax({
+	    type: "POST",
+	    url: "govtschemenew-add",
+	    contentType: "application/json",
+	    data: JSON.stringify(obj),
+	    success: function(response) {
+	        console.log(response);
+	        if (response.code == "success") {
+	        	getAllList();
+	        	cancelModalCustomerBtn();
+	        }
+	    },
+	    error: function(data) {
+	        console.log(data);
+	    }
+	})
+}
+
+$(document).ready(function() {
+	$("#add").hide();
+	$("#deletes").hide();
+	$("#tab11").hide();
+	$("#stateDiv").hide();
+	$("#tblview").show();
+	
+	$("#fileUploadField").html('<input type="file" id="fileUpload" name="userImage"  accept="image/*" onchange="saveFile()" />');
+	
+	setStateList();
+	
+	
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+	let data = [];
+	gridOptions2.api.setRowData(data);
+	
+	getAllList();
+	
+	$("#govtSchemeType").change(function(){
+		if($(this).val() == "2") {
+			$("#stateDiv").show();
+		} else {
+			$("#stateDiv").hide();
+			$("#state").val("");
+		}
+	})
+})
+
+function setSchemeDetails(id,enctitle) {
+	window.location.href = "/user/govtschemenew-details?id="+id+"&title="+enctitle;
+}
+
+function editGovtScheme(id) {
+	addNew();
+	let selectedData = datalist.filter(f => f.govtschemeid == id)[0];
+	console.log(selectedData)
+	$("#schemeId").val(selectedData.govtschemeid);
+	$("#govtSchemeType").val(selectedData.govtschemetypeid);
+	if(selectedData.govtschemetypeid == "2") {
+			$("#stateDiv").show();
+			$("#state").val(selectedData.stateid);
+		} else {
+			$("#stateDiv").hide();
+			$("#state").val("");
+		}
+	docfile = selectedData.gs_icon;
+	$("#title").val(selectedData.gs_title);
+	$("#schemeIcon").val(selectedData.gs_icon);
+	$("#imgLoc").attr('src',baseurl+selectedData.gs_icon);
+	
+}
+
+function setStateList() {
+	
+	$("#state").empty();
+	var option = $("<option>-- Select State --</option>");
+	$(option).val("");
+	$(option).html("-- Select State --");
+	$("#state").append(option);
+	
+	$.ajax({
+		type : 'GET',
+		url : 'govtschemenew-getStateList?country=99',
+		contentType : false,
+		success : function(response) {
+			if (response.message == "success") {
+				$("#state").empty();
+				var option = $("<option>-- Select State --</option>");
+				$(option).val("");
+				$(option).html("-- Select State --");
+				$("#state").append(option);
+				for (var i = 0; i < response.body.length; i++) {
+					var option = $("<option></option>");
+					$(option).val(response.body[i].key);
+					$(option).html(response.body[i].name);
+					$(option).attr("code", response.body[i].code);
+					$("#state").append(option);
+				}
+			}
+		},
+		error : function(e) {
+			console.log(e)
+		}
+	});
+}
+
+function addNew() {
+	$("#schemeId").val('');
+	$("#schemeIcon").val('');
+	$("#add1").hide();
+	$("#add").show();
+	$("#deletes").show();
+	$("#tab11").show();
+	$("#tblview").hide();
+	
+	$("#govtSchemeType").val("");
+	$("#title").val("");
+	$("#state").val("");
+	docfile = '';
+	
+	$("#imgLoc").attr('src','');
+	
+	$("#fileUploadField").html('<input type="file" id="fileUpload" name="userImage"  accept="image/*" onchange="saveFile()" />');
+}
+
+function cancel() {
+	$("#schemeId").val('');
+	$("#schemeIcon").val('');
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+	$("#tab11").hide();
+	$("#tblview").show();
+	docfile = '';
+}
+
+var docfile = '';
+function saveFile() {
+	
+	var uFile = $('#fileUpload')[0].files[0];
+	var fileName = $('#fileUpload').val();
+	var iURL = URL.createObjectURL(uFile);
+	console.log(iURL)
+	
+	const Img = new Image();
+	Img,src = ''
+	Img.src = iURL;
+	Img.onload = (e) => {
+		const path = e.path || (e.composedPath && e.composedPath());
+		const height = path[0].height;
+		const width = path[0].width;
+		
+		if(height != 300 || width != 300) {
+			docfile = '';
+			$('#imgLoc').attr('src','')
+			alert("Please choose image with proper height and width defined below.")
+		} else {
+			
+			docfile = iURL;
+			console.log(docfile)
+			
+			var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'></a></div>";
+			$("#uploadedBillDiv_").html(LightImg);
+			var lastIndex = fileName.lastIndexOf("\\");
+			if (lastIndex >= 0) {
+				fileName = fileName.substring(lastIndex + 1);
+			}
+			
+			$('#imgLoc').attr('src', '');
+			$('#imgLoc').attr('src', iURL);
+
+			var fileData = new FormData();
+			fileData.append('file', uFile);
+			fileData.append('path', 'none');
+
+			$.ajax({
+				type : "POST",
+				url : "govtschemenew-upload-file",
+				enctype : "multipart/form-data",
+				contentType : false,
+				data : fileData,
+				processData : false,
+				cache : false,
+				success : function(response) {
+					console.log(JSON.stringify(response));
+
+				},
+				error : function(e) {
+
+				}
+			});
+		}
+	};
+
+}
+
+function saveAllFile() {
+	if($("#govtSchemeType").val() == null || $("#govtSchemeType").val() == "") {
+		alert("Please select government scheme type")
+		return;
+	} else {
+		if($("#govtSchemeType").val() == '2') {
+			if($("#state").val() == null || $("#state").val() == "") {
+				alert("Please select state")
+				return;
+			}
+		}
+	}
+	if($("#title").val() == null || $("#title").val() == "") {
+		alert("Please input title")
+		return;
+	}	
+	if(docfile == '' || docfile == null) {
+		alert("Please upload icon")
+		return;
+	}
+	
+	let obj = {};
+	
+	obj.govtSchemeType = $("#govtSchemeType").val();
+	obj.state = $("#state").val();
+	obj.title = $("#title").val();
+	
+	obj.govtSchemeId = $("#schemeId").val();
+	
+	if($("#schemeId").val() != null && $("#schemeId").val() != '' && $("#schemeId").val() != undefined) {
+		obj.flag = "U";
+		obj.attachement = $("#schemeIcon").val();
+	} else {
+		obj.flag = "I";
+	}
+	
+	$.ajax({
+	    type: "POST",
+	    url: "govtschemenew-add",
+	    contentType: "application/json",
+	    data: JSON.stringify(obj),
+	    success: function(response) {
+	        console.log(response);
+	        if (response.code == "success") {
+	            console.log(response.message);
+	            $("#add1").show();
+	        	$("#add").hide();
+	        	$("#deletes").hide();
+	        	$("#tab11").hide();
+	        	$("#tblview").show();
+	            getAllList();
+	            cancelModalCustomerBtn();
+	        }
+	    },
+	    error: function(data) {
+	        console.log(data);
+	    }
+	})
+}
+
+function getAllList() {
+	agGrid.simpleHttpRequest({
+        url: "govtschemenew-view?schemeId="
+    }).then(function(data) {
+    	data = data.map(g => JSON.parse(g));
+        var len = data.length;
+        $('#totalEmp').find('span').html(len);
+        datalist = data;
+        gridOptions2.api.setRowData(data);
+    });
+}
+</script>
+<style>
+.warn-msg {
+	color: red;
+	font-weight: 100 !important;
+	font-size: 10px !important; 
+}
+</style>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12 padding_5">
+			<div class="row">
+				<div class="col-md-5 buttonsec btn-hs"><div class="font-design" id="totalEmp">Government Schemes (<span></span>)</div></div>
+				
+				<div class="col-md-7 buttonsec btn-hs">
+					<button id="add" class="btn1" onclick="saveAllFile()">SAVE</button>
+					<button id="deletes" class="btn4" onclick="cancel()">CANCEL</button>
+					<button id="add1" class="btn1" onclick="addNew()">NEW</button>
+				</div>
+			</div>
+			<div>
+				<div id="tab11">
+					<div class="row" id="addData">
+						<input type="hidden" id="schemeId">
+						<input type="hidden" id="schemeIcon">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Govt. Scheme Type</label>
+								<div class="select" id="">
+									<select id="govtSchemeType">
+										<option value="">--Select--</option>
+										<option value="1">Central Govt.</option>
+										<option value="2">State Govt.</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6" id="stateDiv">
+							<div class="form-group">
+								<label>State</label>
+								<div class="select" id="">
+									<select id="state">
+										<option value="">--Select--</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Title</label> <input type="text" name="title" value=""
+									placeholder="Title" class="form-control" id="title">
+							</div>
+						</div>
+						<div class="col-md-6">
+							<table id="docTbl" cellspacing="7" cellpadding="7">
+								<thead>
+									<tr class="tr_clone">
+										<th width="380">Icon <br><span class="warn-msg">(Image size should have minimum Width: 300px & Height: 300px)</span></th>
+									</tr>
+								</thead>
+								<tbody id="doctbodyData">
+									<tr>
+										<td>
+											<div class="control-group position-r">
+												<label class="custom-file-upload" for="fileUpload"
+													id="uploadFor_0"> <i id="clickImg_0"
+													class="ti-plus"></i>
+													<div id="uploadedBillDiv_" align="center"
+														class="uploadedBillCls">
+														<div class="uploadicon position-l"></div>
+													</div>
+												</label>
+												<div class="controls" id="fileUploadField">
+
+													
+												</div>
+											</div>
+											<div class="form-group">
+												<img id="imgLoc" src=""
+													style="height: 50px; weight: 50px"></img>
+											</div> <input type="hidden" id="uploadHidden_0"
+											class="uploadHidCls">
+											<div id="uploadedBillDiv_0" align="center"
+												class="uploadedBillCls"></div>
+											<div id="imageName_0" class="imageName"></div>
+											<div id="dltImage_0"></div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<div id="tblview">
+					<div id="myGrid" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+			</div>
+		</div>
+		<div id="deleteCustModel" class="modal fade" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalCustomerBtn()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+					<div class="modal-body">
+						<p>Do you really want to delete these records? This process
+							cannot be undone.</p>
+					</div>
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -10px;">
+
+						<button type="button" class="btn3" data-dismiss="modal"
+							onclick="cancelModalCustomerBtn();">Cancel</button>
+						<button type="button" class="btn1" data-dismiss="modal"
+							onclick="deleteCustonClick()">Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

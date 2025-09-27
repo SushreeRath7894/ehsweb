@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+
+		
+		agGrid.simpleHttpRequest({
+			url : "user-live-streaming-view"
+			}).then(function(data) {
+				gridOptions2.api.setRowData(data);
+			});
+});
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	
+});
+$(document).ready(function() {
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+	 
+});
+
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Live Stream ID",
+		field : "liveStreamId",
+		width : 165,
+		/* cellRenderer : function(params) {
+			return '<a  onclick=editLiveStream("' + params.data.liveStreamId
+					+ '") href="javascript:void(0)">'
+					+ params.data.liveStreamId + '</a>';
+		} */
+	}, {
+		headerName : "Details",
+		field : "liveStreamName",
+		width : 165,
+	}, {
+		headerName : "Content Type",
+		field : "contentType",
+		width : 165,
+	},  {
+		headerName : 'Live Stream Site',
+		field : "liveStreamType",
+		width : 165,
+	}, {
+		headerName : "Live Stream Url",
+		field : "liveStreamUrl",
+		width : 300,
+		cellRenderer : function(params) {
+			return '<a  onclick=viewLiveStream("' + params.data.liveStreamUrl
+					+ '") href="javascript:void(0)">'
+					+ params.data.liveStreamUrl + '</a>';
+		}
+	}, {
+		headerName : "Status",
+		field : "liveStreamStatus",
+		width : 120,
+	}, {
+		headerName : "Date",
+		field : "streamStartDate",
+		width : 120,
+	}, {
+		headerName : "Runtime",
+		field : "runtime",
+		width : 120,
+	},];
+	
+	function editView(id) {
+		window.open("/document/insurance/"+id, '_blank');
+	}
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+function viewLiveStream(url){
+	window.open(url, '_blank');
+}
+
+ function getUrl(){
+	// var type = document.getElementsByName("#liveStreamType");
+	// alert(type)
+	var k;
+	 var type = document.querySelector('input[name="liveStreamType"]:checked');
+	  if (type) {
+	    var selectedValue = type.value;
+	   // alert("Selected Radio Value: " + selectedValue);
+	    if(selectedValue == "y"){
+	    	k="https://www.youtube.com/embed/";
+	    }
+	    else if(selectedValue == "f"){
+	    	k="https://www.facebook.com/plugins/";
+	    }
+	    //alert(k);
+	    $("#staticUrl").val(k);
+	    $("#insuranceId").val(data[0].insuranceId)
+	    ("#staticUrl").val(k);
+	    var l = ("#staticUrl").val();
+	    alert(l);
+	  } else {
+	    //alert("Please select a radio button.");
+	  }
+	  
+ }
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+	<div class="col-md-12 padding_5">
+							<!-- <div class="row">
+								<div class="col-md-5 buttonsec btn-hs"></div>
+								<div class="col-md-7 buttonsec btn-hs">
+									<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+									<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+									<button id="add1" class="btn1" onclick="add()">NEW</button>
+								</div>
+							</div> -->
+							<div>
+<div class="row">
+
+										<div class="col-md-6  btn-hs">
+											<div class="font-design" id="totalEmp">Live Streaming</div>
+										</div>
+									</div>
+								<!-- <div id="tab11">
+									
+									<div class="row" id="addData">									
+								<input type="hidden" id="liveStreamId">
+								<input type="hidden" id="patientId">
+									
+										<div class="col-md-6">
+											<div class="form-group">
+												<label>Live-Stream Name</label> <input type="text" name="liveStreamName" value=""
+													placeholder="Live-Stream Name" class="form-control" id="liveStreamName">
+											</div>
+										</div>
+								<div class="col-md-6">
+										<label>Content Type</label>
+										<div class="select">
+											<select class="form-control " id="contentType">
+												<option value="">-Select-</option>
+												<option value="music">Music</option>
+												<option value="yoga">Yoga</option>
+												<option value="zumba">Zumba</option>
+												<option value="exercise">Exercise</option>
+												
+												<option th:each="c,iter:${medTypeList}" th:value="${c.key}"
+													th:text="${c.name}"></option>
+											</select>
+										</div>
+								</div>
+
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Type</label> <input type="text"
+											id="liveStreamType" placeholder="liveStreamType"
+											class="form-control">
+											<div id="liveStreamType"  onchange="getUrl();">
+							                     <input type="radio" name="liveStreamType" id="f" value="f" >Facebook
+							                      <input type="radio" name="liveStreamType" id="y" value="y" >Youtube
+							                </div> 
+									</div>
+								</div>
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Url</label>
+										<div class="input-group"> 
+											<input type="text" id="staticUrl" class="form-control" readonly>
+											<input type="text"
+												id="liveStreamUrl" placeholder="Live Stream Url"
+												class="form-control">
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Status</label> 
+											<div  id="liveStreamStatus" >
+							                     <input type="radio" name="liveStreamStatus" id="live" value="true" >Live
+							                      <input type="radio" name="liveStreamStatus" id="notlive" value="false" >Not Live
+							                </div> 
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Live-Stream Start Date</label> <input type="text"
+											id="streamStartDate" class="form-control" placeholder="Start Date"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('streamStartDate','${session.DATEFORMAT_JS}')|" readonly>
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="form-group">
+
+										<label>Live-Stream End Date</label> <input type="text"
+											id="streamEndDate" class="form-control" placeholder="End Date"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('streamEndDate','${session.DATEFORMAT_JS}')|" readonly>
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar1"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="calendarbox1" style="width: 100%">
+										<label>FROM TIME</label> 
+										<input type="text" id="fromTime"
+											
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('toTime','${session.DATEFORMAT_JS}')|">
+											<i class="ti-calendar picker_calendar" id="fromTimeCalendarTime"></i>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="calendarbox1" style="width: 100%">
+										<label>TO TIME</label> <input type="text" id="toTime"
+											autocomplete="off" 
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('toTime','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="toTimeCalendarTime"></i>
+									</div>
+								</div>	
+								
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Live-Stream Active</label> 
+											<div  id="liveStreamactive" >
+							                     <input type="radio" name="liveStreamactive" id="on" value="on" >On
+							                      <input type="radio" name="liveStreamactive" id="off" value="off" >Off
+							                </div> 
+									</div>
+								</div>				
+							
+							</div>
+
+							<div class="row">
+							<div class="col-md-12">
+								<table id="docTbl">
+									<thead>
+										<tr class="tr_clone">
+											<th></th>
+											<th style="padding-left: 20px;"></th>
+										</tr>
+									</thead>
+									<tbody id="doctbodyData">
+										<tr>
+											<td width="50%">
+												<div class="form-group">
+													<input type="text" value=""
+														placeholder="Enter Document Name"
+														class="form-control docNoclss" id="docname_"
+														autocomplete="off">
+												</div>
+											</td>
+											<td>
+												<div class="control-group position-r">
+													<label class="custom-file-upload" for="uploadDoc_0"
+														id="uploadFor_0"> <a
+														style="color: #FFF !important;" class="btn btn-primary"><i
+															class="ti-plus" id="clickImg_0"></i>Add</a>
+													</label>
+													<div class="controls">
+														<input type="file" class="document" id="uploadDoc_0"
+															name="userImage" onchange="saveMultiFile(event)" />
+													</div>
+												</div>
+											</td>
+
+											<td><SPAN id="imageName_0" class="imageName"></SPAN> <SPAN
+												id="dltImage_0" class="dltImage "></SPAN></td>
+
+											<td><input type="hidden" id="uploadHiddenDoc_0"
+												class="uploadHidCls">
+												<div id="uploadedDocDiv_0" align="center"
+													class="uploadedDocCls"></div></td>
+											<td>
+												<button class="btn1" id="addAttchmentBtn"
+													onclick="checkEmpty();">New</button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+				</div> -->
+								<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+							</div>
+						
+					</div>
+					</div>
+			
+</body>
+</html>

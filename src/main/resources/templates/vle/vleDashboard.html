@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+
+<head>
+
+<style type="text/css">
+body {
+	background: #f5f5f5;
+}
+.formValidation1 {
+    font-size: 10px;
+    font-weight: 100;
+    color: #ff9e99;
+    background-color: transparent;
+    position: relative;
+    top: -1px;
+    padding: 3px 0;
+}
+.content-wrapper {
+	background: transparent;
+	padding: .75rem 2.25rem;
+}
+.mecication-head a {
+    color: #fff;
+}
+
+.btnDisable {
+	color: #ccc !important;
+}
+
+/* .card-body a {
+	color: #000;
+} */
+
+.highcharts-axis-title {
+	display: none;
+}
+/*todaychanges*/
+.card {
+	margin: 0px;
+}
+
+.smlbox {
+	border: 1px solid #ccc;
+	background: #FFF;
+	border-radius: 5px;
+	padding: 10px;
+	margin: 5px;
+	color: #333;
+}
+
+.smlbox1 {
+	border: 1px solid #ccc;
+	background: #FFF;
+	border-radius: 5px;
+	padding: 10px;
+	margin: 11.5px 0px;
+	color: #333;
+}
+
+.smlbox11 {
+	border-radius: 5px;
+	padding: 10px;
+	color: #0071c1;
+}
+
+.smlbox11 .title {
+	width: 100px !important;
+	color: #000;
+	float: left;
+}
+
+.smlbox2 {
+	background: transparent;
+	border-radius: 5px;
+	padding: 5px 10px;
+	margin: 5px 0px;
+	color: #FFF;
+}
+
+.smlbox2 span {
+	float: right;
+	text-align: right;
+}
+
+.mrt_5 {
+	margin-top: 8px;
+}
+
+.text-left {
+	color: #0071c1;
+}
+
+.padding_8 {
+	padding: 0px 8px;
+}
+
+.heading {
+	background: rgba(0, 0, 0, 0.5);
+	padding: 8px;
+}
+
+.card_light {
+	background: #FFF;
+	border: 1px solid #ccc;
+	padding: 10px;
+	border-radius: 10px;
+}
+
+.card_light .card-title {
+	background: #0071c1;
+	color: #FFF;
+	padding:0px;
+	margin-bottom: 0px;
+}
+
+.cardtitle1 {
+	/*background: #0071c1;*/
+	font-size: 16px;
+	color: #333;
+	padding-top: 10px;
+	padding-left: 10px;
+}
+
+.card_light p {
+	color: #ccc;
+}
+
+.card {
+	margin: 0 !important;
+	margin-bottom:0px !important;
+}
+
+/*new*/
+.searchsec {
+	background: #dbdbdb;
+	height: 60px;
+	border-bottom: 3px solid #7bd4df;
+	padding: 5px;
+	width: 100%;
+	margin: 0px 5px;
+}
+
+.card-title {
+	padding: 0px 3px;
+	color: #333 !important;
+	font-size: 18px;
+}
+
+.highcharts-figure {
+	width: 100% !important;
+	margin: 0 !important;
+}
+
+.highcharts-drilldown-data-label text {
+	text-decoration: none !important;
+	color: #FFF !important;
+	fill: #FFF !important;
+}
+
+.padding_5 {
+	padding: 0px 5px;
+}
+
+/* .d-block {
+	display: block !important;
+	width: 100%;
+} */
+
+.card-body {
+	padding: 0.5rem 0.5rem;
+	text-align: left;
+}
+
+.highcharts-xaxis-labels text {
+	color: #333 !important;
+	fill: #333 !important;
+}
+
+.highcharts-yaxis-labels text {
+	color: #333 !important;
+	fill: #333 !important;
+}
+
+#sundargarh {
+	height: 500px;
+	min-width: 310px;
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.loading {
+	margin-top: 10em;
+	text-align: center;
+	color: gray;
+}
+
+#area {
+	height: 200px;
+	position: relative;
+	right: 20px;
+	width: 300px;
+}
+
+.highcharts-a11y-proxy-button {
+	color: #333 !important;
+}
+
+#daywise {
+	height: 150px;
+	width: 150px;
+	position: relative;
+	right: 40px;
+}
+
+#daywise .highcharts-yaxis-labels {
+	display: none;
+}
+
+#chart .highcharts-a11y-proxy-button {
+	color: #333 !important;
+}
+
+.white {
+	color: #FFF;
+}
+
+/* .active {
+	background: #98cb4a;
+	border: 1px solid #FFF;
+} */
+
+.inactive {
+	background: #f76d3c;
+	color: #333;
+	border: 1px solid #FFF;
+}
+
+.inactive a {
+	color: #FFF;
+}
+
+.ulbar {
+	display: flex;
+	flex-wrap: wrap;
+	margin-right: -15px;
+	margin-left: -15px;
+	margin-bottom: 8px;
+}
+
+/* .card a {
+	color: #98cb4a;
+	padding: 0px 7px;
+	position: relative;
+	top: 10px;
+	right: 10px;
+} */
+
+.boxicon {
+	position: absolute;
+	bottom: 8px;
+	right: 8px;
+}
+
+/* .card-body a {
+	color: #FFF !important;
+	padding: 16px;
+	width: 100%;
+	position: relative;
+	top: -20px;
+	left: 0px;
+} */
+
+
+
+
+
+.profile {
+	border: 2px solid #ccc;
+	border-radius: 80px;
+	height: 104px;
+	width: 104px;
+	position: relative;
+	left: 33%;
+}
+
+.profile img {
+	height: 100px;
+	width: 100px;
+	border-radius: 50%;
+}
+
+.edit {
+	position: absolute;
+	background: #0071c1;
+	height: 30px;
+	width: 30px;
+	border-radius: 20px;
+	color: #FFF;
+	right: 0;
+	bottom: 0px;
+	padding: 3px 8px;
+}
+
+.card-title2 {
+	/* padding: 10px 3px; */
+	color: #333 !important;
+	font-size: 18px;
+	font-weight: 500;
+}
+
+.card-dsn {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 315px;
+	border-bottom: 5px solid #913ccd;
+	border-radius: 5px;
+	overflow-y: scroll;
+	overflow-x: hidden;
+}
+
+.card-emergency {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 130px;
+	border-bottom: 5px solid #f2b40c;
+	border-radius: 5px;
+}
+
+.card-family {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 130px;
+	border-bottom: 5px solid #f15f74;
+	border-radius: 5px;
+}
+
+.card-profile {
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	border-bottom: 5px solid #3000c6;
+	border-radius: 5px;
+}
+
+.mt-8 {
+	margin-top: 8px;
+}
+
+.mb-20 {
+	margin-bottom: 20px;
+}
+
+.tbl-card {
+	background-color: #fff;
+	border-radius: 5px;
+	border-bottom: 5px solid #2ca8c2;
+	margin-bottom: 30px;
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 315px;
+}
+
+.tbl-head {
+	font-size: 18px;
+	color: #fff;
+	background-color: #2ca8c2;
+	padding: 5px 10px;
+	border-radius: 5px 5px 0px 0px;
+}
+
+.table thead th {
+	border: none;
+}
+
+.table td, .table th {
+	border-top: none;
+}
+
+.inr-tbl {
+	padding: 10px;
+}
+
+.date-clnd {
+	border: 1px solid #2d9f9e;
+	border-radius: 7px;
+	text-align: center;
+	background-color: #fff;
+	font-weight: 700;
+	color: #000;
+}
+
+.btm-txt {
+	background-color: #2d9f9e;
+	border-radius: 0px 0px 7px 7px;
+	color: #fff;
+	font-weight: 500;
+}
+
+.disble-clnd {
+	border: 1px solid #cacaca;
+	border-radius: 7px;
+	text-align: center;
+	background-color: #fff;
+	font-weight: 700;
+	color: #000;
+}
+
+.disble-txt {
+	background-color: #cacaca;
+	border-radius: 0px 0px 7px 7px;
+	font-weight: 500;
+}
+
+.rlt-nm {
+	font-size: 16px;
+	color: #000;
+	border-right: 2px solid #000;
+	width: 165px;
+	float: left;
+}
+
+.rlt {
+	font-size: 16px;
+	color: #000;
+	margin-left: 10px;
+}
+
+.ph-no {
+	font-size: 16px;
+	color: #000;
+}
+
+.ph-no span {
+	color: #056fe2;
+}
+
+.d-flex {
+	display: flex;
+}
+
+.user-dtlhd {
+	font-size: 16px;
+	color: #000;
+	font-weight: 500;
+}
+
+.user-id {
+	font-size: 16px;
+	font-weight: 400;
+	color: #056fe2;
+}
+
+.mb-10 {
+	margin-bottom: 10px;
+}
+
+.mdtbl-scrl {
+	height: 400px;
+	overflow-y: scroll;
+}
+.tbl-scrl {
+	height: 380px;
+	overflow-y: scroll;
+}
+.since-txt {
+	font-size: 16px;
+	color: #000;
+}
+
+.since-txt span {
+	font-size: 16px;
+	color: #000;
+	margin-left: 10px;
+}
+
+.more {
+	text-align: right;
+	font-size: 16px;
+	color: #000;
+	margin-right: 20px;
+	margin-bottom: 8px;
+}
+
+.rpt-nm {
+	font-size: 16px;
+	color: #000;
+}
+
+.lab-name {
+	font-size: 16px;
+	color: #056fe2;
+}
+
+.btn-book {
+	color: #fff;
+	background-color: #3000c6;
+	border-color: #3000c6;
+}
+
+.btn-book:hover {
+	color: #fff;
+	background-color: #5129ce;
+	border-color: #5129ce;
+}
+
+.prf-ht {
+	height: 600px;
+}
+
+.mecication-head {
+	font-size: 18px;
+	color: #fff;
+	background-color: #2ca8c2;
+	padding: 5px 10px;
+	border-radius: 5px 5px 0px 0px;
+}
+
+
+.md-tbl td, .md-tbl th {
+	padding: 6px 5px;
+}
+
+.md-tbl td {
+	color: #056fe2;
+	font-size: 16px;
+}
+
+.mecication-card {
+	background-color: #fff;
+	border-radius: 5px;
+	border-bottom: 5px solid #2ca8c2;
+	/* margin-bottom: 30px; */
+	box-shadow: 0 1px 6px 0 rgb(32 33 36/ 28%);
+	height: 454px;	
+}
+
+.mini-stat .mini-stat-img {
+    background: url(../../../assets/images/bg-1.png);
+    background-size: cover;
+}
+.mb-8 {
+	margin-bottom: 8px;
+}
+.grn-btn {
+	background: #00a330;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+.chart-card {
+    background-color: #fff;
+    border-radius: 5px;
+    border-bottom: 5px solid #2ca8c2;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 6px 0 rgb(32 33 36 / 28%);
+    height: 350px;
+}
+</style>
+
+<script src="https://code.highcharts.com/stock/highstock.js"></script>
+<script src="https://code.highcharts.com/stock/modules/data.js"></script>
+<script>
+			
+					$(document).ready(function(){
+						  Highcharts.chart('daywisereg', {
+						    	 chart : {
+						    	  backgroundColor: 'transparent',
+						    	  type : 'column'
+						    	},
+						    	title : {
+						    	 text : ''
+						    	},
+						    	colors: [
+						    	  '#d83d39'
+						    	],
+						    	plotOptions: {
+						    	  series: {						    		 
+						    	    dataLabels: {
+						    	      enabled: true,
+						    	    },cursor: 'pointer',
+						    	    
+					            	point: {
+					                	events: {
+					                    	click: function(oEvent) {
+					                    		daywiseregClickedFun1(this)
+					                    	}
+					                	}
+					            	}
+						    	  }
+						    	},
+						    	xAxis: {
+						    	  labels: {
+						    	    style: {
+						    	      color: '#e4e4e2',
+						    	      font: '11px Trebuchet MS, Verdana, sans-serif'
+						    	    }
+						    	  },
+						    	  categories: ['2022-08-05','2022-08-06', '2022-08-07' , '2022-08-08', '2022-08-09','2022-08-10'],
+						    	  crosshair : true,
+					
+						    	},
+						    	credits: {
+						    	  enabled: false
+						    	},
+						    	exporting: { enabled: false },
+						    	series: [{
+						    	  type: 'column',
+						    	  colorByPoint: false,
+						    	  data: [10, 15, 18, 35, 21, 30],
+						    	  showInLegend: false,
+						    	  pointWidth :15,
+						    	}
+						    	],
+						    	yAxis:{ 
+						    	  labels: {
+						    	    style: {
+						    	      color: '#e4e4e2',
+						    	      font: '11px Trebuchet MS, Verdana, sans-serif'
+						    	    }
+						    	  },
+						    	  gridLineWidth: 0,
+						    	  minorGridLineWidth: 0
+						    	}
+					
+						    	});
+						  
+						  Highcharts.chart('totalSale', {
+							    chart: {
+							        type: 'pie',
+							        backgroundColor: 'transparent',
+							        color: 'white',
+							    },
+							     credits: {
+							    enabled: false
+							    },
+							    title: {
+							        text: ''
+							    },
+							    subtitle: {
+							        text: ''
+							    },
+					
+							    accessibility: {
+							        announceNewData: {
+							            enabled: true
+							        },
+							        point: {
+							            valueSuffix: '%'
+							        }
+					
+							    },
+					
+							    plotOptions: {
+							    	 series: {
+						    	         pointWidth: 15
+						    	       },
+							        series: {
+					
+							            dataLabels: {
+							               enabled: false,
+							                format: '{point.percentage:.1f} %',
+							                distance: -50,
+							                color: '#FFF',
+							                outerglow:'none',
+							                style: {
+							                  textShadow: false,
+							                  textOutline: false,
+							                }
+							            }
+							            
+							        }
+							    },
+					
+							    tooltip: {
+							        headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+							        pointFormat: '<span>{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+							    },
+							 exporting: { enabled: false },
+							    series: [
+							        {
+							            name: "Test Count",
+							            colorByPoint: true,
+							            data: [
+							                                 {
+							                    name: "Invasive Count ",
+							                    y: 10
+							                   
+							                },
+							                                 {
+							                    name: "Non Invasive Count",
+							                    y: 17
+							                   
+							                },
+							              
+							                                
+							              
+							            ],cursor: 'pointer',
+						            	point: {
+						                	events: {
+						                    	click: function(oEvent) {
+						                    		locationwiseInsuranceClickedFun1(this)
+						                    	}
+						                	}
+						            	}
+							        }
+							    ]
+					
+							});
+										 
+										  
+										  Highcharts.chart('locationwiseInsurance', {
+											    chart: {
+											        type: 'pie',
+											        backgroundColor: 'transparent',
+											        color: 'white',
+											    },
+											     credits: {
+											    enabled: false
+											    },
+											    title: {
+											        text: ''
+											    },
+											    subtitle: {
+											        text: ''
+											    },
+									
+											    accessibility: {
+											        announceNewData: {
+											            enabled: true
+											        },
+											        point: {
+											            valueSuffix: '%'
+											        }
+									
+											    },
+									
+											    plotOptions: {
+											    	 series: {
+										    	         pointWidth: 15
+										    	       },
+											        series: {
+									
+											            dataLabels: {
+											               enabled: false,
+											                format: '{point.percentage:.1f} %',
+											                distance: -50,
+											                color: '#FFF',
+											                outerglow:'none',
+											                style: {
+											                  textShadow: false,
+											                  textOutline: false,
+											                }
+											            }
+											            
+											        }
+											    },
+									
+											    tooltip: {
+											        headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+											        pointFormat: '<span>{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+											    },
+											 exporting: { enabled: false },
+											    series: [
+											        {
+											            name: "Daily Test",
+											            colorByPoint: true,
+											            data: [
+											                                 {
+											                    name: "Device Wise ",
+											                    y: 10
+											                   
+											                },
+											                                 {
+											                    name: "a la carte",
+											                    y: 17
+											                   
+											                },
+											              
+											                                
+											              
+											            ],cursor: 'pointer',
+										            	point: {
+										                	events: {
+										                    	click: function(oEvent) {
+										                    		locationwiseInsuranceClickedFun1(this)
+										                    	}
+										                	}
+										            	}
+											        }
+											    ]
+									
+											});
+						  
+										  Highcharts.chart('drctOnlnSale', {
+											    chart: {
+											        type: 'bar'
+											    },
+											     exporting: { enabled: false },
+											    title: {
+											        text: ''
+											    },
+											    subtitle: {
+											        text: ''
+											    },
+									
+											    xAxis: {
+											        categories: ['0-18', '19-30', '31-60', '60 Above'],
+											        title: {
+											            text: null
+											        }
+											    },
+											    yAxis: {
+											        min: 0,
+											        title: {
+											            text: '',
+											            align: 'high'
+											        },
+											        labels: {
+											            overflow: 'justify'
+											        }
+											    },
+											    tooltip: {
+											        valueSuffix: ' '
+											    },
+											    plotOptions: {
+											    	 series: {
+										    	         pointWidth: 15
+										    	       },
+											        bar: {
+											            dataLabels: {
+											                enabled: true
+											            }
+											        }
+											    },
+											   
+											    credits: {
+											        enabled: false
+											    },
+											    series: [{
+											      //  name: 'Direct Sale',
+											        data: [52,219,290,155],cursor: 'pointer',
+									            	point: {
+									                	events: {
+									                    	click: function(oEvent) {
+									                    		drctOnlnSaleClickedFun1(this)
+									                    	}
+									                	}
+									            	}
+											    }, ]
+											});
+					
+					
+								})
+								
+								$(document).ready(function(){
+									var gridDiv = document.querySelector('#myGrid');
+									new agGrid.Grid(gridDiv, gridOptions);
+									
+									var gridDiv2 = document.querySelector('#myGrid1');
+									new agGrid.Grid(gridDiv2, gridOptions2);
+									
+									var gridDiv3 = document.querySelector('#myGrid2');
+									new agGrid.Grid(gridDiv3, gridOptions3);
+									
+									var gridDiv4 = document.querySelector('#myGrid3');
+									new agGrid.Grid(gridDiv4, gridOptions4);
+									
+									var gridDiv5 = document.querySelector('#myGrid4');
+									new agGrid.Grid(gridDiv5, gridOptions5);
+									
+									var gridDiv6 = document.querySelector('#myGrid5');
+									new agGrid.Grid(gridDiv6, gridOptions6);
+					
+					})
+						var columnDefs = [
+					
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions = {
+							columnDefs : columnDefs,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var columnDefs2 = [
+					
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions2 = {
+							columnDefs : columnDefs2,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var columnDefs3 = [
+					
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions3 = {
+							columnDefs : columnDefs3,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var columnDefs4 = [
+					
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions4 = {
+							columnDefs : columnDefs4,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var columnDefs5 = [
+					
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions5 = {
+							columnDefs : columnDefs5,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var columnDefs6 = [
+							{
+								headerName : "UserId",
+								field : "ehealthId"
+							}, {
+								headerName : "Name",
+								field : "patName",
+							}, {
+								headerName : "Mobile",
+								field : "patMob",
+							}, {
+								headerName : "Date",
+								field : "screeningDate",
+							}, ];
+							
+						var rowData = [
+							 {ehealthId: "9121735291199129", patName: "K Sonu", patMob: "111111111" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "B Venkatesh", patMob: "111111112" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Diptiranjan Baral", patMob: "111111113" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Suryansh Tiwari", patMob: "111111114" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Priyabrat Rath", patMob: "111111115" ,screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Aman Kumar", patMob: "111111116" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ashish Kumar Barnwal", patMob: "111111117" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Din Dayal Kumar", patMob: "111111118" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jagyanseni Parida", patMob: "111111119" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subhalaxmi Khandual", patMob: "111111120" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Monalisa Parida", patMob: "111111121" , screeningDate: "24-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Saloni Panigrahi", patMob: "111111122" , screeningDate: "27-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Ved Prakash", patMob: "111111123" , screeningDate: "29-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Subharam Palai", patMob: "111111124" , screeningDate: "20-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Sukanta Kumar Ranasingh", patMob: "111111125" , screeningDate: "21-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Jaganath Pattanayak", patMob: "111111126" , screeningDate: "23-12-2021"},
+							  {ehealthId: "9121735291199129", patName: "Parthasarathi Pattanaik", patMob: "111111127" , screeningDate: "25-12-2021"},
+							  
+							  
+							];
+					
+						var gridOptions6 = {
+							columnDefs : columnDefs6,
+							rowData: rowData,
+							defaultColDef : {
+								sortable : true,
+								filter : true,
+								resizable : true,
+								width : 410,
+								height : 20
+							}
+							};
+						
+						var schemeamount;	
+						var availableschemeamount;	
+	$(document).ready(function() {
+
+		$.ajax({
+			type : "GET",
+			url : "view-vle-dashboard-details",
+			success : function(response) {
+				if (response.message == "success") {
+					$("#walletBlnc").text(response.body.totalCredit);
+					$("#debitAmt").text(response.body.totalDebit);
+					$("#creditPercent").text(response.body.creditPercentAmts);
+					$("#debitPercent").text(response.body.debitPercentAmts);
+					$("#availablePercent").text(response.body.avilblncss);
+					$("#bookId").val(response.body.bookingid);
+					schemeamount= response.body.totalCredit;
+					availableschemeamount=response.body.debitPercentAmts;
+					var bookingId = response.body.bookingid;
+				
+						var availPercent = parseInt(response.body.avilblncss);
+						var restrict = parseInt(response.body.debitPercentAmts);
+						var warning =parseInt(response.body.creditPercentAmts);
+					/* 	if (availPercent <= warning) {
+							
+
+						}
+
+						else if(availPercent <= restrict) {
+							 $("#rechargeModal").modal('show');
+								$("#rechargebtn").show();
+						}
+
+						 else {
+							
+						}  */
+						
+						if(availPercent==restrict){
+							 $("#rechargeModal").modal('show');
+								$("#rechargebtn").show();
+						}
+						else if(availPercent == warning){
+							$("#percentageWarning").modal('show');
+							$("#rechargebtn").show();
+						}
+						else if(availPercent<= restrict){
+							$("#rechargeModal").modal('show');
+							$("#rechargebtn").show();
+						}
+						else if(availPercent<= warning){
+							$("#percentageWarning").modal('show');
+							$("#rechargebtn").show();
+						}
+						else{
+							
+						}
+				}
+			},
+
+		});
+
+	})
+	
+		function upiMode(){
+		$("#yearMonthId").hide(); 
+		$("#cvvId").hide(); 
+		$("#cardNumber").hide();
+		$("#phonepay").show(); 
+		$("#googlepay").show(); 
+	}
+	
+
+	function cardMode(){
+		
+		var cardmode=$("#card").val();
+		$("#yearMonthId").show(); 
+		$("#cvvId").show(); 
+		$("#cardNumber").show(); 
+		$("#phonepay").hide(); 
+		$("#googlepay").hide();  
+	}
+	
+	function cashMode(){
+		var cash=$("#cash").val();
+		$("#yearMonthId").hide(); 
+		$("#cvvId").hide(); 
+		$("#cardNumber").hide();
+		$("#phonepay").hide(); 
+		$("#googlepay").hide();  
+	}
+	function recharge(){
+		 $("#payModal").modal('show');
+			$("#yearMonthId").hide(); 
+			$("#cvvId").hide(); 
+			$("#cardNumber").hide();
+			$("#phonepay").hide(); 
+			$("#googlepay").hide(); 
+			
+			 $.ajax({
+			        type: "GET",
+			        url: "view-vle-dashboard-total-schemeamount",
+			        success: function(response) {
+			            if (response.message == "Success") {
+			            	
+			            	 $("#schemeamount").html(response.body.totalCredit);
+							
+			            }
+			        }
+			    });
+			 
+			
+	}
+	function okModal1(){
+		$("#percentageWarning").modal('hide');
+	}
+	function okModal2(){
+		$("#rechargeModal").modal('hide');
+	}
+	function submitRecharge(){
+		 var amt=parseInt(schemeamount);
+      	//alert(amt)
+      	var eAmount=parseInt(availableschemeamount);
+      //	alert(eAmount)
+      	
+      	var calAmount=amt-eAmount;
+     // 	alert(calAmount)
+      	
+      	var total=$("#schemeamt").val();
+      //	alert(total)
+      	if(total<=calAmount){
+      	//	alert("if")
+      		$('.loader').show();
+			$("body").addClass("overlay");
+				$(".formValidation").remove();
+				var data1 = {};
+				data1.schemeAmt = total;
+				data1.cash=$("input:radio[name=cash]:checked").val();
+				data1.cardno=$("#cardno").val();
+				data1.month=$("#month").val();
+				data1.year=$("#year").val();
+				data1.cvv=$("#cvv").val();
+				if (data1) {
+					console.log(JSON.stringify(data1));
+				$.ajax({
+						type : "POST",
+						url : "view-vle-dashboard-recharge-add",
+						dataType : "json",
+						contentType : "application/json",
+						data : JSON.stringify(data1),
+						success : function(response) {
+							if (response.message == "Success") {
+
+								$('.loader').hide();
+								$("body").removeClass("overlay");
+								 $("#payModal").modal('hide');
+								
+							} else {
+								$("#okModal").modal('show');
+							}
+						},
+						error : function(response) {
+							console.log(response);
+						}
+					}) 
+				}
+      	}
+      	else{
+      		 $("#error9").html( "Please enter the amount which matches to the current scheme amount");
+     	 	 $("#error9").show();
+      	}
+	}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12">
+			<div class="row" id="rechargebtn">
+				<div class="col-md-6">
+					<div class="font-design" id="totalReq"></div>
+				</div>
+				<div class="col-md-6">
+					<button id="recharge" onclick="recharge()" class="btn1">Recharge</button>
+				</div>
+			</div>
+			<div class="row">
+			<input type="hidden" id="bookId">
+				<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #913ccd; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+								<!-- <div class="font-weight-normal"> Wallet Balance</div> -->
+								<div class="font-weight-normal"> Vle Account Balance</div>
+								<h4 id="walletBlnc"></h4> <i
+								class="fa fa-hospital-o mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+					<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #2ca8c2; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+								<!-- <div class="font-weight-normal">Warning Percent</div> -->
+								<div class="font-weight-normal">Threshold Amount For Warning</div>
+								<h4 id="creditPercent"></h4> <i
+								class="fa fa-money mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #839098; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+							<!-- 	<div class="font-weight-normal"> Restrict Percentage
+									</div> -->
+										<div class="font-weight-normal">  Minimum Balance  For Non-Interrupted Service
+									</div>
+								<h4 id="debitPercent"></h4> <i
+								class="fa fa-wheelchair mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #f15f74; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+								<!-- <div class="font-weight-normal"> Debit Amount</div> -->
+								<div class="font-weight-normal"> Value Of Services Provided Till Date</div>
+								<h4 id="debitAmt"></h4> <i
+								class="fa fa-hospital-o mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+			
+					<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #839098; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+								<div class="font-weight-normal"> Current Balance
+									</div>
+								<h4 id="availablePercent"></h4> <i
+								class="fa fa-wheelchair mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 stretch-card padding_5">
+					<div class="card card-img-holder text-white mini-stat"
+						style="background: #f2b40c; height: 60px;">
+						<div class="card-body mini-stat-img">
+							<a href="#">
+								<div class="font-weight-normal"> Revisit Count</div>
+								<h4>0</h4> <i
+								class="fa fa-percent mdi-36px float-right icon"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="row">
+				
+					<div class="col-xl-6 stretch-card padding_5">
+					<div class="card">
+						<div class="card-body">
+							<div class="d-flex">
+								<div class="col-xl-7">
+									<h4 class="card-title">
+										<strong style="color: #007bff;">Daily Test Conducted</strong>
+									</h4>
+								</div>
+							</div>
+							<div style="width: 100%; clear: both;">
+								<figure class="highcharts-figure">
+									<div id="locationwiseInsurance" style="height: 400px;"></div>
+								</figure>
+							</div>
+						</div>
+					</div>
+				</div>
+					<div class="col-xl-6 stretch-card padding_5">
+					<div class="card">
+						<div class="card-body">
+							<div class="d-flex">
+								<div class="col-xl-7">
+									<h4 class="card-title">
+										<strong style="color: #007bff;">Age Wise Group</strong>
+									</h4>
+								</div>
+							</div>
+							<div style="width: 100%; clear: left;">
+								<div class="highcharts-figure" id="drctOnlnSale"
+									style="height: 400px;"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+
+		
+			<div class="row">
+				<div class="col-xl-6 stretch-card padding_5" style="height: 467px;">
+					<div class="card">
+						<div class="card-body">
+							<div class="d-flex">
+								<div class="col-xl-7">
+									<h4 class="card-title">
+										<strong style="color: #007bff;"> Daily Test Conducted</strong>
+									</h4>
+								</div>
+							</div>
+							<div style="width: 100%; clear: both;">
+									<div id="daywisereg" style="height: 400px;"></div>
+									
+											
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-6 stretch-card padding_5">
+					<div class="card">
+						<div class="card-body">
+							<div class="d-flex">
+								<div class="col-xl-7">
+									<h4 class="card-title">
+										<strong style="color: #007bff;">Invasive/Non-Invasive Count</strong>
+									</h4>
+								</div>
+							</div>
+							<div style="width: 100%; clear: left;">
+								<div class="highcharts-figure" id="totalSale"
+									style="height: 400px;"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+		
+		
+			<div id="percentageWarning" class="modal fade show" aria-modal="true">
+										<div class="modal-dialog modal-confirm">
+											<div class="modal-content">
+												<div class="modal-header flex-column"></div>
+												<div class="modal-body">
+													<p>Your Service will be restricted due to insufficient balance.You can pay by any suitable method to ehs top up your account.Once you remit the
+													necessary top up amount you have to fill up the details of the remitent.
+													Your account will be reactivate with in 24 to 48 hours upon verification of the 
+													remitance.</p>
+												</div>
+												<div class="modal-footer justify-content-center"
+													style="margin-top: -30px;">
+
+													<button type="button" class="btn1" onclick="okModal1()"
+														style="cursor: pointer;">OK</button>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div id="rechargeModal" class="modal fade show" aria-modal="true">
+										<div class="modal-dialog modal-confirm">
+											<div class="modal-content">
+												<div class="modal-header flex-column"></div>
+												<div class="modal-body">
+													<p>
+													Please top-up with minimum amount to reactivate your service.</p>
+												</div>
+												<div class="modal-footer justify-content-center"
+													style="margin-top: -30px;">
+
+													<button type="button" class="btn1" onclick="okModal2()"
+														style="cursor: pointer;">OK</button>
+												</div>
+											</div>
+										</div>
+									</div>	<div id="continueModal" class="modal fade show" aria-modal="true">
+										<div class="modal-dialog modal-confirm">
+											<div class="modal-content">
+												<div class="modal-header flex-column"></div>
+												<div class="modal-body">
+													<p>Continue</p>
+												</div>
+												<div class="modal-footer justify-content-center"
+													style="margin-top: -30px;">
+
+													<button type="button" class="btn1" onclick="okModal()"
+														style="cursor: pointer;">OK</button>
+												</div>
+											</div>
+										</div>
+									</div>	
+									<div id="payModal" class="modal fade show" aria-modal="true">
+					<div class="modal-dialog modal-confirm">
+						<div class="modal-content">
+							<div class="modal-header flex-column"></div>
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-9 col-sm-9 col-9"></div>
+									<div class="col-md-3 col-sm-3 col-3" align="right">
+
+										<button class="btn btn-outline-default bg-wt btn-sm"
+											id="editEdu" onclick="cancelBillModal()">
+											<i class="fa fa-close"></i>
+										</button>
+									</div>
+								</div>
+								<div class="row">
+
+									<div class="col-md-12">
+										<div class="form-group" style="margin-top: 30px;">
+											<label style="color: #2196f3;">Scheme Available
+												Amount:</label>&nbsp; &nbsp; <span id="schemeamount"></span>
+										</div>
+
+
+									</div>
+									<div class="col-md-12">
+										<div class="form-group">
+
+											<label style="color: #2196f3;">Amount :</label> <input
+												type="text" id="schemeamt" autocomplete="off"
+												class="form-control" placeholder="Enter Amount...">
+											<span id="error9" class="formValidation1"></span>
+										</div>
+									</div>
+
+									<div class="col-md-12">
+										<div class="form-group" style="margin-top: 30px;">
+											<label style="color: #2196f3;">Payment Mode:</label>&nbsp;
+											&nbsp; <input type="radio" name="cash" id="cash" value="cash"
+												onclick="cashMode()"> <span style="color: #353f46;">Cash</span>
+											&nbsp; <input type="radio" name="cash" id="upiMode"
+												onclick="upiMode()" value="upi"> <span
+												style="color: #353f46;">Upi</span>&nbsp;<br> <input
+												type="radio" name="cash" id="card" onclick="cardMode()"
+												value="card"> <span style="color: #353f46;">Credit/Debit/Atm
+												card</span>
+										</div>
+
+										<span id="error9" class="formValidation1"></span>
+									</div>
+
+									<div class="col-md-12" id="cardNumber">
+										<div class="form-group">
+
+											<label style="color: #2196f3;">Card Number :</label> <input
+												type="text" id="cardno" autocomplete="off"
+												class="form-control" placeholder="Enter Card Number...">
+											<span id="error9" class="formValidation1"></span>
+										</div>
+									</div>
+
+
+
+
+
+									<div class="row" id="yearMonthId">
+										<div class="col-md-6" style="color: #2196f3;">Valid
+											Through:</div>
+										<div class="col-md-3">
+											<div class="select">
+												<select id="month" onblur="removeValid(event)">
+													<option value="">MM</option>
+													<option value="01">01(January)</option>
+													<option value="02">02(February)</option>
+													<option value="03">03(March)</option>
+													<option value="04">04(April)</option>
+													<option value="05">05(May)</option>
+													<option value="06">06(June)</option>
+													<option value="07">07(July)</option>
+													<option value="08">08(August)</option>
+													<option value="09">09(September)</option>
+													<option value="10">10(October)</option>
+													<option value="11">11(November)</option>
+													<option value="12">12(December)</option>
+												</select>
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<div class="select">
+												<select id="year" onblur="removeValid(event)">
+													<option value="">YY</option>
+													<option value="2022">2022</option>
+													<option value="2023">2023</option>
+													<option value="2024">2024</option>
+													<option value="2025">2025</option>
+													<option value="2026">2026</option>
+													<option value="2027">2027</option>
+													<option value="2028">2028</option>
+													<option value="2029">2029</option>
+													<option value="2030">2030</option>
+													<option value="2031">2031</option>
+													<option value="2032">2032</option>
+													<option value="2033">2033</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-12" id="cvvId">
+										<div class="form-group">
+
+											<label style="color: #2196f3;">Cvv :</label> <input
+												type="text" id="cvv" autocomplete="off" class="form-control"
+												placeholder="Enter Cvv...."> <span id="error9"
+												class="formValidation1"></span>
+										</div>
+									</div>
+
+									<div class="col-md-12" id="phonepay">
+										<div class="form-group" style="margin-top: 30px;">
+											<label style="color: #2196f3;">Payment Method:</label>&nbsp;
+											&nbsp; <input type="radio" name="cash" id="cash" value="cash"
+												onclick="cashMode()"> <span style="color: #353f46;">Phone
+												Pay</span> &nbsp; <input type="radio" name="cash" id="upiMode"
+												onclick="upiMode()" value="upi"> <span
+												style="color: #353f46;">Google Pay</span>&nbsp;
+										</div>
+
+										<span id="error9" class="formValidation1"></span>
+									</div>
+
+								</div>
+							</div>
+							<div class="modal-footer justify-content-center"
+								style="margin-top: -20px;">
+
+
+								<button id="profSubmit" onclick="submitRecharge();" class="btn1"
+									style="cursor: pointer;">Submit</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

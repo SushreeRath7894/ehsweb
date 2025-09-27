@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+
+<head>
+<script>
+
+	$(document).ready(function() {
+
+		var gridDiv = document.querySelector('#myGrid');
+		new agGrid.Grid(gridDiv,gridOptions);
+		
+		 var rowData = [];
+		gridOptions.api.setRowData(rowData); 
+		agGrid.simpleHttpRequest({
+			url :"view-chemist-manage-medicine-list"
+		}).then(function(data) {
+			gridOptions.api.setRowData(data);
+			console.log(data)
+		}); 	
+		
+		$("#manufactureDateCalendar").datetimepicker({
+			format : 'd-m-Y',
+			closeOnDateSelect : true,
+			timepicker : false,
+			scrollMonth : false
+		}).on("change", function() {
+			$('#manufactureDate').val($(this).val());
+		})
+
+		$('#manufactureDate').blur(function() {
+			$("#manufactureDateCalendar").val($(this).val());
+		})
+		$("#expiryDateCalendar").datetimepicker({
+			format : 'd-m-Y',
+			closeOnDateSelect : true,
+			timepicker : false,
+			scrollMonth : false
+		}).on("change", function() {
+			$('#expiryDate').val($(this).val());
+		})
+
+		$('#expiryDate').blur(function() {
+			$("#expiryDateCalendar").val($(this).val());
+		})
+	});	 
+		var columnDefs = [ {
+			headerCheckboxSelection : true,
+			headerCheckboxSelectionFilteredOnly : true,
+			checkboxSelection : true,
+			width : 10,
+			sortable : false,
+			filter : false,
+			resizable : true
+
+		}, {
+			headerName : "Batch No",
+			field : "batchNo",
+			width :200,
+		}, {
+			headerName : "Strip Price",
+			field : "stripPrice",
+			width :200,
+		}, {
+			headerName : "Discount",
+			field : "discount",
+			width :200,
+		}, {
+			headerName : "Medicine Stock",
+			field : "medicineStock",
+			width :200,
+		}, {
+			headerName : "Manufacturing Date",
+			field : "manufacturingDate",
+			width :200,		
+		}, {
+			headerName : "Expiry Date",
+			field : "expiryDate",
+			width :200,
+		}, {
+			headerName : "Manufacturing No",
+			field : "manufacturingNo",
+			width :200,
+		}, {
+			headerName : "Strip Quantity",
+			field : "stripQuantity",
+			width :200
+		}];
+	      
+		var gridOptions = {
+				columnDefs : columnDefs,
+				defaultColDef : {
+					sortable : true,
+					filter : true,
+					resizable : true,
+					width : 700.5,
+					height : 10
+				}
+			};
+			 
+	function add(){
+		$("#myModal").show();
+	}
+	function getMedicineList(){
+		var search = $("#medicineName").val();
+		if (search == "") {
+			$("#suggesstion-box_").hide();
+		}
+			if (search) {
+				$
+						.ajax({
+							type : "POST",
+							url : "view-chemist-manage-medicine-medicineList",
+							dataType : 'json',
+							contentType : 'application/json',
+							data : search,
+							success : function(response) {
+								if (response.message == "success") {
+									console.log("response data"+ JSON.stringify(response))
+									if (response.body.length != 0) {
+										$("#medicineName").css("background",
+												"#FFF");
+										var content = '<ul id="autocomplete-list1" style="margin-left:0px; font-weight:100; font-size:14px; color:#ccc;">';
+										for (var i = 0; i < response.body.length; i++) {
+											content += '<li class="autocompletedata cp" onClick="selectAutocompleteValueItem1(\''
+													+ response.body[i].medicine
+													+ '\',\''
+													+ response.body[i].medicineId
+													+ '\')">'
+													+ response.body[i].medicine
+													+ '</li>';
+										}
+										content += '</ul>';
+										$("#suggesstion-box_").show();
+										$("#suggesstion-box_").html(content);
+									} else {
+										$("#medicineName").css("background",
+												"#FFF");
+										var content = '<ul id="autocomplete-list1">';
+										content += '<li onClick="selectAutocompleteValueItem()">'
+												+ "No Data Found" + '</li>';
+										content += '</ul>';
+										$("#suggesstion-box_").show();
+										$("#suggesstion-box_").html(content);
+									}
+								}
+							},
+							error : function(data) {
+								console.log(data);
+							}
+						})
+			}
+		}
+	function selectAutocompleteValueItem1(medicine,medicineId) {
+
+		if (medicineId) {
+			$("#medicineName").val(medicine);
+			$("#medicineId").val(medicineId);
+			$("#medicineName").attr('data-procat', medicine);
+			$("#suggesstion-box_").hide();
+			 agGrid.simpleHttpRequest({
+				url :"view-chemist-manage-medicine-stockdata?id="+medicine
+			}).then(function(data) {
+				gridOptions.api.setRowData(data);
+				
+			}); 
+		} else {
+			$("#medicineId").val("");
+			$("#medicineName").val("");
+			$("#medicineName").attr('data-procat', "");
+			$("#suggesstion-box_").hide();
+		}
+	}
+	function selectAutocompleteValueItem() {
+		$("#suggesstion-box_").hide();
+	}
+	
+	function cancelModalBtn(){
+		$("#myModal").modal('hide');
+	}
+	function saveMedicineStock(){
+		cancelModalBtn();
+		var data = {};
+		data.batchNo=$("#batchNo").val();
+		data.medicineId=$("#medicineId").val();
+		data.stripPrice=$("#stripPrice").val();
+		data.discount=$("#discount").val();
+		data.medicineStock=$("#medicineStock").val();
+		data.medicineStock=$("#medicineStock").val();
+		data.manufacturingDate=$("#manufactureDate").val();
+		data.expiryDate=$("#expiryDate").val();
+		data.manufacturingNo=$("#manufacturingNo").val();
+		data.stripQuantity=$("#stripQuantity").val();	
+		
+		console.log(data)
+		
+	    $.ajax({
+			type : "POST",
+			url : "view-chemist-manage-medicine-save",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(data),
+			success : function(response) {
+				if (response.message == "Success") {
+					agGrid.simpleHttpRequest({
+						url :"view-chemist-manage-medicine-list"
+					}).then(function(data) {
+						gridOptions.api.setRowData(data);
+					}); 
+				} else {
+					console.log(response.message)
+				}
+			},
+			error : function(response) {
+
+			}
+		}) 
+	}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12">
+			<div class="row ">
+				<div class="col-md-6 mt-20">
+					<div class="col-md-6 ">
+						<div class="form-group">
+							<form autocomplete="off">
+								<div class="autocomplete">
+									<div style="min-width: 200px;">Medicine Name</div>
+									<input type="text" id="medicineName" class="form-control"
+										onkeyup="getMedicineList()" onclick="getMedicine()"> <input
+										type="hidden" id="medicineId">
+
+								</div>
+							</form>
+							<div id="suggesstion-box_" class="sugg-cls"></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 mt-20">
+					<button id="add" class="btn1" data-toggle="modal"
+						data-target="#myModal" onclick="add()">NEW</button>
+				</div>
+			</div>
+
+			<div class="box_reference" align="center">
+				<div id="myGrid" style="width: 100%; height: 300px;"
+					class="ag-theme-alpine"></div>
+			</div>
+
+			<div class="modal" id="myModal">
+				<div class="modal-dialog">
+					<div class="modal-content">
+
+						<!-- Modal Header -->
+						<div class="modal-header">
+							<h4 class="modal-title">Manage Medicine</h4>
+							<div align="right">
+								<button class="btn4" id="cancelModalBtn3"
+									onclick="cancelModalBtn()">CANCEL</button>
+
+								<button class="btn1" id="saveMedicineStock"
+									onclick="saveMedicineStock()">SAVE</button>
+							</div>
+						</div>
+
+						<!-- Modal body -->
+						<div class="modal-body">
+
+							<div class="row">
+								<div class="col-md-12 ">
+									<div>Batch No</div>
+									<input type="text" class="form-control" placeholder="batchNo"
+										id="batchNo"> <input type="hidden" id="famDocId">
+								</div>
+								<div class="col-md-12 ">
+									<div>Strip Price</div>
+									<input type="text" class="form-control"
+										placeholder="stripPrice" id="stripPrice"> <input
+										type="hidden" id="famDocId">
+								</div>
+								<div class="col-md-12 ">
+									<div>Discount</div>
+									<input type="text" class="form-control" placeholder="discount"
+										id="discount"> <input type="hidden" id="famDocId">
+								</div>
+								<div class="col-md-12 ">
+									<div>Manufacture Date</div>
+										<div class="calendarbox">
+										<input type="text" id="manufactureDate" 
+											th:attr="onkeyup=|formatDate('manufactureDate','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="manufactureDateCalendar" onchange="datechange()"></i>
+										</div>
+								</div>
+								<div class="col-md-12 ">
+									<div>Expiry Date</div>
+										<div class="calendarbox">
+										<input type="text" id="expiryDate" 
+											th:attr="onkeyup=|formatDate('expiryDate','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="expiryDateCalendar" onchange="datechange()"></i>
+										</div>
+								</div>
+								<div class="col-md-12 ">
+									<div>Medicine Stock</div>
+									<input type="text" class="form-control"
+										placeholder="medicineStock" id="medicineStock"> <input
+										type="hidden" id="famDocId">
+								</div>
+								<div class="col-md-12 ">
+									<div>Manufacturing No</div>
+									<input type="text" class="form-control"
+										placeholder="manufacturingNo" id="manufacturingNo"> <input
+										type="hidden" id="famDocId">
+								</div>
+								<div class="col-md-6">
+									<div>Strip Quantity</div>
+									<div class="select">
+										<select class="form-control" id="stripQuantity">
+											<option value="">Select</option>
+											<option vaule='1'>1</option><option vaule='2'>2</option>
+											<option vaule='3'>3</option><option vaule='4'>4</option>	
+											<option vaule='5'>5</option><option vaule='6'>6</option>
+											<option vaule='7'>7</option><option vaule='8'>8</option>
+											<option vaule='9'>9</option><option vaule='10'>10</option>
+											<option vaule='11'>11</option><option vaule='12'>12</option>
+											<option vaule='13'>13</option><option vaule='14'>14</option>
+											<option vaule='15'>15</option><option vaule='16'>16</option>
+											<option vaule='17'>17</option><option vaule='18'>18</option>
+											<option vaule='19'>19</option><option vaule='20'>20</option>
+										</select>
+									</div>
+								</div>
+
+							</div>
+						</div>
+
+						<!-- Modal footer -->
+						<div class="modal-footer">
+							<!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button> -->
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

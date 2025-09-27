@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+
+<head>
+<link rel="stylesheet" title="blue" href="../assets/css/extend/pm-dashboard.css">
+	<script>
+	
+	$(document).ready(function(){
+		$("#showdashboard").hide();
+		$("#hidedashboard").show();
+	})
+	 $(document).ready(function() {
+		  
+		    $("#statelogo").attr("src", "");
+		    $("#statecm").attr("src", "");
+		    $("#cmname").text("");
+		    $("#pmname").text("");
+		    var logo = $("#hidLogo").val();
+
+		    var cm = $("#hidCm").val();
+		    var cmnAme = $("#cmnames").val();
+		   
+
+		    var cms = $("#hidPcm").val();
+		    var pmnAme = $("#hidPcms").val();
+		   
+		    $("#statecm").attr("src", "../assets/eHealth/images/" + cm);
+		    $("#statelogo").attr("src", "../assets/eHealth/images/" + logo);
+		    $("#cmname").text("cmName" + cmnAme);
+		    $("#pmname").text("cmName" + pmnAme);
+
+		});
+			// This example creates circles on the map, representing populations in North
+			// America.
+
+			// First, create an object containing LatLng and population for each city.
+			var citymap = {
+				kenya : {
+					center : {
+						lat : 0.0236,
+						lng : 37.9062
+					},
+					population : 2714856
+				}
+
+			};
+
+			function initMap() {
+				// Create the map.
+				var map = new google.maps.Map(document.getElementById('map'), {
+					zoom : 8,
+					center : {
+						lat : 0.0236,
+						lng : 37.9062
+					},
+					mapTypeId : 'roadmap'
+				});
+
+				// Construct the circle for each value in citymap.
+				// Note: We scale the area of the circle based on the population.
+
+			}
+		</script>
+		
+		<script  defer
+			src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgba4fQQvW-OfOpoeIgZsDfUbXh8N_XkI&callback=initMap">		
+		</script>
+		
+<script>
+
+function gotohealthchart(){
+    window.location.href="C:/Users/USER/OneDrive/Desktop/e-health/new-ehealth/dashboard.html";
+  }
+  
+  function setModule(moduleId) {
+		sessionStorage.setItem('module', moduleId);
+		sessionStorage.setItem('function', $("#fun_" + moduleId).val());
+		sessionStorage.setItem('activity', $("#act_" + moduleId).val());
+		sessionStorage.setItem('moduleName', $("#" + moduleId).text());
+
+		window.location.href = "/index-get-function-list/" + moduleId;
+
+	}
+  
+  $(document).ready(function(){
+	 
+	  var module = sessionStorage.getItem('module');
+	    var fun = sessionStorage.getItem('function');
+	    var activity = sessionStorage.getItem('activity');
+	    
+	    sessionStorage.setItem('module', module);
+	    sessionStorage.setItem('function', fun);
+	    sessionStorage.setItem('activity', activity);
+	    
+	  //setModule(dataList[0])
+	 // console.log(dataList)
+  })
+    $(document).ready(function(){
+    	
+    	Highcharts.chart('hospital', {
+    	    chart: {
+    		    backgroundColor: 'transparent',
+    	        type: 'column'
+    	    },
+    	    title: {
+    	        text: ''
+    	    },
+    	   
+    	    xAxis: {
+    	        categories: ['Kirinyaga', 'Machakos', 'Bungoma', 'Machakos', 'Nyandarua', 'Wajir', 'Marakwet District', 'Marsabit'
+    	        ],
+    	        crosshair: true
+    	    },
+    	    yAxis: {
+    	        min: 0,
+    	        title: {
+    	            text: '(mm)'
+    	        }
+    	    },
+    	    tooltip: {
+    	        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+    	        pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+    	            '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+    	        footerFormat: '</table>',
+    	        shared: true,
+    	        useHTML: true
+    	    },
+    	    plotOptions: {
+    	        column: {
+    	            pointPadding: 0.2,
+    	            borderWidth: 0
+    	        }
+    	    },
+    		
+    		 credits: {
+    	          enabled: false
+    	           },
+    		exporting: { enabled: false },
+    		
+    	    series: [{   	    	
+    	    	name: 'Private',
+    			color:'#18af7e',
+    	        data: [49.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5],cursor: 'pointer',
+	    	    
+            	point: {
+                	events: {
+                    	click: function(oEvent) {
+                    		hospital(this)
+                    	}
+                	}
+            	}
+
+    	    }, {
+    	        name: 'Government',
+    			color:'#2ca8c2',
+    	        data: [83.6, 78.8, 98.5, 93.4, 106.0, 84.5, 105.0, 104.3],cursor: 'pointer',
+	    	    
+            	point: {
+                	events: {
+                    	click: function(oEvent) {
+                    		hospital(this)
+                    	}
+                	}
+            	}
+
+    	    }]
+    	});
+    	
+    	 Highcharts.chart('clinic', {
+
+    		    chart: {
+    		        type: 'bar',
+    				backgroundColor: 'transparent'
+    		    },
+
+    		    title: {
+    		        text: ''
+    		    },
+
+    		    xAxis: {
+    		        categories: ['Baringo', 'Laikipia', 'Kakamega', 'Samburu', 'Nyandarua', 'Wajir', 'Kericho', 'Garissa']
+    		    },
+
+    		    yAxis: {
+    		        allowDecimals: false,
+    		        min: 0,
+    		        title: {
+    		            text: 'Number of fruits'
+    		        }
+    		    },
+
+    		    tooltip: {
+    		        pointFormat: '<span>{series.name}</span>: <b>{point.y}</b> ({point.percentage:.0f}%)<br/>',
+    		        shared: true
+    		    },
+
+    		    plotOptions: {
+    		        column: {
+    		            stacking: 'normal'
+    		        }
+    		    },
+    			
+    			 credits: {
+    		          enabled: false
+    		           },
+    			exporting: { enabled: false },
+
+    		    series: [{
+    		        name: 'Private',
+    				 color:'#a93f40',
+    		        data: [5,3,7,5,8,10,15,20],cursor: 'pointer',
+    	    	    
+                	point: {
+                    	events: {
+                        	click: function(oEvent) {
+                        		clinic(this)
+                        	}
+                    	}
+                	},
+    		        stack: 'Male'
+    		    }, 
+    			
+    			
+    			{
+    		        name: 'Government',
+    				 color:'#fc6025',
+    		        data: [3,4,9,2,7,10,6,12],cursor: 'pointer',
+    	    	    
+                	point: {
+                    	events: {
+                        	click: function(oEvent) {
+                        		clinic(this)
+                        	}
+                    	}
+                	},
+    		        stack: 'Male'
+    		    }
+    			
+    			
+    			
+    			
+    			
+    			]
+    		});
+    		  Highcharts.chart('abnormal', {
+    			    chart: {
+    			        type: 'line',
+    					
+    			    backgroundColor: 'transparent'
+    			    },
+    			    title: {
+    			        text: ''
+    			    },
+    			    
+    			    xAxis: {
+    			    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    				
+    			    labels: {
+    			                 style: {
+    			                      color: '#333',
+    			                      font: '11px Trebuchet MS, Verdana, sans-serif'
+    			                        }
+    			                 }
+    			    },
+    			    yAxis: {
+    				     gridLineColor: '#ccc',
+    					 gridLineWidth: '1px',
+    				
+    			        title: {
+    			            text: ''
+    			        },
+    			    labels: {
+    			                 style: {
+    			                      color: '#333',
+    			                      font: '11px Trebuchet MS, Verdana, sans-serif'
+    			                        }
+    			                 }
+    			    },
+    			    plotOptions: {
+    			     /*    line: {
+    			            dataLabels: {
+    			                enabled: true
+    			            },
+    			            enableMouseTracking: false
+    			        } */cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		abnormal(this)
+                            	}
+                        	}
+                    	}
+    			    },
+    			  
+    			  credits: {
+    			    enabled: false
+    			  },
+    			  
+    			  exporting: { enabled: false },
+    			  
+    			    series: [{
+    			        name: 'Private',
+    			    color:'#4AAAF5',
+    			        data: [20, 16, 22, 45, 25, 18, 11, 21, 8, 12, 16, 22],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		abnormal(this)
+                            	}
+                        	}
+                    	}
+    			    },
+    				{
+    			        name: 'Government',
+    			    color:'#37DAC1',
+    			        data: [10, 6, 15, 25, 35, 11, 21, 17, 8, 18, 26, 42],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		abnormal(this)
+                            	}
+                        	}
+                    	}
+    			    }
+    				]
+    			});
+    		  
+    		  Highcharts.chart('diagnostic', {
+    			    chart: {
+    			        type: 'bar',
+    			        backgroundColor: 'transparent',
+    			        color: 'black',
+    			    },
+    			    title: {
+    			        text: ''
+    			    },
+    			    exporting: { enabled: false },
+    			 credits: {
+    			    enabled: false
+    			    },
+    			    xAxis: {
+    			        categories: ['Kirinyaga', 'Machakos', 'Bungoma', 'Nyandarua', 'Wajir', 'Marsabit'],
+    			        title: {
+    			            text: null
+    			        }
+    			         
+    			    },
+    			    yAxis: {
+    			        min: 0,
+    			        color: 'black',
+    			        gridLineWidth: 0,
+    			        title: {
+    			            text: '',
+    			            align: 'high'
+    			        },
+    			       labels: {
+    			        format: '{value}'
+    			       }
+    			    },
+    			    tooltip: {
+    			        valueSuffix: ' '
+    			    },
+    			    plotOptions: {
+    			        bar: {
+    			            dataLabels: {
+    			                enabled: true
+    			            }
+    			        }
+    			    },
+    			    
+
+    			    series: [{
+    			        colorByPoint: false,
+    			        showInLegend: false,
+    			        data: [200, 250, 320, 450, 560, 670 ],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		diagnostic(this)
+                            	}
+                        	}
+                    	}
+    			    }
+    			  
+    			  ]
+    			});
+
+    		  Highcharts.chart('pathology', {
+
+    			    chart: {
+    			        type: 'column',
+    			    backgroundColor: 'transparent'
+    			    },
+
+    			    title: {
+    			        text: ''
+    			    },
+
+    			    xAxis: {
+    			        categories: ['Blood', 'Urine', 'Haemoglobin', 'Glucose', 'Platelets', 'Creatinin', 'RBC', 'WBC', 'ESR', 'Lipid', 'Thyroid', 'ECG']
+    			    },
+
+    			    yAxis: {
+    			        allowDecimals: false,
+    			        min: 0,
+    			        title: {
+    			            text: 'Number of fruits'
+    			        }
+    			    },
+
+    			    tooltip: {
+    			        pointFormat: '<span>{series.name}</span>: <b>{point.y}</b> ({point.percentage:.0f}%)<br/>',
+    			        shared: true
+    			    },
+
+    			    plotOptions: {
+    			        column: {
+    			            stacking: 'normal'
+    			        }
+    			    },
+    			  
+    			   credits: {
+    			          enabled: false
+    			           },
+    			  exporting: { enabled: false },
+
+    			    series: [{
+    			        name: 'Private',
+    					color:'#0bbb39',
+    			        data: [5,3,7,5,8,10,15,20,10,11,15,13],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		pathology(this)
+                            	}
+                        	}
+                    	},
+    			        stack: 'Male'
+    			    }, 
+    			  
+    			  
+    			  {
+    			        name: 'Government',
+    					color:'#2567ab',
+    			        data: [3,4,9,2,7,10,6,12,11,9,6,13],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		pathology(this)
+                            	}
+                        	}
+                    	},
+    			        stack: 'Male'
+    			    }
+    			  
+    			  
+    			  
+    			  
+    			  
+    			  ]
+    			});
+    		  
+    		  Highcharts.chart('pharmacy', {
+    			  chart: {
+    			    type: 'pie',
+    				backgroundColor: 'transparent',
+    			    options3d: {
+    			      enabled: true,
+    			      alpha: 45
+    			    }
+    			  },
+    			  title: {
+    			    text: ''
+    			  },
+    			  subtitle: {
+    			    text: ''
+    			  },
+    			  plotOptions: {
+    			    pie: {
+    			      innerSize: 100,
+    				  showInLegend: true,
+    			      depth: 45,
+    			     dataLabels: {
+    			               enabled: true,
+    			               distance: -50,
+    			                format: '{point.percentage:.1f} %',
+    			                color: '#FFF',
+    			                
+    			                style: {
+    			                  textShadow: false,
+    			                  textOutline: false,
+    			                }
+    			            }
+    			    }
+    			  },
+    			    
+    				 credits: {
+    			    enabled: false
+    			  },
+    			  
+    			  exporting: { enabled: false },
+    				
+    			  series: [{
+    			    name: 'Phramacies',
+    			    data: [
+    			      ['Private', 40],
+    			      ['Goverment', 60]
+
+    			    ],cursor: 'pointer',
+    	    	    
+                	point: {
+                    	events: {
+                        	click: function(oEvent) {
+                        		pharmacy(this)
+                        	}
+                    	}
+                	}
+    			  }]
+    			});
+    		  
+    		  Highcharts.chart('ambulance', {
+    			    chart: {
+    			        type: 'area',
+    					backgroundColor: 'transparent'
+    			    },
+    			    title: {
+    			        text: ''
+    			    },
+    			    xAxis: {
+    			        categories: ['2017', '2018', '2019', '2020', '2021']
+    			    },
+    			    credits: {
+    			        enabled: false
+    			    },
+    				exporting: { enabled: false },
+    				
+    			    series: [{
+    			        name: 'Private',
+    			        data: [75, 36, 65, 33, 68],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		ambulance(this)
+                            	}
+                        	}
+                    	}
+    			    },
+    				{
+    			        name: 'Government',
+    			        data: [45, 25, 40, 20, 50],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		ambulance(this)
+                            	}
+                        	}
+                    	}
+    			    },
+    				{
+    			        name: 'NGO',
+    			        data: [30, 18, 29, 16, 28],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		ambulance(this)
+                            	}
+                        	}
+                    	}
+    			    }
+    				]
+    			});
+
+    		  Highcharts.chart('bloodbank', {
+    			  chart: {
+    			    type: 'bar',
+    				backgroundColor: 'transparent'
+    			  },
+    			  title: {
+    			    text: ''
+    			  },
+    			  subtitle: {
+    			    text: ''
+    			  },
+    			  exporting: { enabled: false },
+
+    			  xAxis: {
+    			    categories: ['Kirinyaga', 'Machakos', 'Bungoma', 'Machakos', 'Nyandarua', 'Wajir', 'Marakwet District', 'Marsabit' ,'Baringo', 'Laikipia', 'Kakamega', 'Samburu'],
+    			    title: {
+    			      text: null
+    			    }
+    			  },
+    			  yAxis: {
+    			    min: 0,
+    			    title: {
+    			      text: '',
+    			      align: 'high'
+    			    },
+    			    labels: {
+    			      overflow: 'justify'
+    			    }
+    			  },
+    			  tooltip: {
+    			    valueSuffix: ' millions'
+    			  },
+    			  plotOptions: {
+    			    bar: {
+    			      dataLabels: {
+    			        enabled: true
+    			      }
+    			    }
+    			  },
+    			  legend: {
+    			    layout: 'vertical',
+    			    align: 'right',
+    			    verticalAlign: 'top',
+    			    x: -40,
+    			    y: 80,
+    			    floating: true,
+    			    borderWidth: 1,
+    			    backgroundColor:
+    			      Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+    			    shadow: true
+    			  },
+    			  credits: {
+    			    enabled: false
+    			  },
+    			  series: [{
+    			   // type: 'bar',
+    			   name:'Total',
+    			    colorByPoint: false,
+    			    data: [29.9, 71.5, 106.4, 129.2, 144.0, 234.0,123.0,321.0,450.0,45.0,100.0,145.0],cursor: 'pointer',
+    	    	    
+                	point: {
+                    	events: {
+                        	click: function(oEvent) {
+                        		bloodbank(this)
+                        	}
+                    	}
+                	},
+    			    showInLegend: false
+    			  }]
+    			  
+    			  
+    			});
+    		  
+    		  Highcharts.chart('insurance', {
+    			    chart: {
+    				    backgroundColor: 'transparent',
+    			        type: 'column'
+    			    },
+    			    title: {
+    			        text: ''
+    			    },
+    			   
+    			    xAxis: {
+    			        categories: [
+    			            'Britam Insurance',
+    			            'Madison Insurance',
+    			            'CIC Insurance',
+    			            'Jubilee Insurance',
+    			            'AAR Insurance',
+    			            'First Assurance',
+    						'APA Insurance'			
+    			        
+    			        ],
+    			        crosshair: true
+    			    },
+    			    yAxis: {
+    			        min: 0,
+    			        title: {
+    			            text: ''
+    			        }
+    			    },
+    			    tooltip: {
+    			        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+    			        pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+    			            '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+    			        footerFormat: '</table>',
+    			        shared: true,
+    			        useHTML: true
+    			    },
+    			    plotOptions: {
+    			        column: {
+    			            dataLabels: {
+    			                enabled: true
+    			            }
+    			        }
+    			    },
+    				
+    				 credits: {
+    			          enabled: false
+    			           },
+    				exporting: { enabled: false },
+    				
+    			    series: [{
+    			        name: '',
+    					color:'#f15f74',
+    					showInLegend: false,
+    			        data: [49.9, 71.5, 106.4, 129.2, 144.0, 176.0, 199.9],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		insurance(this)
+                            	}
+                        	}
+                    	}
+
+    			    }]
+    			});
+    		  
+    			Highcharts.chart('normalgenderwise', {
+        		    chart: {
+        		      backgroundColor: 'transparent',
+        		        type: 'column'
+        		    },
+        		    title: {
+        		        text: ''
+        		    },
+        		   
+        		    xAxis: {
+        		        categories: [
+        		            '0-10',
+        		            '11-20',
+        		            '21-30',
+        		            '31-40',
+        		            '41-50',
+        		            '51-60',
+        		            '61-70',
+        		            '71-80'
+        		        
+        		        ],
+        		        crosshair: true
+        		    },
+        		    yAxis: {
+        		        min: 0,
+        		        title: {
+        		            text: '(mm)'
+        		        }
+        		    },
+        		    tooltip: {
+        		        headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+        		     /*    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+        		            '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>', */
+        		        footerFormat: '</table>',
+        		        shared: true,
+        		        useHTML: true
+        		    },
+        		    plotOptions: {
+        		        column: {
+        		            pointPadding: 0.2,
+        		            borderWidth: 0
+        		        }, series: {						    		 
+    			    	    dataLabels: {
+    				    	      enabled: true,
+    				    	    },cursor: 'pointer',
+    				    	    
+    			            	point: {
+    			                	events: {
+    			                    	click: function(oEvent) {
+    			                    		normalgenderwise(this)
+    			                    	}
+    			                	}
+    			            	}
+    				    	  }
+        		    },
+        		  
+        		   credits: {
+        		          enabled: false
+        		           },
+        		  exporting: { enabled: false },
+        		  
+        		    series: [{
+        		        name: 'Male',
+        		    color:'#f15f74',
+        		        data: [49, 71, 106, 129, 144, 176, 135, 148],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		normalgenderwise(this)
+                            	}
+                        	}
+                    	}
+
+        		    }, {
+        		        name: 'Female',
+        		    color:'#18af7e',
+        		        data: [83, 78, 98, 93, 106, 84, 105, 104],cursor: 'pointer',
+        	    	    
+                    	point: {
+                        	events: {
+                            	click: function(oEvent) {
+                            		normalgenderwise(this)
+                            	}
+                        	}
+                    	}
+
+        		    }]
+        		});
+        		          
+
+
+    })
+    
+    
+   
+</script>
+
+       <script>
+    $(document).ready(function() {
+		$("#myGrid1").hide();
+		$("#hospitalbckbtn").hide();
+		$('#hospital1stbtn').attr("disabled", false);
+		$('#hospital2ndbtn').attr("disabled", true);
+		
+		$("#clinicmyGrid").hide();
+		$("#clinicbckbtn").hide();
+		$('#clinic1stbtn').attr("disabled", false);
+		$('#clinic2ndbtn').attr("disabled", true);
+		
+
+		$("#abnormalmyGrid").hide();
+		$("#abnormalbckbtn").hide();
+		$('#abnormal1stbtn').attr("disabled", false);
+		$('#abnormal2ndbtn').attr("disabled", true);
+		
+		$("#diagnosticmyGrid").hide();
+		$("#diagnosticbckbtn").hide();
+		$('#diagnostic1stbtn').attr("disabled", false);
+		$('#diagnostic2ndbtn').attr("disabled", true);
+		
+		$("#pathologymyGrid").hide();
+		$("#pathologybckbtn").hide();
+		$('#pathology1stbtn').attr("disabled", false);
+		$('#pathology2ndbtn').attr("disabled", true);
+		
+		$("#normalgenderwisemyGrid").hide();
+		$("#normalgenderwisebckbtn").hide();
+		$('#normalgenderwise1stbtn').attr("disabled", false);
+		$('#normalgenderwise2ndbtn').attr("disabled", true);
+		
+		$("#pharmacymyGrid").hide();
+		$("#pharmacybckbtn").hide();
+		$('#pharmacy1stbtn').attr("disabled", false);
+		$('#pharmacy2ndbtn').attr("disabled", true);
+		
+		$("#ambulancemyGrid").hide();
+		$("#ambulancebckbtn").hide();
+		$('#ambulance1stbtn').attr("disabled", false);
+		$('#ambulance2ndbtn').attr("disabled", true);
+		
+		$("#bloodbankmyGrid").hide();
+		$("#bloodbankbckbtn").hide();
+		$('#bloodbank1stbtn').attr("disabled", false);
+		$('#bloodbank2ndbtn').attr("disabled", true);
+		
+		$("#insurancemyGrid").hide();
+		$("#insurancebckbtn").hide();
+		$('#insurance1stbtn').attr("disabled", false);
+		$('#insurance2ndbtn').attr("disabled", true);
+		
+		var gridDiv3 = document.querySelector('#myGrid1');
+		new agGrid.Grid(gridDiv3, gridOptions3);
+		
+		var gridDiv4 = document.querySelector('#clinicmyGrid');
+		new agGrid.Grid(gridDiv4, gridOptions4);
+		
+		var gridDiv5 = document.querySelector('#abnormalmyGrid');
+		new agGrid.Grid(gridDiv5, gridOptions5);
+		
+		var gridDiv6 = document.querySelector('#diagnosticmyGrid');
+		new agGrid.Grid(gridDiv6, gridOptions6);
+		
+		var gridDiv7 = document.querySelector('#pathologymyGrid');
+		new agGrid.Grid(gridDiv7, gridOptions7);
+		
+		var gridDiv8 = document.querySelector('#normalgenderwisemyGrid');
+		new agGrid.Grid(gridDiv8, gridOptions8);
+		
+		var gridDiv9 = document.querySelector('#pharmacymyGrid');
+		new agGrid.Grid(gridDiv9, gridOptions9);
+		
+		var gridDiv10 = document.querySelector('#ambulancemyGrid');
+		new agGrid.Grid(gridDiv10, gridOptions10);
+		
+		var gridDiv11 = document.querySelector('#bloodbankmyGrid');
+		new agGrid.Grid(gridDiv11, gridOptions11);
+		
+		var gridDiv12 = document.querySelector('#insurancemyGrid');
+		new agGrid.Grid(gridDiv12, gridOptions12);
+		
+
+    })
+    var columnDefs3 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						 {ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						  
+						];
+				
+					var gridOptions3 = {
+						columnDefs : columnDefs3,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs4 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						  
+						];
+				
+					var gridOptions4 = {
+						columnDefs : columnDefs4,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs5 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions5 = {
+						columnDefs : columnDefs5,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs6 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions6 = {
+						columnDefs : columnDefs6,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+		
+					
+					var columnDefs7 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions7 = {
+						columnDefs : columnDefs7,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					
+					var columnDefs8 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions8 = {
+						columnDefs : columnDefs8,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs9 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions9 = {
+						columnDefs : columnDefs9,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs10 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions10 = {
+						columnDefs : columnDefs10,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs11 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions11 = {
+						columnDefs : columnDefs11,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+					
+					var columnDefs12 = [
+						
+						{
+							headerName : "UserId",
+							field : "ehealthId"
+						}, {
+							headerName : "Name",
+							field : "patName",
+						}, {
+							headerName : "Mobile",
+							field : "patMob",
+						}, {
+							headerName : "Date",
+							field : "screeningDate",
+						}, ];
+						
+					var rowData = [
+						{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+						  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+						  
+						];
+				
+					var gridOptions12 = {
+						columnDefs : columnDefs12,
+						rowData: rowData,
+						defaultColDef : {
+							sortable : true,
+							filter : true,
+							resizable : true,
+							width : 277,
+							height : 20
+						}
+						};
+    	function hospitalbckbtn(){
+		$("#myGrid1").hide();
+		$("#hospital").show();
+		$("#hospitalbckbtn").hide();
+		$('#hospital1stbtn').attr("disabled", false);
+		$('#hospital2ndbtn').attr("disabled", true);
+	}
+    	function hospital(){
+    	
+    	
+		$('#hospital1stbtn').attr("disabled", true);
+		$('#hospital2ndbtn').attr("disabled", false);
+		$("#myGrid1").show();
+		$("#hospital").hide();
+		$("#hospitalbckbtn").show();
+		
+		
+	}
+    
+    function clinicbckbtn(){
+		$("#clinicmyGrid").hide();
+		$("#clinic").show();
+		$("#clinicbckbtn").hide();
+		$('#clinic1stbtn').attr("disabled", false);
+		$('#clinic2ndbtn').attr("disabled", true);
+	}
+    	function clinic(){
+    		$("#clinicmyGrid").show();
+		$('#clinic1stbtn').attr("disabled", true);
+		$('#clinic2ndbtn').attr("disabled", false);
+		
+		$("#clinic").hide();
+		$("#clinicbckbtn").show();
+		
+		  
+	}
+    
+   
+    
+    function abnormalbckbtn(){
+		$("#abnormalmyGrid").hide();
+		$("#abnormal").show();
+		$("#abnormalbckbtn").hide();
+		$('#abnormal1stbtn').attr("disabled", false);
+		$('#abnormal2ndbtn').attr("disabled", true);
+	}
+    	function abnormal(){
+   
+		$('#abnormal1stbtn').attr("disabled", true);
+		$('#abnormal2ndbtn').attr("disabled", false);
+		$("#abnormalmyGrid").show();
+		$("#abnormal").hide();
+		$("#abnormalbckbtn").show();
+	
+	}
+    
+   
+    function diagnosticbckbtn(){
+		$("#diagnosticmyGrid").hide();
+		$("#diagnostic").show();
+		$("#diagnosticbckbtn").hide();
+		$('#diagnostic1stbtn').attr("disabled", false);
+		$('#diagnostic2ndbtn').attr("disabled", true);
+	}
+    	function diagnostic(){
+		$('#diagnostic1stbtn').attr("disabled", true);
+		$('#diagnostic2ndbtn').attr("disabled", false);
+		$("#diagnosticmyGrid").show();
+		$("#diagnostic").hide();
+		$("#diagnosticbckbtn").show();
+		
+	
+	}
+  
+    
+    function pathologybckbtn(){
+		$("#pathologymyGrid").hide();
+		$("#pathology").show();
+		$("#pathologybckbtn").hide();
+		$('#pathology1stbtn').attr("disabled", false);
+		$('#pathology2ndbtn').attr("disabled", true);
+	}
+    	function pathology(){
+    	
+		$('#pathology1stbtn').attr("disabled", true);
+		$('#pathology2ndbtn').attr("disabled", false);
+		$("#pathologymyGrid").show();
+		$("#pathology").hide();
+		$("#pathologybckbtn").show();
+		
+		  
+	}
+    
+   
+    function pathologybckbtn(){
+		$("#pathologymyGrid").hide();
+		$("#pathology").show();
+		$("#pathologybckbtn").hide();
+		$('#pathology1stbtn').attr("disabled", false);
+		$('#pathology2ndbtn').attr("disabled", true);
+	}
+    
+    function normalgenderwisebckbtn(){
+		$("#normalgenderwisemyGrid").hide();
+		$("#normalgenderwise").show();
+		$("#normalgenderwisebckbtn").hide();
+		$('#normalgenderwise1stbtn').attr("disabled", false);
+		$('#normalgenderwise2ndbtn').attr("disabled", true);
+	}
+    	function normalgenderwise(){
+		$('#normalgenderwise1stbtn').attr("disabled", true);
+		$('#normalgenderwise2ndbtn').attr("disabled", false);
+		$("#normalgenderwisemyGrid").show();
+		$("#normalgenderwise").hide();
+		$("#normalgenderwisebckbtn").show();
+		
+		
+	}
+    
+   
+    function pharmacybckbtn(){
+		$("#pharmacymyGrid").hide();
+		$("#pharmacy").show();
+		$("#pharmacybckbtn").hide();
+		$('#pharmacy1stbtn').attr("disabled", false);
+		$('#pharmacy2ndbtn').attr("disabled", true);
+	}
+    	function pharmacy(){
+    
+		$('#pharmacy1stbtn').attr("disabled", true);
+		$('#pharmacy2ndbtn').attr("disabled", false);
+		$("#pharmacymyGrid").show();
+		$("#pharmacy").hide();
+		$("#pharmacybckbtn").show();
+		
+		
+	}
+    
+   
+    function ambulancebckbtn(){
+		$("#ambulancemyGrid").hide();
+		$("#ambulance").show();
+		$("#ambulancebckbtn").hide();
+		$('#ambulance1stbtn').attr("disabled", false);
+		$('#ambulance2ndbtn').attr("disabled", true);
+	}
+    	function ambulance(){
+    
+		$('#ambulance1stbtn').attr("disabled", true);
+		$('#ambulance2ndbtn').attr("disabled", false);
+		$("#ambulancemyGrid").show();
+		$("#ambulance").hide();
+		$("#ambulancebckbtn").show();
+		
+		
+	}
+    
+   
+    function bloodbankbckbtn(){
+		$("#bloodbankmyGrid").hide();
+		$("#bloodbank").show();
+		$("#bloodbankbckbtn").hide();
+		$('#bloodbank1stbtn').attr("disabled", false);
+		$('#bloodbank2ndbtn').attr("disabled", true);
+	}
+    	function bloodbank(){
+    
+		$('#bloodbank1stbtn').attr("disabled", true);
+		$('#bloodbank2ndbtn').attr("disabled", false);
+		$("#bloodbankmyGrid").show();
+		$("#bloodbank").hide();
+		$("#bloodbankbckbtn").show();
+	
+	}
+    
+  
+    function insurancebckbtn(){
+		$("#insurancemyGrid").hide();
+		$("#insurance").show();
+		$("#insurancebckbtn").hide();
+		$('#insurance1stbtn').attr("disabled", false);
+		$('#insurance2ndbtn').attr("disabled", true);
+	}
+    	function insurance(){
+    
+		$('#insurance1stbtn').attr("disabled", true);
+		$('#insurance2ndbtn').attr("disabled", false);
+		$("#insurancemyGrid").show();
+		$("#insurance").hide();
+		$("#insurancebckbtn").show();
+		
+	
+	}
+    	  
+    	function hideDashboardContent(id) {
+			//alert(id)
+			$("#myGrid").empty();
+			$("#hidedashboard").hide();
+			$("#showdashboard").show();
+			$("#myGrid").show();
+			$("#gridBack").show();
+			$("#gridBacks").show();
+			$("#malaysiasidebar").hide();
+			getAgGridData(id);
+		}
+
+		function getAgGridData(id) {
+		
+			var gridDiv = document.querySelector('#myGrid');
+			new agGrid.Grid(gridDiv, gridOptions);
+
+		};
+
+		var columnDefs = [
+			
+			{
+				headerName : "UserId",
+				field : "ehealthId"
+			}, {
+				headerName : "Name",
+				field : "patName",
+			}, {
+				headerName : "Mobile",
+				field : "patMob",
+			}, {
+				headerName : "Date",
+				field : "screeningDate",
+			}, ];
+			
+		var rowData = [
+			{ehealthId: "9121735291199129", patName: "Geoffrey Kipsang Kamworor", patMob: "111111111" , screeningDate: "23-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Lucia Kimani", patMob: "111111112" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Stephen Baba Kiogora", patMob: "111111113" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Njuguna Ndung'u ", patMob: "111111114" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Iness Chepkesis Chenonge", patMob: "111111115" ,screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Paul Kibii Tergat", patMob: "111111116" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Everline Kemunto Kimwei", patMob: "111111117" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Joan Jepkorir Aiyabei", patMob: "111111118" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Robert Kwemoi Chemosin", patMob: "111111119" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Jackson Kabiga", patMob: "111111120" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Andrew Lesuuda ", patMob: "111111121" , screeningDate: "24-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Thumbi Ndung'u", patMob: "111111122" , screeningDate: "27-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Robert Cheboror", patMob: "111111123" , screeningDate: "29-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Stephen Kwelio Chemlany", patMob: "111111124" , screeningDate: "20-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Ronald Kwemoi", patMob: "111111125" , screeningDate: "21-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Valentine Jepkorir Kipketer", patMob: "111111126" , screeningDate: "23-12-2021"},
+			  {ehealthId: "9121735291199129", patName: "Jacob Lesuuda", patMob: "111111127" , screeningDate: "25-12-2021"},
+			  
+			];
+
+		var gridOptions = {
+			columnDefs : columnDefs,
+			rowData: rowData,
+			defaultColDef : {
+				sortable : true,
+				filter : true,
+				resizable : true,
+				width : 350,
+				height : 20
+			}
+			};
+
+		function pdfGatePass(id1,id2) {	
+			var id = window.btoa(id1);
+			window.open("/user/view-patient-test-report-pdf-download?id=" +id+'&id2='+id2 , '_blank');
+			//window.open("/user/view-patient-test-report-pdf-download?id=" +id , '_blank');
+		}
+		
+		function gridBack(){
+			$("#showdashboard").hide();
+			$("#hidedashboard").show();
+			$("#malaysiasidebar").show();
+		}     
+    </script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12" id="showdashboard">
+			<div class="col-xl-12" align="right" id="gridBacks">
+				<button id="gridBack" class="btn btn-primary" onclick="gridBack()">Back</button>
+			</div>
+			<div id="myGrid" style="width: 100%; height: 550px;"
+				class="ag-theme-alpine"></div>
+		</div>
+						<input type="hidden" id="moduleList"
+							th:value="${session.MODULELIST}">
+							<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-10">
+								<div class="mdl-body" id="hidedashboard">
+									<div class="row">
+										<input type="hidden" id="ctryId"
+											th:value="${pMDashboardModel[0].key}">
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #913ccd; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('1')">
+														<span class="font-weight-normal"> Registered</span>
+														<span id="Regs" class="card_count">31,234</span> <i
+														class="fa fa-user fa-lg mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+
+										</div>
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #f15f74; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('2')">
+														<span class="font-weight-normal"> Hospitals
+															Pvt./Govt.</span>
+														<span id="_hospital" class="card_count">76</span> <i
+														class="fa fa-hospital-o mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #18af7e; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('3')">
+														<span class="font-weight-normal"> Clinics
+															Pvt./Govt.</span>
+														<span id="_clinic" class="card_count">2400</span> <i
+														class="fa fa-hospital-o mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #839098; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('4')">
+														<span class="font-weight-normal"> Doctors
+															Pvt./Govt.</span>
+														<span id="_doctors" class="card_count">5460</span> <i
+														class="fa fa-user-md mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #f2b40c; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('5')">
+														<span class="font-weight-normal"> Diagnostics
+															Labs</span>
+														<span id="diagnosticLab" class="card_count">1200</span> <i
+														class="fa fa-hospital-o mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #3000c6; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('6')">
+														<span class="font-weight-normal"> Pathology Labs</span>
+														<span id="pathologyLab" class="card_count">3456</span> <i
+														class="fa fa-hospital-o mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #2ca8c2; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('7')">
+														<span class="font-weight-normal"> Pharmacies</span>
+														<span id="_pharmacy" class="card_count">8120</span> <i
+														class="fa fa-hospital-o mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-3 stretch-card padding_5">
+											<div class="card card-img-holder text-white mini-stat"
+												style="background: #a93f40; height: 80px;">
+												<div class="card-body mini-stat-img">
+													<a href="#" onclick="hideDashboardContent('8')">
+														<span class="font-weight-normal"> Ambulances</span>
+														<span id="_ambulance" class="card_count">456</span> <i
+														class="fa fa-ambulance mdi-36px float-right icon"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12 stretch-card padding_5">
+											<div class="card">
+												<div class="card-body">
+													<div id="map"
+														style="position: relative; overflow: hidden; height: 500px;"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--High Chart Start-->
+									<!-- start row -->
+									<div class="row">
+								
+							<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">  Hospitals Pvt./Govt.</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="hospital1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="hospital2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="hospitalbckbtn"
+													class="btn btn-primary" onclick="hospitalbckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="hospital"
+												style="height: 400px;"></div>
+											<div id="myGrid1" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						
+								<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">  Clinics 	Pvt./Govt.</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="clinic1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="clinic2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="clinicbckbtn"
+													class="btn btn-primary" onclick="clinicbckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="clinic"
+												style="height: 400px;"></div>
+											<div id="clinicmyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+									</div>
+									<!-- end row -->
+
+									<!-- start row -->
+									<div class="row">
+									
+										<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">  Doctors Pvt./Govt.</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="abnormal1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="abnormal2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="abnormalbckbtn"
+													class="btn btn-primary" onclick="abnormalbckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="abnormal"
+												style="height: 400px;"></div>
+											<div id="abnormalmyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+								
+											<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">  Diagnostics Labs</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="diagnostic1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="diagnostic2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="diagnosticbckbtn"
+													class="btn btn-primary" onclick="diagnosticbckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="diagnostic"
+												style="height: 400px;"></div>
+											<div id="diagnosticmyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+									</div>
+									<!-- end row -->
+
+
+									<!-- start row -->
+									<div class="row">
+							
+										<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">  Pathology Labs</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="pathology1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="pathology2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="pathologybckbtn"
+													class="btn btn-primary" onclick="pathologybckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="pathology"
+												style="height: 400px;"></div>
+											<div id="pathologymyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+										
+											<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;">Gender Wise</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="normalgenderwise1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="normalgenderwise2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="normalgenderwisebckbtn"
+													class="btn btn-primary" onclick="normalgenderwisebckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="normalgenderwise"
+												style="height: 400px;"></div>
+											<div id="normalgenderwisemyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+									</div>
+									<!-- end row -->
+
+									<!-- start row -->
+									<div class="row">
+							
+											<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;"> Pharmacies</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="pharmacy1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="pharmacy2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="pharmacybckbtn"
+													class="btn btn-primary" onclick="pharmacybckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="pharmacy"
+												style="height: 400px;"></div>
+											<div id="pharmacymyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+												<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;"> Ambulances</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="ambulance1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="ambulance2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="ambulancebckbtn"
+													class="btn btn-primary" onclick="ambulancebckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="ambulance"
+												style="height: 400px;"></div>
+											<div id="ambulancemyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+									</div>
+									<!-- end row -->
+
+									<!-- start row -->
+									<div class="row">
+								
+										<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;"> Blood Banks</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="bloodbank1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="bloodbank2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="bloodbankbckbtn"
+													class="btn btn-primary" onclick="bloodbankbckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="bloodbank"
+												style="height: 400px;"></div>
+											<div id="bloodbankmyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						
+											<div class="col-xl-6 stretch-card padding_5">
+								<div class="card">
+									<div class="card-body">
+										<div class="d-flex justify-content-between">
+											<div>
+												<h4 class="card-title">
+													<strong style="color: #007bff;"> Insurance Service Providers</strong>
+												</h4>
+											</div>
+											<div class="flex-row-reverse ">
+												<button type="button" id="insurance1stbtn"
+													class="btn btn-primary">1st</button>
+												<button type="button" id="insurance2ndbtn"
+													class="btn btn-primary">2nd</button>
+												<button type="button" id="insurancebckbtn"
+													class="btn btn-primary" onclick="insurancebckbtn()">Back</button>
+
+											</div>
+										</div>
+
+										<div style="width: 100%; clear: left;">
+											<div class="highcharts-figure" id="insurance"
+												style="height: 400px;"></div>
+											<div id="insurancemyGrid" style="width: 100%; height: 400px;"
+												class="ag-theme-alpine"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+									</div>
+									<!-- end row -->
+
+									<!-- start row -->
+									<div class="row">
+										<!--    <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+										  <div class="d-flex">
+                                         <div class="col-xl-7">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;"> Other NGO and HSP </strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                         
+                                         </div>
+                                       </div>
+
+                                         <div style="width:100%; clear:left;">
+										<div class="highcharts-figure" id="ngo" style="height: 400px;"></div>
+									</div>
+
+                                    </div>
+                                </div>
+                            </div> -->
+										<!-- 
+                            <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+                                       
+										  <div class="d-flex">
+                                         <div class="col-xl-12">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;"> Blood Donor-Health Hero's</strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                         
+                                         </div>
+                                       </div>
+
+                                         <div style="width:100%; clear:left;">
+										<div class="highcharts-figure" id="blooddonor" style="height: 400px;"></div>
+									</div>
+										
+										
+                                    </div>
+                                </div>
+                            </div> -->
+
+									</div>
+									<!-- end row -->
+									<!-- start row -->
+									<!-- <div class="row">
+									   <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+                                       
+										  <div class="d-flex">
+                                         <div class="col-xl-12">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;"> Organ Donor-Health Hero's</strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                         
+                                         </div>
+                                       </div>
+
+                                         <div style="width:100%; clear:left;">
+										<div class="highcharts-figure" id="organ" style="height: 400px;"></div>
+									</div>
+										
+										
+                                    </div>
+                                </div>
+                            </div> 
+										
+                            <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+                                       
+										  <div class="d-flex">
+                                         <div class="col-xl-7">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;">Age Wise</strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                        
+                                         </div>
+                                       </div>
+										
+                                         <div style="width:100%; clear:left;">
+										<div class="highcharts-figure" id="registeragewise" style="height: 400px;"></div>
+									</div>
+										
+										
+                                    </div>
+                                </div>
+                            </div> 
+
+									</div> -->
+									<!-- end row -->
+									<!--High Chart-->
+									<!--High Chart Start-->
+									<!-- start row -->
+									<div class="row">
+
+										<!--    <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+                                       
+										  <div class="d-flex">
+                                         <div class="col-xl-12">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;">Parameters Wise Testing</strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                  
+                                         </div>
+                                       </div>
+
+                                         <div style="width:100%; clear:left;">
+										<div class="highcharts-figure" id="abnormaltesting" style="height: 400px;"></div>
+									</div>
+										
+										
+                                    </div>
+                                </div>
+                            </div> -->
+									</div>
+									<!-- end row -->
+
+									<!-- start row -->
+									<div class="row">
+
+										<!--     <div class="col-xl-6 stretch-card padding_5">
+                                <div class="card">
+                                    <div class="card-body">
+                                       
+									  <div class="d-flex">
+                                         <div class="col-xl-7">
+                                           <h4 class="card-title mb-4"><strong style="color:#007bff;">Low Risk High Risk</strong></h4>
+                                         </div>
+                                         <div class="col-xl-5">
+                                         
+                                         </div>
+                                       </div>	
+									
+                                   <div style="width:100%; clear:both;;">
+										<figure class="highcharts-figure">
+										<div id="highrisklow" style="height: 400px;"></div>
+										</figure>
+									</div>
+									
+                                    </div>
+                                </div>
+                            </div> -->
+									</div>
+									<!-- end row -->
+
+									<!--High Chart-->
+								</div>
+
+								<!-- partial -->
+							</div>
+
+							<div class="col-md-2" id="malaysiasidebar">
+								<div class="card">
+									<div class="card-body">
+										<div
+											class="nav-profile-text d-flex flex-column text-center logoname">
+											<div class="mb-2"></div>
+										</div>
+										<div align="center"
+											style="margin-top: 15px; font-size: 16px; color: #000;">
+											Ehealthsystem Kenya
+										</div>
+										<!-- <div class="text-center">Mr. Kalyan<br>District Collector</div> -->
+										<ul class="nav">
+										<input type="hidden" th:value="${code}"
+							id="hidLogo" /> <input type="hidden" th:value="${image}" id="hidCm" />
+											<li class="nav-item" style="margin: 15px auto;"><!-- <a
+												href="javascript:void(0);" class="nav-link"> -->
+													<div style="height: 100px; width: 100px; margin: 0 auto;">
+														<img id="statelogo" class="img-fluid"
+															style="border-radius: 50%; height: 100px;">
+													</div>
+													<div align="center" class="logo-txt"
+														style="margin-top: 15px; font-size: 18px; color: #000;" th:text="${pMDashboardModel[0].name}">
+														 Malaysia</div>
+											<!-- </a> --></li>
+											<li class="nav-item nav-profile">
+													<div style="height: 100px; width: 100px; margin: 0 auto;">
+														<img id="statecm"  class="img-fluid"
+															style="border-radius: 50%;height: 100px;">
+													</div>
+													<div align="center" class="logo-txt"
+														style="margin-top: 15px; font-size: 16px; color: #000;" th:text="${pMDashboardModel[0].language}">
+													</div>
+													<div align="center" class="logo-txt"
+														style="margin-top: 5px; font-size: 16px; color: #000;">Hon. President
+														of </div>
+														<!-- <div align="center" class="logo-txt"
+														style="margin-top: 15px; font-size: 18px; color: #000;" th:text="${pMDashboardModel[0].name}">
+														 Malaysia</div> -->
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<!-- main-panel ends -->
+						</div>
+						</div>
+						<!-- page-body-wrapper ends -->
+					</div>
+					<!-- container-scroller -->
+					<!-- plugins:js -->
+					<!-- plugins:js -->
+
+					<!-- End custom js for this page -->
+				
+
+		
+</body>
+</html>

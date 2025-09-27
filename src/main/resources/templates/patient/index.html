@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Abha Card</title>
+
+  <style>
+    body * { padding: 0; margin: 0; }
+    .container { display: flex; flex-direction: row; justify-content: space-between; }
+    .flex-container { display: flex; flex-direction: column; max-width: 690px; }
+    header.regular { background-image: url("assets/images/top-header-with-icons.png"); background-size: cover; background-repeat: no-repeat; height: 114px; width: 690px; }
+    header.setu { background-image: url("assets/images/top-header.png"); background-size: cover; background-repeat: no-repeat; height: 114px; width: 690px; display: inline-flex; }
+    .setu img.setu-img { position: relative; top: 0; left: 300px; width: 235px; }
+    .setu img.ndhm-img { position: relative; top: 8px; left: 21px; width: 172px; height: 101px; }
+    .abha-body { display: flex; border: 7px solid #232b5c; border-top-width: 0; border-bottom-width: 10px; height: 280px; align-items: flex-end; padding: 5px; padding-bottom: 80px; }
+    .image-container img { width: 150px; }
+    .qr-container img { width: 150px; padding: 10px; border: 2px solid black; }
+    .info-container { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 8px; padding-bottom: 0; }
+  </style>
+
+</head>
+<body>
+<section class="container">
+  <div class="flex-container">
+    <header class="regular"></header>
+    <div class="abha-body">
+      <div class="image-container">
+        <img src="assets/images/abha-person-icon.png" alt=""/>
+      </div>
+      <div class="info-container">
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+      </div>
+      <div class="qr-container">
+        <img src="assets/images/qr-code.png" alt=""/>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-container">
+    <header class="setu">
+      <img class="ndhm-img" src="assets/images/ndhm-logos-white.png" alt=""/>
+      <img class="setu-img" src="assets/images/imgpsh_fullsize_anim.png" alt=""/>
+    </header>
+    <div class="abha-body">
+      <div class="image-container">
+        <img src="assets/images/abha-person-icon.png" alt=""/>
+      </div>
+      <div class="info-container">
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+        <h1>Example</h1>
+      </div>
+      <div class="qr-container">
+        <img src="assets/images/qr-code.png" alt=""/>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

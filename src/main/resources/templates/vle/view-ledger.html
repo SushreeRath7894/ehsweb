@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/ag-grid-enterprise@27.2.1/dist/ag-grid-enterprise.min.js"></script>
+<style>
+.mt-14{
+    margin-top: 14px;
+    }
+.top-sec {
+    box-shadow:0 1px 6px 0 rgb(25 27 30 / 20%);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+    </style>
+    
+<script>
+$(document).ready(function() {
+
+	 $("#myGridtest1").hide();
+	 
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+	
+	 agGrid.simpleHttpRequest({
+			url : "view-ledger-list-through-ajax"
+		}).then(function(data) {
+			 var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions.api.setRowData(data);
+		});  
+	  
+	 gridOptions.api.setRowData();
+	$('#myGrid').show();
+	$('#addData').hide();
+	
+
+
+	});
+const columnDefs = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, {
+
+		headerName : 'Sl No',
+		field : "slNumber",
+		width:200,
+		cellRenderer : function(params) {
+			return '<a onclick=viewLedgerDetails("' + params.data.vleId +'","' + params.data.patientId
+					+ '") href="javascript:void(0)"data-toggle="tooltip" data-placement="top" title="' 
+					+"vleName= "+ params.data.vleName + ","+"Lab Tech Name= "+ params.data.labTechName+","+"Patient Name= "+ params.data.patientName+'" style="cursor:pointer"'
+					+ '")">'
+					+ params.data.slNumber + '</a>';
+		}
+	}, {
+
+		headerName : 'Date',
+		field : "date",
+		width:200
+	}, {
+
+		headerName : 'Vle Id',
+		field : "vleId",
+		width:200,
+		hide:true
+	},  {
+
+		headerName : 'Organization Name',
+		field : "orgName",
+		width:200
+    }, {
+
+		headerName : 'Vle Name',
+		field : "vleName",
+		width:200
+	}, {
+
+		headerName : 'Patient Name',
+		field : "patientName",
+		width:200
+	}, {
+
+		headerName : 'Transaction Id',
+		field : "transactionId",
+		width:200
+	},
+	 {
+
+		headerName : 'Transaction Type',
+		field : "transactionType",
+		width:200
+	
+	}, {
+
+		headerName : 'Transaction Details',
+		field : "transactionDetails",
+		width:200,hide:true
+	}, {
+
+		headerName : 'Credit Amount',
+		field : "credit",
+		width:200
+	}, {
+
+		headerName : 'Debit Amount',
+		field : "debit",
+		width:290
+	}
+];;
+
+const gridOptions = {
+columnDefs : columnDefs,
+defaultColDef : {
+	rowSelection : 'single',
+	groupSelectsChildren : true,
+	suppressRowClickSelection : true,
+	suppressAggFuncInHeader : true,
+	rowHeight:40,
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 295,
+	height : 10
+},
+};
+
+const columnDefs1 = [
+	/* {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	 */
+	 {
+
+			headerName : 'Sl No.',
+			field : "slNumber",
+			width:200
+		},
+	{
+
+		headerName : 'Patient Id',
+		field : "patientId",
+		width:200
+	}, {
+
+		headerName : 'Mob Number',
+		field : "mobNo",
+		width:200
+	}, {
+
+		headerName : 'Gender',
+		field : "gender",
+		width:200
+	}, {
+
+		headerName : 'Age',
+		field : "age",
+		width:200
+	}, {
+
+		headerName : 'Test Name',
+		field : "testName",
+		width:200
+	}, {
+
+		headerName : 'Package or Test',
+		field : "packageOrTest",
+		width:200
+	}
+];
+
+const gridOptions1 = {
+columnDefs : columnDefs1,
+defaultColDef : {
+	rowSelection : 'single',
+	groupSelectsChildren : true,
+	suppressRowClickSelection : true,
+	suppressAggFuncInHeader : true,
+	rowHeight:40,
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 295,
+	height : 10
+},
+};
+
+function viewLedgerDetails(id,patientId){
+	$("#myGridLedger").empty();
+	$("#myModalLedgerDetails").modal('show');
+	var gridDiv1 = document.querySelector('#myGridLedger');
+	new agGrid.Grid(gridDiv1, gridOptions1);
+	
+	 agGrid.simpleHttpRequest({
+				url : "view-ledger-list-details?id="+id+"&patientId="+patientId
+		}).then(function(data) {
+			 var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions1.api.setRowData(data);
+		});  
+}
+
+$(document).ready(function() {
+	var dateFormat = localStorage.getItem("dateFormat");
+
+	$("#fromDateCalendar").datetimepicker({
+		format : 'Y-m-d',
+		closeOnDateSelect : true,
+		timepicker : false,
+	}).on("change", function() {
+		$('#fromDate').val($(this).val());
+	})
+
+	$('#fromDate').blur(function() {
+		$("#fromDateCalendar").val($(this).val());
+	})
+
+		$("#fromDateCalendar1").datetimepicker({
+		format : 'Y-m-d',
+		closeOnDateSelect : true,
+		timepicker : false,
+	}).on("change", function() {
+		$('#toDate').val($(this).val());
+	})
+
+	$('#toDate').blur(function() {
+		$("#fromDateCalendar1").val($(this).val());
+	})
+
+	});
+
+	var fromDate='';
+	var toDate='';
+
+	function searchDate(){
+			fromDate=$("#fromDateCalendar").val();
+			toDate=$("#fromDateCalendar1").val();
+	    var datedetails='0';
+		transactiondetails(fromDate,toDate);
+
+	   } 
+	  
+		function transactiondetails(fromDate,toDate) {
+		
+			 agGrid.simpleHttpRequest({
+				 url: "view-ledger-transaction-list-aggrid?fromDate=" + fromDate + "&toDate=" + toDate,
+				}).then(function(data) {
+					 var len = data.length;
+					$('#totalReq').find('span').html(len); 
+					gridOptions.api.setRowData(data);
+				});
+			 gridOptions.api.setRowData();
+				$('#myGrid').show();
+				$('#myGridLedger').hide();
+				
+		}
+		function downloadAggridhighrisk(){
+			gridOptions.api.exportDataAsExcel();
+		}
+
+</script>
+ </head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="panel-body">
+			<div id="assinlists">
+				<div class="row" id="main_content">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="font-design" id="totalReq">
+									Transaction List 
+								</div>
+							</div>
+							
+							<div class="row" id="hidecontents">
+							
+						
+							<div class="col-md-4">
+									<label>From Date</label> <input type="text" placeholder="From Date" disabled ="disabled"
+										id="fromDate" class="form-control"
+										th:attr="onkeyup=|formatDate('fromDate','${session.DATEFORMAT_JS}')|">
+									<i class="ti-calendar picker_calendar"
+										id="fromDateCalendar"></i>
+								</div>
+
+
+								
+								<div class="col-md-4">
+									<label>To Date</label> <input type="text" placeholder="To Date" disabled ="disabled"
+										id="toDate" class="form-control"
+										th:attr="onkeyup=|formatDate('toDate','${session.DATEFORMAT_JS}')|">
+									<i class="ti-calendar picker_calendar"
+										id="fromDateCalendar1"></i>
+								</div>
+								
+								<div class="col-md-2">
+							
+									<div class="buttonsec">
+					<button class="btn2" id="searchButton1" onclick="searchDate();">Search</button>
+					</div>
+						</div>
+				
+                                  <div class="col-md-2" align="right" id="gridBacks">
+									<button id="downloadAggridhighrisk
+									" class="btn btn-primary"
+								onclick="downloadAggridhighrisk()"><i class="fa fa-download"></i></button>
+						        </div>
+				  
+				
+										</div>
+
+						</div>
+						<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+					</div>
+				</div>
+			</div>
+	<div id="myModalLedgerDetails" class="modal fade show"
+				aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">Ledger Details</div>
+									</div>
+								</div>
+								<div id="myGridLedger" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

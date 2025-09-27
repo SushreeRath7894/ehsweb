@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <style>
+         body
+         {
+         margin: 0;
+         font-family: tahoma;
+         font-size:14px;
+         background-color:#ccc;
+         }
+         .maintbl tr td {
+         border: 1px solid #ccc;
+         border-collapse: collapse;
+         padding: 6px 5px;
+         }
+         .maintbl th{
+        font-size: 14px;
+          border: 1px solid #ccc;
+          line-height: 18px;
+          padding: 6px;
+         }
+         .wrapper {
+         background:#fff;
+         margin:0 auto;
+         width: 800px;
+         padding: 20px 40px;
+         }
+         .content{
+         color: #000;
+         line-height: 25px;
+         font-size: 16px;
+         }
+         .mb-30 img{
+            margin-bottom: 30px;
+         }
+         .mt-50{
+            margin-top: 50px;
+         }
+         .clearfix{
+         clear:both;
+         }
+         .signature{
+           margin-top: 300px;
+           font-size: 16px;
+         }
+      </style>
+   </head>
+   <body>
+      <div  class="wrapper" th:each="c,iter:${invoiceList}">
+      <table cellpadding="0" cellspacing="0" width="100%">
+        
+         <tr>
+           <td align="center" colspan="2" class="mb-30"><img src="../assets/images/logo_ehs_govt_scheme.png"></td>
+         </tr>
+         <tr>
+            <td width="500" colspan="2" class="header-details">
+               <div class="content">Organization Name :<span th:text="${c.organizationName}"></span></div>
+               
+            </td>
+        </tr>
+        
+         <tr>
+            <td width="250" class="content">Patient Name :<span th:text="${c.name}"></span></td>
+            <td width="200" class="content">UHID NO :<span th:text="${c.uhid}"></span></td>
+            <!-- <td width="250" class="content">Trial Mix No:<br>Cement Week:<br>Admix. Batch no:</td> -->
+         </tr>
+         <tr>
+            <td width="250"  class="content">Mobile No :<span th:text="${c.mob}"></span></td>
+            <td width="200"  class="content">Date :<span th:text="${c.date}"></span></td>
+         </tr>
+         <tr>
+            <td colspan="2">
+               <table style="width:100%" class="maintbl mt-50" cellpadding="0" cellspacing="0">
+                  <thead>
+                     <tr>
+                        <th>Medicine Store Name</th>
+                        <th>Strip Price</th>
+                        <th>Quantity(Assigned)</th>
+                        <th>Pill(Per Strip)</th>
+                        <th>Order Quantity</th>
+                        <th>Available(Strip)</th>
+                        <th>Discount(%)</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr th:each="c,iter:${invoiceMedicineList}">
+                        <td th:text="${c.medicineName}">PARACET</td>
+                        <td align="right" th:text="${c.stripPrice}">520.00</td>
+                        <td align="right" th:text="${c.quantityAssigned}">30</td>
+                        <td align="right" th:text="${c.pill}">10</td>
+                        <td align="right" th:text="${c.orderQuantity}"><input type="text" class="form-cantrol" name=""></td>
+                        <td align="right" th:text="${c.availableStrip}">10</td>
+                        <td align="right" th:text="${c.discount}">10</td>
+                     </tr>
+                   
+                  </tbody>
+               </table>
+            </td>
+         </tr>
+
+      </table>
+      <table width="230" cellpadding="5" cellspacing="0" align="right">
+
+      	<!-- <tr>
+      		<td bgcolor="#FFF">Subtotal</td>
+      		<td bgcolor="#FFF" width="93" Style="border:1px solid #ccc;">100</td>
+      	</tr>
+      	<tr>
+      		<td bgcolor="#FFF">Discount</td>
+      		<td bgcolor="#FFF" width="93" Style="border:1px solid #ccc;">20</td>
+      	</tr> -->
+      	<tr th:each="c,iter:${invoiceMedicineList}">
+      		<td bgcolor="#FFF">Price</td>
+      		<td bgcolor="#FFF" width="93" Style="border:1px solid #ccc;" th:text="${c.totalPrice}">80</td>
+      	</tr>
+
+      
+      </table>
+      <div style="clear:both;"></div>
+      <!--  <tr>
+         <td width="80%">
+            <table style="width:100%"  cellpadding="0" cellspacing="0">
+               <tr><td  class="content" align="right" width=>Subtotal</td></tr>
+               <tr><td  class="content" align="right">Discount</td></tr>
+               <tr><td  class="content" align="right">Price</td></tr>
+            </table>
+         </td>
+            <td>
+               <table style="width:100%" class="maintbl" cellpadding="0" cellspacing="0">
+                  <tbody>
+                     <tr>
+                        <td>100</td>
+                     </tr>
+                     
+                     <tr>
+                        <td>20</td>
+                     </tr>
+                     
+                     <tr>
+                        <td>70</td>
+                     </tr>
+
+                  </tbody>
+               </table>
+            </td>
+         </tr>
+         <tr>
+            <td>
+               
+             <div class="signature">signature</div>
+            </td>
+         </tr> -->
+
+         	<tr>
+      		<td colspan="2" bgcolor="#FFF">
+      			<div Style="Height:50px;" align="right"></div>
+      			<div align="right" class="signature">signature</div>
+      		</td>
+      	</tr>
+      </table>
+   </div>
+     <!--  <script type="text/javascript">
+         window.print();
+      </script> -->
+   </body>
+</html>

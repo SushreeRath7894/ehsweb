@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<meta name="author" content="">
+<meta name="generator" content="Hugo 0.80.0">
+
+<link rel="canonical"
+	href="https://getbootstrap.com/docs/5.0/examples/starter-template/">
+
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Bootstrap core CSS -->
+<link href="public/print_icard/assets/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<style>
+body * {
+	padding: 0;
+	margin: 0;
+}
+
+.container {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.flex-container {
+	display: flex;
+	flex-direction: column;
+	max-width: 690px;
+	margin: 0 auto;
+}
+
+header.regular {
+	background-image: url("../assets/images/top-header-with-icons.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	height: 114px;
+	width: 690px;
+}
+
+header.setu {
+	background-image: url("../assets/images/top-header.png");
+	background-size: cover;
+	background-repeat: no-repeat;
+	height: 114px;
+	width: 690px;
+	display: inline-flex;
+}
+
+.setu img.setu-img {
+	position: relative;
+	top: 0;
+	left: 300px;
+	width: 235px;
+}
+
+.setu img.ndhm-img {
+	position: relative;
+	top: 8px;
+	left: 21px;
+	width: 172px;
+	height: 101px;
+}
+
+.abha-body {
+	display: flex;
+	border: 7px solid #232b5c;
+	border-top-width: 0;
+	border-bottom-width: 10px;
+	height: 200PX;
+	align-items: flex-end;
+	padding: 15px;
+	padding-bottom: 30px;
+}
+
+.image-container img {
+	width: 100px;
+	height:125px;
+}
+
+.qr-container img {
+	width: 125px;
+	height:125px;
+	padding: 10px;
+	border: 2px solid black;
+}
+
+.info-container {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 8px;
+	padding-bottom: 0;
+	align-content: right;
+}
+</style>
+
+<!-- Custom styles for this template -->
+<script>
+	$(document).ready(function() {
+
+	});
+	function generatePatient() {
+		var data = $("#patientId").val();
+		var id = window.btoa(data);
+		window.open("/user/abhaIdCard-download-pdf?id=" + id, '_blank');
+	}
+</script>
+</head>
+<body style="margin: 0px;">
+
+		 <div>
+			<a role="button" class="btn btn-primary button" id ="generatePatient" onclick="generatePatient()";>Generate PDF</a>
+			
+		</div> 
+
+
+	<div class="container">
+		<div class="flex-container">
+			<header class="regular"></header>
+			<div class="abha-body">
+				<div class="image-container">
+					<img th:src="${profileimg}" alt=""  height="65" width="65"  style="padding-top: 2px; padding:2px; border:solid 1px #ccc;"/>
+				</div>
+				<div class="info-container">
+				<p class="namtitle" th:text="${cardDetails.cardHldrName}">Shivshankar Dnyanewshar Pethakar</p>
+			     <p class="namtitle" >ABHA Number: <span th:text="${cardDetails.abhaHealthId}"></span></p>
+					<input type="hidden" th:value="${cardDetails.eHealthCardNo}" id="uhidSeession" />
+				<p class="details">ABHA Address:<span th:text="${cardDetails.stateName}"></span></p>
+				<p class="details">Date of Birth:<span th:text="${cardDetails.dob}"></span></p>
+				<p class="details">Gender:<span th:text="${cardDetails.gender}"></span></p>
+			    <p class="details"> Mobile:<span th:text="${cardDetails.mobile}"></span></p> 
+			    <input type="hidden" th:value="${cardDetails.patientId}" id="patientId" /> 	
+				</div>
+				<div class="qr-container">
+					<img th:src="${qrdate}" alt="" height="65" width="65"  style="padding-top: 2px; padding:2px; border:solid 1px #ccc;" />
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+
+
+</body>
+</html>

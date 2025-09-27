@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+ .grn-btn{
+    background:#00a330;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+    }
+</style>
+<script>
+
+var patientId="";
+$(document).ready(function() {
+	   $('#generateBill').attr('disabled', true);
+
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+
+var patientId = $("#eid").val();
+//alert(patientId)
+	
+	agGrid.simpleHttpRequest({
+		url : "booking-list-patient-names?patientId="+patientId,
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalCandidate').find('span').html(len);
+		gridOptions.api.setRowData(data);
+	});
+	gridOptions.api.setRowData();
+});
+
+
+	
+	var columnDefs = [ {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	}, {
+		headerName : "Patient Id",
+		field : "patientId",
+		cellRenderer : function(params) {
+			return '<a id="" onclick=testLists("' + params.data.bookingId
+			+ '") href="javascript:void(0)">'
+			+ params.data.patientId + '</a>';
+	}
+		
+	},{
+		headerName : "Patient Name",
+		field : "patientName",
+		
+	}, {
+		headerName : "Booking Id",
+		field : "bookingId",
+		
+	}, {
+		headerName : "Booking Date",
+		field : "bookingDate",
+		width:200,
+		
+	}, {
+		headerName : 'Booking Time',
+		field : "bookingTime",
+		width:200
+	} ,
+	, {
+		headerName : 'Total Price',
+		field : "totalprice",
+		width:300
+	}];
+	
+var gridOptions = {
+		columnDefs : columnDefs,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		onSelectionChanged : openBillBtn,
+		
+	};
+	
+
+var columnDefs3 = [ {
+	headerName : "Booking Id",
+	field : "bookingId",	
+	hide:true
+	
+	
+},{
+	headerName : "Test Name",
+	field : "testName",
+	width:450,
+},{
+	headerName : "package/test",
+	field : "testWise",
+	width:450,
+},];
+
+var gridOptions3 = {
+	columnDefs : columnDefs3,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10,
+		
+	},
+	
+	suppressRowClickSelection: true,
+	
+
+};
+	function openBillBtn(){
+		  var selectedRows = gridOptions.api.getSelectedRows();
+		    var rowCount = 0;
+		    selectedRows.forEach(function(selectedRow, index) {
+		        rowCount = rowCount + 1;
+		    });
+
+		    if (rowCount > 0) {
+		        $('#generateBill').attr('disabled', false);
+		    } else {
+		        $('#generateBill').attr('disabled', true);
+		    }
+	}
+	
+	function generateBill(){
+		  var selectedRows = gridOptions.api.getSelectedRows();
+		    console.log('selectedRows',selectedRows)
+		    var patientId = '';
+		    var bookingId = '';
+		    var bookingDate = '';
+		    
+		 
+		    selectedRows.forEach(function(selectedRow, index) {
+		        if (index > 0) {
+		        	patientId += ',';
+		        	bookingId += ',';
+		        	bookingDate += ',';
+		        }
+		        patientId += selectedRow.patientId;
+		        bookingId += selectedRow.bookingId;
+		        bookingDate += selectedRow.bookingDate;
+		        alert(patientId)
+			    alert(bookingId)
+			    alert(bookingDate)
+			    window.open("/vle/booking-list-billing-prescription?patientId="
+						+ patientId + "&bookingId=" + bookingId + '&bookingDate=' + bookingDate, '_blank');
+		    });
+	}
+function testLists(id){
+	$("#myModalTestLists").modal('show');
+	
+	$("#myGridPackageTestLists").empty();
+	 var myGridTestListss = document.querySelector('#myGridPackageTestLists');
+		new agGrid.Grid(myGridTestListss, gridOptions3);
+		gridOptions3.api.setRowData();
+		
+		
+		agGrid.simpleHttpRequest({
+			url : "booking-list-test-list?bookId="+id,
+		}).then(function(data) {
+			
+			gridOptions3.api.setRowData(data);
+			
+			console.log(data)
+		});
+		
+}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+		<div class="panel-body">
+			<div class="row" id="main_content">
+				<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+								Booking List
+								<input type="hidden" id ="eid" th:value="${session.PATIENT_ID}">
+							</div>
+						</div>
+					 <div class="col-md-6">
+							<button id="generateBill" onclick="generateBill()" class="btn1">Generate Bill</button>
+
+						</div> 
+					</div>
+
+					<div id="myGrid" style="width: 100%; height: 500px;"
+						class="ag-theme-alpine"></div>
+				</div>
+			</div>
+
+			<div id="myModalAssin" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<div class="font-design" id="totalReqAssign">ASSIGN
+											EQUIPMENT</div>
+									</div>
+									<div class="col-md-6">
+										<button class="btn1" id="submitAssign"
+											onclick="submitAssign();">Save</button>
+										<button class="btn4" id="cancelAssign"
+											onclick="cancelAssign();">Cancel</button>
+									</div>
+								</div>
+								<div id="myGridassign" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+			
+			<div id="myModalAssinged" class="modal fade show" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalBtnTestModal()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+				
+					<div class="modal-body">
+							
+						<p>Assigned Successfully</p>	
+					</div>
+					
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -30px;">
+					</div>
+				</div>
+			</div>
+		</div>
+		
+        <div id="myModalTestLists" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div id="myGridPackageTestLists" style="width: 100%; height: 200px;"
+									class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</div>
+</body>
+</html>

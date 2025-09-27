@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<style type="text/css">
+body {
+	margin: 0;
+	font-family: 'Conv_Segoe UI', Sans-Serif;
+	font-size: 13px;
+	background: #ccc;
+}
+
+.maincontent {
+	width: 740px;
+	margin: 0 auto;
+	background: #FFF;
+	padding: 40px;
+}
+
+.innercontentsec {
+	border: 2px solid #000;
+	padding: 10px;
+}
+
+.logo {
+	width: 65px;
+	margin: 0 auto;
+}
+
+h2 {
+	width: 400px;
+	margin: 0 auto;
+	text-align: center;
+	font-weight: bold;
+	font-size: 26px;
+}
+
+h3 {
+	width: 700px;
+	margin: 0 auto;
+	text-align: center;
+	font-weight: bold;
+	font-size: 22px;
+}
+
+.blank {
+	border-bottom: 1px solid #333;
+	height: 15px;
+	margin-bottom: 8px;
+}
+
+.input {
+	width: 100%;
+	height: 18px;
+	border: none;
+	outline: none;
+	font-size: 14px;
+}
+
+.d-flex {
+	display: flex;
+}
+
+.input1 {
+	width: 670px;
+}
+
+.input2 {
+	width: 417px;
+}
+
+.input3 {
+	width: 622px;
+}
+
+.input4 {
+	width: 670px;
+}
+
+.input5 {
+	width: 300px;
+}
+
+.input6 {
+	width: 327px;
+}
+
+.input7 {
+	width: 305px;
+}
+
+.input8 {
+	width: 200px;
+}
+
+.input9 {
+	width: 500px;
+}
+
+.input10 {
+	width: 120px;
+}
+
+.input11 {
+	width: 600px;
+}
+
+.input12 {
+	width: 414px;
+}
+
+.input13 {
+	width: 402px;
+}
+
+.input14 {
+	width: 414px;
+}
+
+.description {
+	line-height: 30px;
+}
+
+.checkbox {
+	width: 102px;
+	float: left;
+	margin: 5px;
+	display: block;
+}
+
+.clearfix {
+	clear: both;
+}
+
+.midcontent {
+	margin: 7px 20px;
+}
+
+.gap {
+	height: 10px;
+}
+
+.heading {
+	font-weight: bold;
+	margin: 7px 0px;
+}
+
+.rt-spc {
+	margin-right: 5px;
+}
+</style>
+<script>
+	function download() {
+		window.print();
+	}
+</script>
+</head>
+<body>
+
+	<div class="maincontent">
+		<div class="innercontentsec">
+			<div class="logo">
+				<img src="../assets/eHealth/images/organLogo.jpg" height="100">
+			</div>
+			<div>
+				<h2>
+					Public Health Department, Government of Maharastra.<br> and
+				</h2>
+				<h3>Zonal Transplant Co-ordination Center, Mumbai</h3>
+				<h3>
+					<u>Pledge your organs-Consent Letter</u>
+				</h3>
+				<div align="center">(As per THOA Rle From No. 5)</div>
+			</div>
+			<div class="midcontent" th:if="${not  #lists.isEmpty(organDetails)}">
+				<div class="d-flex">
+					<span class="rt-spc"> I </span>
+					<div class="blank">
+						<div class="input input1" th:text="${organDetails.donorName}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc" th:text="${organDetails.donorType + '/O'}"></span>
+					<div class="blank">
+					    <div class="input input2" th:text="${organDetails.parent}"></div>
+					</div>
+					&nbsp; Age &nbsp;
+					<div class="blank">
+						<div class="input input10" th:text="${organDetails.age}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc">Address </span>
+					<div class="blank">
+						<div class="input input3" th:text="${organDetails.fullAddress}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<div class="blank">
+						<input type="text" class="input input4">
+					</div>
+				</div>
+
+				<div class="description">In the presence of persons mentioned
+					below hereby uneuivocally authorize the removal of my organ/organs
+					from my body after my death for therapeutic purposes.</div>
+			</div>
+
+			<div class="midcontent">
+				<span th:each="c,iter:${totalorganList}"> <input
+					type="checkbox" name="mycheckbox" th:text="${c.name}"
+					th:checked="${#lists.contains(organList,c.key)}" disabled>
+				</span>
+				<div class="clearfix"></div>
+				<span th:each="c,iter:${totaltissueList}"> <input
+					type="checkbox" name="mycheckbox" th:text="${c.name}"
+					th:checked="${#lists.contains(tissueList,c.key)}" disabled>
+				</span>
+
+				<!-- <div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '1' }"> Liver </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '6'}"> Lungs </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '2'}"> Kidneys  </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '5'}"> Pancreas  </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '4'}"> Intestines </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '10'}"> eyes </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '9'}"> skin </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '7'}"> bone </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '8'}"> Heart Valves </div>
+				<div class="checkbox"><input type="checkbox" name="mycheckbox" th:checked="${organList[0].key  == '11'}"> Ear Drum </div>
+				<div class="clearfix"></div> -->
+			</div>
+			<div class="midcontent" th:if="${not  #lists.isEmpty(organDetails)}">
+				<div class="d-flex">
+					<span class="rt-spc"> Blood Group:</span>
+					<div class="blank">
+						<div class="input input5" th:text="${organDetails.bldGr}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc"> Email Id: </span>
+					<div class="blank">
+						<div class="input input6" th:text="${organDetails.email}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc"> Contact No.:</span>
+					<div class="blank">
+						<div class="input input7" th:text="${organDetails.mob}"></div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc"> Signature:</span>
+					<div class="blank">
+						<input type="text" class="input input8">
+					</div>
+				</div>
+				<div class="d-flex">
+					<span class="rt-spc"> Date: </span>
+					<div class="blank">
+						<div class="input input8" th:text="${organDetails.dob}"></div>
+					</div>
+				</div>
+
+				<div class="gap"></div>
+
+				<div th:if="${not  #lists.isEmpty(wittnessList)}">
+					<div class="heading">Witness1*</div>
+					<div class="d-flex">
+						<span class="rt-spc"> Shri/Smt/Km </span>
+						<div class="blank">
+							<div class="input input11"
+								th:text="${wittnessList[0].wittness1NameId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc" th:text="${wittnessList[0].donorType + '/O'}"></span>
+						<div class="blank">
+							<div class="input input12"
+							
+								th:text="${wittnessList[0].wittness1PersonId}"></div>
+						</div>
+						&nbsp; Age &nbsp;
+						<div class="blank" >
+							<div class="input input10"
+								th:text="${wittnessList[0].wittness1ageId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc">Address</span>
+						<div class="blank">
+							<div class="input input3"
+								th:text="${wittnessList[0].wittness1addressId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<div class="blank">
+							<div class="input input3"
+								></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc"> Relationship</span>
+						<div class="blank">
+							<div class="input input13"
+							th:text="${wittnessList[0].relationid}">
+							</div>
+						</div>
+						Contact No.:
+						<div class="blank">
+							<div class="input input10"
+								th:text="${wittnessList[0].wittness1mobileNoId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc">Signature: </span>
+						<div class="blank">
+							<input type="text" class="input input8">
+						</div>
+					</div>
+				</div>
+
+
+
+				<div class="gap"></div>
+
+				<div th:if="${not  #lists.isEmpty(wittnessList)}">
+					<div class="heading">Witness2*</div>
+					<div class="d-flex">
+						<span class="rt-spc">Shri/Smt/Km </span>
+						<div class="blank">
+							<div class="input input11"
+								th:text="${wittnessList[1].wittness1NameId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc" th:text="${wittnessList[1].donorType + '/O'}"></span>
+						<div class="blank">
+							<div class="input input12"
+								th:text="${wittnessList[1].wittness1PersonId}"></div>
+						</div>
+						&nbsp; Age &nbsp;
+						<div class="blank">
+							<div class="input input10" th:text="${wittnessList[1].wittness1ageId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc">Address </span>
+						<div class="blank">
+							<div class="input input3"
+								th:text="${wittnessList[1].wittness1addressId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<div class="blank">
+							<div class="input input3"
+								></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc">Relationship </span>
+						<div class="blank">
+							<div class="input input13"
+							th:text="${wittnessList[1].relationid}"></div>
+						</div>
+						Contact No.:
+						<div class="blank">
+							<div class="input input10"
+								th:text="${wittnessList[1].wittness1mobileNoId}"></div>
+						</div>
+					</div>
+					<div class="d-flex">
+						<span class="rt-spc">Signature:</span>
+						<div class="blank">
+							<input type="text" class="input input8">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+</body>
+</html>

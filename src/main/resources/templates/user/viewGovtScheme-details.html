@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.js"></script>
+<script>
+let datalist = [];
+let scheme_id_new = '';
+// let baseurl = 'http://localhost:8061/document/document/';
+let baseurl = 'https://www.ehealthsystem.com/document/document/';
+var columnDefs2 = [
+	{
+		headerName : "ID",
+		field : "gsd_schemedtls_id",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a  onclick=editGovtScheme("' + params.data.gsd_schemedtls_id
+					+ '") href="javascript:void(0)">'
+					+ params.data.gsd_schemedtls_id + '</a>';
+		}
+	}, {
+		headerName : "Title",
+		field : "gsd_title",
+		width : 650,
+	}, {
+		headerName : "Created On",
+		field : "gsd_created_on",
+		width : 200,
+	}, {
+		headerName : "Action",
+		field : "gsd_created_on",
+		width : 200,
+		cellRenderer : function(params) {
+			return '<a style="color:red" onclick=deleteModal("' + params.data.gsd_schemedtls_id
+					+ '") href="javascript:void(0)">'
+					+ '<strong>Delete</strong>' + '</a>';
+		}
+	}];
+	
+var gridOptions2 = {
+		columnDefs : columnDefs2,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 300,
+			height : 10
+		},
+		rowSelection : 'single',
+		suppressRowClickSelection : true,	
+
+	};
+	
+$(document).ready(function() {
+	
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+	let data = [];
+	gridOptions2.api.setRowData(data);
+	
+	const queryString = window.location.search;
+	const urlParams = new URLSearchParams(queryString);
+	const id = urlParams.get('id');
+	scheme_id_new = id;
+	getAllList(id);
+	
+$("#imgLoc").attr('src','');
+	
+	$("#fileUploadField").html('<input type="file" id="fileUpload" name="userImage"  accept="image/*" onchange="saveFile()" />');
+	
+	CKEDITOR.replace('content', {
+    	height: 150,
+    	removePlugins: 'wsc',
+    	scayt_autoStartup: true,
+    	scayt_maxSuggestions: 3
+    	});
+	
+})
+
+
+function editGovtScheme(id) {
+	let selectedData = datalist.filter(f => f.gsd_schemedtls_id == id)[0];
+	console.log(selectedData)
+	$("#schemeDtlsId").val(selectedData.gsd_schemedtls_id);
+	docfile = selectedData.gsd_image;
+	$("#title").val(selectedData.gsd_title);
+	$("#schemeImage").val(selectedData.gsd_image);
+	$("#imgLoc").attr('src',baseurl+selectedData.gsd_image);
+	CKEDITOR.instances['content'].setData(selectedData.gsd_content);
+}
+
+let deleteId= ''
+	function deleteModal(id) {
+		deleteId = id
+		$("#deleteCustModel").modal('show');
+	}
+
+	function cancelModalCustomerBtn() {
+		deleteId = ''
+		$("#deleteCustModel").modal('hide');
+	}
+	
+	function deleteCustonClick() {
+		
+		let obj = {}
+		
+		obj.schemeDtlsId = deleteId;
+		obj.flag = "D";
+		
+		console.log(obj)
+		
+		$.ajax({
+		    type: "POST",
+		    url: "govtschemenew-details-add",
+		    contentType: "application/json",
+		    data: JSON.stringify(obj),
+		    success: function(response) {
+		        console.log(response);
+		        if (response.code == "success") {
+		        	getAllList(scheme_id_new);
+		        	cancelModalCustomerBtn();
+		        }
+		    },
+		    error: function(data) {
+		        console.log(data);
+		    }
+		})
+	}
+
+function cancel() {
+	window.location.href="/user/govtschemenew";
+}
+
+var docfile = '';
+function saveFile() {
+	
+
+	var uFile = $('#fileUpload')[0].files[0];
+	var fileName = $('#fileUpload').val();
+	var iURL = URL.createObjectURL(uFile);
+	console.log(iURL)
+	
+	const Img = new Image();
+	Img,src = ''
+	Img.src = iURL;
+	Img.onload = (e) => {
+		const path = e.path || (e.composedPath && e.composedPath());
+		const height = path[0].height;
+		const width = path[0].width;
+		
+		if(height != 300 || width != 633) {
+			docfile = '';
+			$('#imgLoc').attr('src','')
+			alert("Please choose image with proper height and width defined below.")
+		} else {
+			
+			docfile = iURL;
+			console.log(docfile)
+			
+			var LightImg = "<div class='uploadicon position-l'><a class='example-image-link' href='" + iURL + "' title='" + fileName + "' target='_balnk'></a></div>";
+			$("#uploadedBillDiv_").html(LightImg);
+			var lastIndex = fileName.lastIndexOf("\\");
+			if (lastIndex >= 0) {
+				fileName = fileName.substring(lastIndex + 1);
+			}
+			
+			$('#imgLoc').attr('src', '');
+			$('#imgLoc').attr('src', iURL);
+
+			var fileData = new FormData();
+			fileData.append('file', uFile);
+			fileData.append('path', 'none');
+
+			$.ajax({
+				type : "POST",
+				url : "govtschemenew-details-upload-file",
+				enctype : "multipart/form-data",
+				contentType : false,
+				data : fileData,
+				processData : false,
+				cache : false,
+				success : function(response) {
+					console.log(JSON.stringify(response));
+
+				},
+				error : function(e) {
+
+				}
+			});
+		}
+	};
+
+}
+
+function saveAllFile() {
+	
+	let content = CKEDITOR.instances.content.getData();
+	
+	console.log(content)
+	
+	if($("#title").val() == null || $("#title").val() == "") {
+		alert("Please input title")
+		return;
+	}	
+	if(docfile == '' || docfile == null) {
+		alert("Please upload icon")
+		return;
+	}
+	if(content == '' || content == null || content == undefined) {
+		alert("Please input content")
+		return;
+	}
+	
+	let obj = {};
+	
+	obj.content = content;
+	obj.title = $("#title").val();
+	
+	obj.govtSchemeId = scheme_id_new;
+	obj.schemeDtlsId = $("#schemeDtlsId").val();
+	
+	if($("#schemeDtlsId").val() != null && $("#schemeDtlsId").val() != '' && $("#schemeDtlsId").val() != undefined) {
+		obj.flag = "U";
+		obj.attachement = $("#schemeImage").val();
+	} else {
+		obj.flag = "I";
+	}
+	
+	$.ajax({
+	    type: "POST",
+	    url: "govtschemenew-details-add",
+	    contentType: "application/json",
+	    data: JSON.stringify(obj),
+	    success: function(response) {
+	        console.log(response);
+	        if (response.code == "success") {
+	        	reset();
+	            getAllList(scheme_id_new);
+	        }
+	    },
+	    error: function(data) {
+	        console.log(data);
+	    }
+	})
+}
+
+function reset() {
+	$("#schemeDtlsId").val('');
+	$("#schemeImage").val('');
+	CKEDITOR.instances['content'].setData('');
+    $('#title').val('');
+    docfile = '';
+    $("#imgLoc").attr('src','');
+	$("#fileUploadField").html('<input type="file" id="fileUpload" name="userImage"  accept="image/*" onchange="saveFile()" />');
+}
+
+function getAllList(id) {
+	
+	agGrid.simpleHttpRequest({
+        url: "govtschemenew-details-view?schemeId="+id
+    }).then(function(data) {
+    	data = data.map(g => JSON.parse(g));
+        var len = data.length;
+        $('#totalEmp').find('span').html(len);
+        datalist = data;
+        gridOptions2.api.setRowData(data);
+    });
+}
+</script>
+<style>
+.warn-msg {
+	color: red;
+	font-weight: 100 !important;
+	font-size: 10px !important;
+}
+</style>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12 padding_5">
+			<div class="row">
+				<div class="col-md-5 buttonsec btn-hs">
+					<div class="font-design" id="totalEmp" th:text="${scheme_title}">
+						Government Schemes (<span></span>)
+					</div>
+				</div>
+
+				<div class="col-md-7 buttonsec btn-hs">
+					<button id="add" class="btn1" onclick="saveAllFile()">SAVE</button>
+					<button id="deletes" class="btn4" onclick="cancel()">CANCEL</button>
+					<button id="deletes" class="btn4" onclick="reset()">RESET</button>
+					<!-- <button id="add1" class="btn1" onclick="addNew()">NEW</button> -->
+				</div>
+			</div>
+			<div>
+				<div id="tblview">
+					<div id="myGrid" style="width: 100%; height: 250px;"
+						class="ag-theme-alpine"></div>
+				</div>
+				<div id="tab11">
+					<div class="row" id="addData">
+						<input type="hidden" id="schemeId" th:val="${scheme_id}">
+						<input type="hidden" id="schemeTitle" th:val="${scheme_title}">
+						<input type="hidden" id="schemeDtlsId"> <input
+							type="hidden" id="schemeImage">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Title</label> <input type="text" name="title" value=""
+									placeholder="Title" class="form-control" id="title">
+							</div>
+						</div>
+						<div class="col-md-6">
+							<table id="docTbl" cellspacing="7" cellpadding="7">
+								<thead>
+									<tr class="tr_clone">
+										<th width="380">Icon <br>
+										<span class="warn-msg">(Image size should have minimum
+												Width: 633px & Height: 300px)</span></th>
+									</tr>
+								</thead>
+								<tbody id="doctbodyData">
+									<tr>
+										<td>
+											<div class="control-group position-r">
+												<label class="custom-file-upload" for="fileUpload"
+													id="uploadFor_0"> <i id="clickImg_0"
+													class="ti-plus"></i>
+													<div id="uploadedBillDiv_" align="center"
+														class="uploadedBillCls">
+														<div class="uploadicon position-l"></div>
+													</div>
+												</label>
+												<div class="controls" id="fileUploadField"></div>
+											</div>
+											<div class="form-group">
+												<img id="imgLoc" src="" style="height: 50px; weight: 50px"></img>
+											</div> <input type="hidden" id="uploadHidden_0"
+											class="uploadHidCls">
+											<div id="uploadedBillDiv_0" align="center"
+												class="uploadedBillCls"></div>
+											<div id="imageName_0" class="imageName"></div>
+											<div id="dltImage_0"></div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="col-md-12">
+							<div class="form-group">
+								<label>Contents</label>
+								<textarea id="content" autocomplete="off"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<div id="deleteCustModel" class="modal fade" aria-modal="true">
+			<div class="modal-dialog modal-confirm">
+				<div class="modal-content">
+					<div class="modal-header flex-column">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true" onclick="cancelModalCustomerBtn()">
+							<i class="ti-close modal-close"></i>
+						</button>
+					</div>
+					<div class="modal-body">
+						<p>Do you really want to delete these records? This process
+							cannot be undone.</p>
+					</div>
+					<div class="modal-footer justify-content-center"
+						style="margin-top: -10px;">
+
+						<button type="button" class="btn3" data-dismiss="modal"
+							onclick="cancelModalCustomerBtn();">Cancel</button>
+						<button type="button" class="btn1" data-dismiss="modal"
+							onclick="deleteCustonClick()">Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

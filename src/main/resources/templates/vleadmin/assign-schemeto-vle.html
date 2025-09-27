@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+ .grn-btn{
+    background:#00a330;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+    }
+</style>
+<script>
+
+var patientId="";
+$(document).ready(function() {
+	$("#addAssign").hide();
+	 $("#collapsefour").collapse({
+			toggle : false
+		}).collapse('show');
+	 
+	 $("#collapsetwo").collapse({
+			toggle : false
+		}).collapse('show');
+	var gridDivassinlist = document.querySelector('#myGridassinlist');
+	new agGrid.Grid(gridDivassinlist, gridOptionsassinlist);
+
+	
+	agGrid.simpleHttpRequest({
+		url : "schemeto-vle-assign-list-view"
+	}).then(function(data) {
+		var len = data.length;
+		$('#totalReq').find('span').html(len); 
+		gridOptionsassinlist.api.setRowData(data);
+	});
+
+});
+
+
+var columnDefsassinlist = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	} ,{
+
+		headerName : 'VLE ID',
+		field : "vleId",
+	}, {
+
+		headerName : 'Scheme Id',
+		field : "schemeId"
+	}, {
+
+		headerName : 'Country',
+		field : "country"
+	}, {
+
+		headerName : 'State',
+		field : "state"
+	}, {
+
+		headerName : 'Dist',
+		field : "dist"
+	}, {
+
+		headerName : 'City',
+		field : "city"
+	}, {
+
+		headerName : 'Pin',
+		field : "pin"
+	},
+ {
+
+		headerName : 'Location',
+		field : "location"
+	}];
+	
+var gridOptionsassinlist = {
+		columnDefs : columnDefsassinlist,
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 225,
+			height : 10
+		},
+		
+	};
+	
+
+	function add(){
+		$("#addAssign").show();
+		$("#assinlist").hide();
+		$("#vleagGrid").empty();
+		$("#schemeagGrid").empty();
+		
+		$("#countrys").val("");
+		$("#states").val("");
+		$("#districts").val("");
+		$("#citys").val("");
+		$("#pin").val("");
+		$("#location").val("");
+		var gridDiv = document.querySelector('#vleagGrid');
+		new agGrid.Grid(gridDiv, gridOptions);
+
+		
+		agGrid.simpleHttpRequest({
+			url : "equipment-assign-vlelist-view"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions.api.setRowData(data);
+		});
+		
+		var gridDiv1 = document.querySelector('#schemeagGrid');
+		new agGrid.Grid(gridDiv1, gridOptions1);
+
+		
+		agGrid.simpleHttpRequest({
+			url : "schemeto-vle-assign-scheme-list"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions1.api.setRowData(data);
+		});
+	}
+	var columnDefs = [
+		{
+			headerCheckboxSelection : true,
+			headerCheckboxSelectionFilteredOnly : true,
+			checkboxSelection : true,
+			width : 10,
+			sortable : false,
+			filter : false,
+			resizable : true
+
+		} ,{
+
+			headerName : 'VLE ID',
+			field : "vleId",
+		}, {
+
+			headerName : 'VLE Name',
+			field : "vleName"
+		}, {
+
+			headerName : 'Address',
+			field : "address"
+		}, {
+
+			headerName : 'Gender',
+			field : "gender"
+		}, {
+
+			headerName : 'Country',
+			field : "country"
+		}, {
+
+			headerName : 'State',
+			field : "state"
+		}, {
+
+			headerName : 'Dist',
+			field : "dist"
+		},
+	{
+			
+			headerName : 'Status',
+			field : "status",
+			
+			cellStyle : {
+				textAlign : 'center'
+			},
+				cellRenderer : function(params) {
+					
+					if (params.data.status == "1" ) {
+						
+						return '<div class ="fa fa-check-circle"  style="color:green"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editImunization("'
+							+ params.data.slNo + '")  > </div>';
+				} else {
+					return '<div class ="fa fa-times"  style="color:red"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title=" Non Taken"  style="cursor:pointer" onclick=editImunization("'
+					+ params.data.slNo + '")  > </div>';
+				}
+				}
+			
+		}, {
+
+			headerName : 'Document',
+			field : "document"
+		}];
+		
+	var gridOptions = {
+			columnDefs : columnDefs,
+			defaultColDef : {
+				sortable : true,
+				filter : true,
+				resizable : true,
+				width : 225,
+				height : 10,
+				
+			},
+			rowSelection : 'multiple',
+			onSelectionChanged : saveVleList
+		};
+		
+	var columnDefs1 = [
+		{
+			headerCheckboxSelection : true,
+			headerCheckboxSelectionFilteredOnly : true,
+			checkboxSelection : true,
+			width : 10,
+			sortable : false,
+			filter : false,
+			resizable : true
+
+		},
+		 {
+
+			headerName : 'Scheme Id',
+			field : "schemeId",
+		hide:true
+		},
+		 {
+
+				headerName : 'Scheme Name',
+				field : "schemeName",
+			
+				/* cellRenderer : function(params) {
+					return '<a onclick=editScheme("'
+							+ params.data.schemeId
+							+ '") href="javascript:void(0)">'
+							+ params.data.schemeName + '</a>';
+				} */
+			}, {
+
+				headerName : 'Scheme Type',
+				field : "schemeType"
+			}, {
+
+				headerName : 'From Date',
+				field : "fromDate"
+			}, {
+
+				headerName : 'To Date',
+				field : "toDate"
+			}, {
+
+				headerName : 'Price',
+				field : "price"
+			}, {
+
+				headerName : 'Discount Price',
+				field : "discountPrice"
+			}, {
+
+				headerName : 'Coupon Code',
+				field : "couponcode"
+			},{
+					headerName : 'Status',
+					field : "status",
+					
+					cellStyle : {
+						textAlign : 'center'
+					},
+						 
+				
+			}];
+		
+	var gridOptions1 = {
+			columnDefs : columnDefs1,
+			defaultColDef : {
+				sortable : true,
+				filter : true,
+				resizable : true,
+				width : 225,
+				height : 10
+			},
+			rowSelection : 'multiple',
+			onSelectionChanged : saveVleList
+		};
+	function getStateList() {
+		var country = $("#countrys").val();
+
+		if (country) {
+
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'schemeto-vle-assign-getStateList?country=' + country,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#states").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#states").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#states").append(option);
+						}
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#states").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#states").append(option);
+			$("#dist").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#dist").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#city").append(option);
+
+		}
+
+	}
+
+
+	//get Dist list on change of State
+	function getDistList() {
+		var state = $("#states").val();
+		if (state) {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'schemeto-vle-assign-getDistList?state=' + state,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+
+						$("#districts").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#districts").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#districts").append(option);
+						}
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#districts").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#districts").append(option);
+			$("#city").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#city").append(option);
+		}
+	}
+
+	function getCityList() {
+		var dist = $("#districts").val();
+		if (dist) {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+			$.ajax({
+				type : 'GET',
+				url : 'schemeto-vle-assign-getCityList?dist=' + dist,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+						$("#citys").empty();
+						var option = $("<option>--Select--</option>");
+						$(option).val(null);
+						$(option).html("--Select--");
+						$("#citys").append(option);
+						for (var i = 0; i < response.body.length; i++) {
+							var option = $("<option></option>");
+							$(option).val(response.body[i].key);
+							$(option).html(response.body[i].name);
+							$(option).attr("code", response.body[i].code);
+							$("#citys").append(option);
+						}
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		} else {
+			$("#citys").empty();
+			var option = $("<option></option>");
+			$(option).val(null);
+			$(option).html("--Select--");
+			$("#citys").append(option);
+		}
+	}
+
+	listItem = [];
+	function saveVleList() {
+		var selectedRows = gridOptions.api.getSelectedRows();
+		var selectedRows1 = gridOptions1.api.getSelectedRows();
+		if (selectedRows.length > 0 &&selectedRows1.length > 0) {
+			for (var i = 0; i < selectedRows.length; i++) {
+				item1 = {};
+				item1.assignId = $("#assignId").val();
+				item1.countryId = $("#countrys").val();
+				item1.stateId = $("#states").val();
+				item1.distId = $("#districts").val();
+				item1.cityId = $("#citys").val();
+				item1.pin = $("#pin").val();
+				item1.location = $("#location").val();
+				item1.vleId = selectedRows[i].vleId;
+				item1.schemeId = selectedRows1[i].schemeId;
+				listItem.push(item1)
+				console.log(item1)
+			}
+		} 
+		
+
+	}
+
+	function saveAssignFunction(){
+		$.ajax({
+			type : "POST",
+			url : "schemeto-vle-assign-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(listItem),
+			success : function(response) {
+				if (response.message == "Success") {
+					console.log(response)
+					$("#addAssign").hide();
+					$("#assinlist").show();
+					agGrid.simpleHttpRequest({
+						url : "schemeto-vle-assign-list-view"
+					}).then(function(data) {
+						var len = data.length;
+						$('#totalReq').find('span').html(len); 
+						gridOptionsassinlist.api.setRowData(data);
+					});
+				}
+			},
+			error : function(response) {
+				console.log(response);
+			}
+		})
+	}
+
+	function cancelAssignFunction(){
+		$("#addAssign").hide();
+		$("#assinlist").show();
+	}
+</script>
+</head>
+<body>
+<div layout:fragment="content" class="maincontent">
+					
+							<div class="panel-body">
+							<div id="assinlist">
+								<div class="row" id="main_content">
+									<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+								SCHEME TO VLE
+							</div>
+						</div>
+						<div class="col-md-6">
+							<button id="add" onclick="add()" class="btn1">NEW</button>
+						</div>
+					</div>
+
+					<div id="myGridassinlist" style="width: 100%; height: 500px;"
+											class="ag-theme-alpine"></div>
+									</div>
+								</div>
+							</div>
+<div id="addAssign">
+				<div class="row">
+						<div class="col-md-6">
+							<div class="font-design" id="totalReq">
+							SCHEME TO VLE
+							</div>
+						</div>
+						<div class="col-md-6">
+						<button id="assign" onclick="saveAssignFunction()" class="btn1">SAVE</button>
+							<button id="assign" onclick="cancelAssignFunction()" class="btn4">CANCEL</button>
+						</div>
+					</div>
+					<div id="tab11">
+
+						<div class="row" id="addData">
+							<input type="hidden" id="assignId"> 
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label>Country</label> <select id="countrys"
+										onchange="getStateList();">
+										<option value="">Select</option>
+										<option th:each="c,iter:${countryList}" th:value="${c.key}"
+											th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<label>State</label> <select id="states" onchange="getDistList();">
+										<option value="">Select</option>
+										<option th:each="c,iter:${stateList}" th:value="${c.key}"
+											th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label>Dist</label> <select id="districts" onchange="getCityList();">
+										<option value="">Select</option>
+										<option th:each="c,iter:${distList}" th:value="${c.key}"
+											th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label>City</label> <select id="citys" onchange="getPhcList();">
+										<option value="">Select</option>
+										<option th:each="c,iter:${cityList}" th:value="${c.key}"
+											th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							
+								<div class="col-md-6">
+								<div class="form-group">
+									<label>PIN</label> <input type="text"
+										name="Occupations" value="" placeholder="Enter Your Pin"
+										class="form-control" id="pin">
+								</div>
+							</div>
+							
+							<div class="col-md-6">
+								<div class="form-group">
+									<label>LOCATION</label> <input type="text"
+										name="location" value="" placeholder="Enter Your Location"
+										class="form-control" id="location">
+								</div>
+							</div>
+
+						</div>
+				
+						<div class="panel-group" id="accordion" role="tablist"
+							aria-multiselectable="true">
+							<div class="panel panel-default">
+								<div class="panel-heading" role="tab" id="headingone">
+									<h1 class="panel-title">
+										<a role="button" data-toggle="collapse"
+											data-parent="#accordion1" href="#collapsefour"
+											aria-expanded="true" aria-controls="collapsefour">
+											VLE LIST</a>
+									</h1>
+								</div>
+								<div id="collapsefour" class="panel-collapse collapse "
+									role="tabpanel" aria-labelledby="headingone">
+
+									<div id="vleagGrid" style="width: 100%; height: 210px;"
+										class="ag-theme-alpine"></div>
+								</div>
+							</div>
+						</div>
+						
+						
+							<div class="panel-group" id="accordion" role="tablist"
+							aria-multiselectable="true">
+							<div class="panel panel-default">
+								<div class="panel-heading" role="tab" id="headingtwo">
+									<h1 class="panel-title">
+										<a role="button" data-toggle="collapse"
+											data-parent="#accordion1" href="#collapsetwo"
+											aria-expanded="true" aria-controls="collapsetwo">
+											SCHEME LIST</a>
+									</h1>
+								</div>
+								<div id="collapsetwo" class="panel-collapse collapse "
+									role="tabpanel" aria-labelledby="headingtwo">
+
+									<div id="schemeagGrid" style="width: 100%; height: 210px;"
+										class="ag-theme-alpine"></div>
+
+
+								</div>
+							</div>
+
+
+						</div>
+					</div>
+					</div>
+			
+						</div>
+						</div>
+</body>
+</html>

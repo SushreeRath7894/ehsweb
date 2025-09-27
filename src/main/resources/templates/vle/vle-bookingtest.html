@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.mt-14 {
+	margin-top: 14px;
+}
+
+.top-sec {
+	box-shadow: 0 1px 6px 0 rgb(25 27 30/ 20%);
+	padding: 12px;
+	border-radius: 5px;
+	margin-bottom: 20px;
+}
+</style>
+
+<script>
+$(document).ready(function() {
+	$('#addNewData').attr('disabled', true);
+	 $("#collapsefour").collapse({
+			toggle : false
+		}).collapse('show');
+	 
+	 $("#collapsetwo").collapse({
+			toggle : false
+		}).collapse('show');
+	 
+	 $("#collapsethree").collapse({
+			toggle : false
+		}).collapse('show');
+	 
+	 $("#collapsefour").collapse({
+			toggle : false
+		}).collapse('show');
+	 $("#myGridtest1").hide();
+	 
+	var gridDiv = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv, gridOptions);
+	
+	 agGrid.simpleHttpRequest({
+			url : "view-vle-booking-test-list-through-ajax"
+		}).then(function(data) {
+			 var len = data.length;
+			$('#totalReq').find('span').html(len); 
+			gridOptions.api.setRowData(data);
+		});  
+	  
+	 gridOptions.api.setRowData();
+	$('#myGrid').show();
+	$('#addData').hide();
+	
+	$("#fromDateCalendar").datetimepicker({
+		
+		
+		format : 'd-m-Y',
+		closeOnDateSelect : true,
+		timepicker : false,
+		minDate : 0,
+		scrollMonth : true
+		
+	}).on("change", function() {
+		$('#formDate').val($(this).val());
+	})
+
+	$('#formDate').blur(function() {
+		$("#fromDateCalendar").val($(this).val());
+	})
+	
+	$("#fromDateCalendar1").datetimepicker({
+		format : 'H:i',
+		closeOnDateSelect : false,
+		timepicker : true,
+		datepicker : false,
+		step: 15
+	}).on("change", function() {
+		$('#fromTime').val($(this).val());
+	})
+
+	$('#fromTime').blur(function() {
+		$("#fromDateCalendar1").val($(this).val());
+	})
+
+	});
+const columnDefs = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},, {
+
+		headerName : 'Patient Id',
+		field : "patientId",
+		width:200
+	},
+	 {
+
+		headerName : 'Patient Name',
+		field : "patientName",
+		width:200
+	
+	}, {
+
+		headerName : 'Gender',
+		field : "gender",
+		width:200
+	},{
+
+		headerName : 'Date',
+		field : "regDate",
+		width:200
+	}, {
+
+		headerName : 'Vle Name',
+		field : "enterdby",
+		width:290
+	}, {
+
+		headerName : 'Mobile',
+		field : "mob",
+		width:200
+	}, {
+
+		headerName : 'City',
+		field : "percentage",
+		hide:true
+	}
+];
+
+const gridOptions = {
+columnDefs : columnDefs,
+defaultColDef : {
+	rowSelection : 'single',
+	groupSelectsChildren : true,
+	suppressRowClickSelection : true,
+	suppressAggFuncInHeader : true,
+	rowHeight:40,
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 295,
+	height : 10
+},
+
+onSelectionChanged : onSelectionChanged,
+};
+
+
+function onSelectionChanged() {
+
+var selectedRows = gridOptions.api.getSelectedRows();
+var rowCount = 0;
+selectedRows.forEach(function(selectedRow, index) {
+	rowCount = rowCount + 1;
+});
+
+if (rowCount > 0) {
+	$('#addNewData').attr('disabled', false);
+	//$('#vleApprove').attr('disabled', false);
+} else {
+	$('#addNewData').attr('disabled', true);
+	//$('#vleApprove').attr('disabled', true);
+}
+
+}
+function Cancel() {
+	$('#new').show();
+	$('#addData').hide();
+	//$('#myGrid').empty();
+	$('#myGrid').show();
+	$("#makePackage").show();
+	$('#makePackage').attr('disabled', true);
+	$('#totalReq').show();
+	$("#schemeId").val("");
+	$("#schemeName").val("");
+    $("#schemeType").val("");
+    $("#fromDate").val("");
+	$("#toDate").val("");
+	$("#price").val("");
+	$("#discountPrice").val("");
+	$("#couponcode").val("");
+	$("#status").val("");
+	$("#address").val("");
+	$("#countrySid").val("");
+	$("#stateSid").val("");
+	$("#distId").val("");
+	$("#pin").val("");
+	$("#location").val("");
+	$("#myGridtest").hide();
+	$("#myGrid5").hide();
+	$('#addNewData').show();
+
+	$("#myGridTest").empty();
+	$("#myGridPackage").empty();
+	
+	
+	
+}
+function addNewData(){
+	$('#addNewData').hide();
+	$("#createpckg").hide();
+	$('#addData').show();
+	$('#myGrid').hide();
+	$('#totalReq').hide();
+	$("#myGridtest").show();
+	
+	$("#myGridTest").empty();
+	$("#myGridPackage").empty();
+	
+	$("#makePackage").hide();
+	$("#packageList").hide();
+	$("#myGridtest1").hide();
+	$("#myGrid5").show();
+	
+	
+	 var selectedRows1 = gridOptions.api.getSelectedRows();
+	 var name ="";
+	 for (var i = 0; i < selectedRows1.length; i++) {
+		 name = name + '' +selectedRows1[i].patientId;
+	 }
+	 
+	 $("#patientId").val(name);	
+	
+	 var myGridPackage = document.querySelector('#myGridPackage');
+		new agGrid.Grid(myGridPackage, gridOptions2);
+
+		agGrid.simpleHttpRequest({
+			url : "view-vle-booking-test-packagelist"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions2.api.setRowData(data);
+		});
+		gridOptions2.api.setRowData();
+		
+
+		
+		
+		var myGridTest = document.querySelector('#myGridTest');
+		new agGrid.Grid(myGridTest, gridOptions6);
+		
+		agGrid.simpleHttpRequest({
+			url : "view-vle-booking-test-name-lists"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions6.api.setRowData(data);
+		});
+		gridOptions6.api.setRowData();
+}
+var columnDefs6 = [ {
+	headerCheckboxSelection : true,
+	headerCheckboxSelectionFilteredOnly : true,
+	checkboxSelection : true,
+	width : 10,
+	sortable : false,
+	filter : false,
+	resizable : true
+
+}, {
+	headerName : "Test Id",
+	field : "testId",
+	hide:true
+	
+}, {
+	headerName : "Generic Test Name",
+	field : "groupName",
+	width:400,
+}, {
+	headerName : "Ehs Test Name",
+	field : "groupName",
+	width:450,
+
+}
+, {
+	headerName : 'Test Price',
+	field : "testPrice",
+	width:420
+}];
+
+var gridOptions6 = {
+	columnDefs : columnDefs6,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,
+	//onSelectionChanged : saveSchemeList
+
+};
+var columnDefs2 = [ {
+	headerCheckboxSelection : true,
+	headerCheckboxSelectionFilteredOnly : true,
+	checkboxSelection : true,
+	width : 10,
+	sortable : false,
+	filter : false,
+	resizable : true
+
+}, {
+	headerName : "Package Id",
+	field : "packageId",	
+	cellRenderer : function(params) {
+		return '<a id="" onclick=testLists("' + params.data.packageId
+		+ '") href="javascript:void(0)">'
+		+ params.data.packageId + '</a>';
+}
+	
+}, {
+	headerName : "Package Name",
+	field : "packageName",
+	width:590
+	
+},{
+	headerName : "Generic Test Name",
+	field : "genericTestName",
+	hide:true
+}, {
+	headerName : 'Ehs Test Name',
+	field : "ehsTestName",
+	hide:true
+} ,
+, {
+	headerName : 'Package Price',
+	field : "price",
+	width:450
+}];
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10,
+		
+	},
+	
+	suppressRowClickSelection: true,
+	rowSelection : 'multiple',
+	//onSelectionChanged : saveSchemeList
+
+};
+
+var columnDefs3 = [ /* {
+	headerCheckboxSelection : true,
+	headerCheckboxSelectionFilteredOnly : true,
+	checkboxSelection : true,
+	width : 10,
+	sortable : false,
+	filter : false,
+	resizable : true
+
+}, */ {
+	headerName : "Package Id",
+	field : "packageId",	
+	hide:true
+	
+	
+}, {
+	headerName : "Package Name",
+	field : "packageName",
+	hide:true
+	
+},{
+	headerName : "Generic Test Name",
+	field : "genericTestName",
+	width:250,
+}, {
+	headerName : 'Ehs Test Name',
+	field : "ehsTestName",
+	
+} ,
+, {
+	headerName : 'Price',
+	field : "price",
+	width:210
+}];
+
+var gridOptions3 = {
+	columnDefs : columnDefs3,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10,
+		
+	},
+	
+	suppressRowClickSelection: true,
+	//rowSelection : 'multiple',
+	//onSelectionChanged : saveSchemeList
+
+};
+
+
+
+/* 
+var testList =[];
+var packageList =[];
+function saveSchemeList() {
+	
+	var selectedRowsPackage = gridOptions2.api.getSelectedRows();
+	//console.log(selectedRowsPackage)
+	
+	var selectedRowsTest = gridOptions6.api.getSelectedRows();
+	//console.log(selectedRowsTest)
+	
+	
+	//if (selectedRows.length > 0 &&selectedRows1.length > 0) {
+		listItem = [];
+		
+	 	for (var i = 0; i < selectedRowsPackage.length; i++ ){
+			 for (var j = 0; j < selectedRowsTest.length; j++ ){
+			item1 = {};
+			item1.patientId = $("#patientId").val();
+			item1.formDate = $("#formDate").val();
+			item1.fromTime = $("#fromTime").val();
+			item1.healthAddress = $("#healthAddress").val();
+			
+			
+			item1.packageId = selectedRowsPackage[i].packageId;
+			item1.packageName = selectedRowsPackage[i].packageName;
+			//item1.genericTestName = selectedRowsPackage[i].genericTestName;
+			item1.price = selectedRowsPackage[i].price;
+			
+			item1.testId = selectedRowsTest[j].testId;
+			//item1.testName = selectedRowsTest[j].testName;
+			item1.testPrice = selectedRowsTest[j].testPrice;
+			
+			var obj ={};
+			obj.genericTestName = selectedRowsPackage[i].genericTestName;
+			obj.testName = selectedRowsTest[j].testName;
+			
+			packageList.push(obj);
+			console.log(packageList)
+			
+			item1.testList = packageList;
+			
+			
+			
+			
+	
+			 
+			 if(item1.packageId && item1.genericTestName){
+				item1.packageTestWise ="p";
+			}else if (item1.testName){
+				item1.packageTestWise ="t";
+			} 
+			
+			listItem.push(item1)
+			
+			console.log(listItem)
+			}
+			
+		} 
+	
+	} 
+	
+
+} */
+function getRandomizer(bottom, top) {
+	return function() {
+		return Math.floor(Math.random() * (1 + top - bottom)) + bottom;
+	}
+}
+
+var rollDie = getRandomizer(1, 9);
+var results = ""
+for (var i = 0; i < 5; i++) {
+	results += rollDie(); //make a string filled with 9 random numbers in the range 1-9.
+}
+var str = "BOOK";
+var res = str.substring(0, 3);
+var uid = res.toUpperCase();
+var scmId = uid + results;
+
+
+var packageList =[];
+var testlist =[];
+var item1={};
+function addDetails(){
+
+	var selectedRowsPackage = gridOptions2.api.getSelectedRows();
+	console.log(selectedRowsPackage)
+	var selectedRowsTest = gridOptions6.api.getSelectedRows();
+	 var validation =true;
+	 
+	item1.bookingId =scmId;
+    item1.patientId = $("#patientId").val();
+	item1.formDate = $("#formDate").val();
+	item1.fromTime = $("#fromTime").val();
+	item1.healthAddress = $("#healthAddress").val();
+	
+    item1.packageList = selectedRowsPackage;
+   	item1.testlist = selectedRowsTest;
+   	
+   	if (item1.formDate == null || item1.formDate == "") {
+		validation = validationUpdated("Date  Required", "formDate");
+	}
+	if (item1.fromTime == null || item1.fromTime == "") {
+		validation = validationUpdated("Time  Required", "fromTime");
+	}
+	if (item1.healthAddress == null || item1.healthAddress == "") {
+		validation = validationUpdated("Address Required", "healthAddress");
+	}
+	console.log('selectedRowsPackage',selectedRowsPackage)
+	
+	if (validation){
+
+		 $.ajax({
+			type : "POST",
+			url : "view-vle-booking-test-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(item1),
+			success : function(response) {
+				if (response.message == "Success") {
+			//	console.log(response)
+
+				modOnclick2("FUN070");
+				
+				}
+			},
+			error : function(response) {
+				console.log(response);
+			}
+		}) 
+	}
+}
+
+function modOnclick2(funId) {
+
+	var moduleId = $("#moduleId").val();
+
+	var activityUrl = $("#" + funId).attr("value");
+	var activityId = $("#Act_" + funId).val();
+	document.getElementById("side_bar_menu").innerHTML = "";
+	sessionStorage.setItem('module', moduleId);
+	sessionStorage.setItem('function', funId);
+	sessionStorage.setItem('activity', activityId);
+	//localStorage.setItem('moduleName', $("#moduleId").text());
+
+	window.location.href = activityUrl;
+}
+function testLists(id){
+	$("#myModalTestLists").modal('show');
+	
+	$("#myGridPackageTestLists").empty();
+	 var myGridTestListss = document.querySelector('#myGridPackageTestLists');
+		new agGrid.Grid(myGridTestListss, gridOptions3);
+		gridOptions3.api.setRowData();
+		
+		
+		agGrid.simpleHttpRequest({
+			url : "view-vle-booking-test-alltest-list?pakId="+id,
+		}).then(function(data) {
+			
+			gridOptions3.api.setRowData(data);
+			
+			console.log(data)
+		});
+		
+}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="panel-body">
+			<div id="assinlists">
+				<div class="row" id="main_content">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="font-design" id="totalReq">
+									Patient List (<span></span>)
+								</div>
+							</div>
+							<div class="col-md-6">
+								<button id="addNewData" onclick="addNewData()" class="btn1">ADD
+									Test</button>
+
+
+							</div>
+
+						</div>
+						<div id="myGrid" style="width: 100%; height: 500px;"
+							class="ag-theme-alpine"></div>
+					</div>
+				</div>
+			</div>
+			<div id="addAssign">
+				<div class="row" id="addData">
+
+					<div class="col-md-12">
+
+						<button id="add" class="btn1" onclick="addDetails()">Save</button>
+						<button id="cancel" class="btn4" onclick="Cancel()">Cancel</button>
+					</div>
+					<div class="col-md-12">
+						<div class="top-sec">
+							<div class="row">
+								<input type="hidden" id="schemeId">
+
+
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Patient Name</label> <input type="text" id="patientId"
+											placeholder="Enter Address" class="form-control">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label> Date</label> <input type="text" id="formDate"
+											class="form-control" placeholder="Enter Date"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('formDate','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar"></i>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Time</label> <input type="text" id="fromTime"
+											class="form-control" placeholder="Enter Time"
+											onblur="removeValid(event)"
+											th:attr="onkeyup=|formatDate('fromTime','${session.DATEFORMAT_JS}')|">
+										<i class="ti-calendar picker_calendar" id="fromDateCalendar1"></i>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Address</label> <input type="text" id="healthAddress"
+											placeholder="Enter Address" onblur="removeValid(event)"
+											class="form-control">
+									</div>
+								</div>
+
+							</div>
+						</div>
+						<div id="main_content1">
+							<div class="panel-group" id="accordion" role="tablist"
+								aria-multiselectable="true">
+								<div class="panel panel-default">
+									<div class="panel-heading" role="tab" id="headingone">
+										<h1 class="panel-title">
+											<a role="button" data-toggle="collapse"
+												data-parent="#accordion1" href="#collapsefour"
+												aria-expanded="true" aria-controls="collapsefour">
+												Package List</a>
+										</h1>
+									</div>
+									<div id="collapsefour" class="panel-collapse collapse "
+										role="tabpanel" aria-labelledby="headingone">
+
+										<div id="myGridPackage" style="width: 100%; height: 200px;"
+											class="ag-theme-alpine"></div>
+
+									</div>
+								</div>
+							</div>
+
+
+							<div class="panel-group" id="accordion" role="tablist"
+								aria-multiselectable="true">
+								<div class="panel panel-default">
+									<div class="panel-heading" role="tab" id="headingtwo">
+										<h1 class="panel-title">
+											<a role="button" data-toggle="collapse"
+												data-parent="#accordion1" href="#collapsetwo"
+												aria-expanded="true" aria-controls="collapsetwo"> TEST
+												LIST</a>
+										</h1>
+									</div>
+									<div id="collapsetwo" class="panel-collapse collapse "
+										role="tabpanel" aria-labelledby="headingtwo">
+
+										<div id="myGridTest" style="width: 100%; height: 210px;"
+											class="ag-theme-alpine"></div>
+
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<div id="myModalTestLists" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header flex-column"></div>
+
+						<div class="modal-footer justify-content-center"
+							style="margin-top: -50px;"></div>
+
+						<div class="row">
+
+							<!-- Modal body -->
+							<div class="modal-body">
+
+								<div id="myGridPackageTestLists"
+									style="width: 100%; height: 200px;" class="ag-theme-alpine"></div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

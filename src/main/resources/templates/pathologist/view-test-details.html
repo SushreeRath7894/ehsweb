@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<style type="text/css">
+.bgwhite_field {
+	border: none;
+	outline: none;
+	width: 150px;
+	text-align: right;
+}
+
+.ag-theme-alpine .ag-header {
+	background-color: #ffffff !important;
+	border-bottom: solid 1px;
+	border-bottom-color: #babfc7;
+	border-bottom-color: var(- -ag-border-color, #babfc7);
+}
+
+.ag-theme-alpine .ag-row {
+	height: 40px !important;
+}
+
+.ag-row {
+	min-height: 40px !important;
+}
+
+.ag-row-even {
+	height: 40px !important;
+	display: block;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+}
+
+.ag-center-cols-container {
+	height: 500px !important;
+}
+/* .ag-center-cols-viewport
+{height:500px!important;
+} */
+.ag-cell .photo {
+	border-radius: 50px !important;
+	height: 50px !important;
+	margin: 0px !important;
+}
+
+.icon_view {
+	font-size: 16px;
+	color: #006ce2;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_edit {
+	font-size: 16px;
+	color: #013064;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.icon_delete {
+	font-size: 16px;
+	color: #ed1c24;
+	cursor: pointer;
+	margin: 0px 10px;
+}
+
+.ag-cell .ag-cell-not-inline-editing .ag-cell-auto-height {
+	min-height: 50px !important;
+}
+
+.ag-cell .active {
+	background: #e6f1fc;
+	color: #02356c;
+}
+
+.ag-cell span {
+	position: relative;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+}
+
+/* .ag-cell a {
+    background: #ed1c24;
+    color: #FFF;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    font-family: roboto;
+} */
+.red-btn {
+	background: #ed1c24;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.grn-btn {
+	background: #00a330;
+	color: #FFF;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	border-radius: 30px;
+	padding: 4px 10px 4px 10px;
+	text-decoration: none;
+	font-family: roboto;
+}
+
+.ag-theme-alpine .ag-ltr .ag-cell {
+	border-right-width: 1px;
+	height: 40px !important;
+	color: #000 !important;
+	font-weight: 500 !important;
+}
+
+.form-group label {
+	font-size: 13px;
+	position: relative;
+	top: 0px;
+}
+
+.multiselecttxxt {
+	font-size: 16px;
+	color: #5b626b !important;
+}
+
+.formValidation1 {
+	font-size: 16px;
+	font-weight: 100;
+	color: #ff0000;
+	background-color: transparent;
+	position: relative;
+	top: -1px;
+	padding: 3px 0px;
+}
+</style>
+
+<script>
+var pageserial=1;
+	var patientId = "";
+	$(document).ready(function() {
+		$("#dBtn").show();
+		$("#tab21").hide();
+		$("#tab22").hide();
+		$("#tab23").hide();
+		$("#new").hide();
+		$("#tab11").hide();
+		$("#approve").attr("disabled", true);
+		$("#selectDiv").hide();
+		$("#sltBtn").attr("disabled", true);
+		disableSelect();
+		disableSelectMachine();
+		var gridDiv = document.querySelector('#myGrid');
+		new agGrid.Grid(gridDiv, gridOptions1);
+		gridOptions1.api.setRowData();
+		$('#gotoPage').hide();
+		
+		//report-view
+		 var pages;
+	 	var pageno=1;
+	 	agGrid.simpleHttpRequest({
+			url : "view-test-details-LabTestReport?pageno="+pageno,
+		}).then(function(data) {
+			
+			gridOptions1.api.setRowData(data);
+			console.log("@@"+data)
+			var len = data.length;
+			$('#totalReq').find('span').html(len);
+			if(data.length > 0) {
+				$('#gotoPage').show();
+				$('#patientId').val(data[0].patientId);
+				$('#totalPageno').val(data[0].totalPageno);
+				pages=data[0].totalPageno;
+				
+			}
+			createPagination(pages, pageno);
+	
+		});
+		 var dateFormat = localStorage.getItem("dateFormat");
+			$("#fromDateCalendar2").datetimepicker({
+				format : dateFormat,
+				closeOnDateSelect : true,
+				timepicker : false,
+		}).on("change", function() {
+			$('#testDate').val($(this).val());
+		})
+
+		$('#testDate').blur(function() {
+			$("#fromDateCalendar2").val($(this).val());
+		})
+		
+		$("#sltBtn").click(function(){	
+			//$(".groupCls").disabled= true;
+			//$(".groupCls").setAttribute('disabled', 'disabled');
+			//$('#grp_0').disabled=true;
+			 $('.groupCls').attr('disabled', true);
+			var dataset=[];
+			var macineType = $("#macineType").val();
+			if  (macineType=='91008'){
+				$("#tab23").find("input:checkbox[name=groupName]:checked").each(function(j){
+					dataset.push($(this).val());
+					});
+				
+			}else{
+
+				$("#tab21").find("input:checkbox[name=groupName]:checked").each(function(j){
+					
+					
+					dataset.push($(this).closest("div").find(".groupCls").val());
+					});	
+			}
+			showTestName(dataset);
+				
+				
+			
+			
+		});
+			
+			
+			
+			
+	});
+	
+	/* -------------------search bar for mygrid------------------------ */
+
+	function onQuickFilterChanged() {
+		gridOptions1.api
+				.setQuickFilter(document.getElementById('quickFilter').value);
+	}
+
+	function cancelBar() {
+		var id = document.getElementById("closeKey");
+		id.style.display = "block";
+
+		if ($('#quickFilter').val() == null || $('#quickFilter').val() == "") {
+			id.style.display = "none";
+		}
+	}
+	/* -------------------disable  Select------------------------ */
+	function disableSelect() {
+	    document.getElementById("sltBtn").disabled = true;
+	}
+
+	function activateButton(element) {
+
+	    if (element.checked) {
+	        document.getElementById("sltBtn").disabled = false;
+	    } else {
+	        document.getElementById("sltBtn").disabled = true;
+	    }
+	}
+	
+	/*-----------------disable select for machine type -------------------------*/
+	function disableSelectMachine() {
+	    document.getElementById("sltBtn").disabled = true;
+	}
+
+	function activateButtonMachineType(element) {
+
+	    if (element.checked) {
+	        document.getElementById("sltBtn").disabled = false;
+	    } else {
+	        document.getElementById("sltBtn").disabled = true;
+	    }
+	}
+	
+	
+	
+	
+	
+/* -------------------ag Grid column------------------------ */
+	var columnDefs1 = [ {
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true,
+
+	},{
+		headerName : "Patient Id",
+		field : "patientId",
+	}, {
+		headerName : "Patient Name",
+		field : "patientName",
+	}, {
+		headerName : "Mobile No",
+		field : "mob",
+		cellStyle : {
+			textAlign : 'center'
+		}
+	
+	}, {
+		headerName : "Date",
+		field : "date",
+	},{
+		
+		  headerName : "View / Edit/ Delete",
+	      field : "operation",
+	   
+	      cellRenderer: function(params) {
+	        s = "";
+	        s = ' <i class="ti ti-file icon_view"> <i onclick=addTestReport("' + params.data.patientId
+			+ '") class="ti ti-pencil icon_edit ">  <i class="ti ti-trash icon_delete">';
+	        return s;
+	      }
+	    },{
+	      headerName : "Download",
+	      field : "reportStatus",
+	      cellRenderer: function(params) {
+	    	  console.log(params.data.approvedStatus);
+	        s = "";
+	        if (params.data.approvedStatus == "No" && params.data.approvedBy == "N/A"){
+	        	 s = ' <a href="#" class="red-btn" ><i class="ti ti-download"></i> Report</a>';
+	        	
+	        }
+	         else{
+	        	s = ' <a href="#" class="grn-btn" onclick="pdfGatePass(\''+params.data.patientId+'\',\''+params.data.date+'\')"><i class="ti ti-download"></i> Report</a>';
+	        	
+	        } 
+	        return s;
+	      }
+	}, {
+		headerName : "Approved By",
+		field : "approvedBy",
+	}, {
+		headerName : "Approved Status",
+		field : "approvedStatus",
+		cellRenderer : function(params) {
+			if (params.data.approvedStatus == "Yes") {
+				return '<a style="color:green">'+ params.data.approvedStatus + '</a>';
+			} else {
+				return '<a>' + params.data.approvedStatus+ '</a>';
+			}
+		}
+	}];
+
+	var gridOptions1 = {
+		columnDefs : columnDefs1,
+
+		defaultColDef : {
+			sortable : true,
+			filter : true,
+			resizable : true,
+			width : 185,
+			height : 10
+		},
+		rowSelection : 'multiple',
+		getRowNodeId : function(data) {
+			return data.patientId;
+	},
+	onSelectionChanged : rowSelectForSms,
+}
+
+	/************************************  Sms Operation  **********************************************/
+	//var id = "";
+	function rowSelectForSms() {
+		var selectedRows = gridOptions1.api.getSelectedRows();
+
+		/* id = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			id = id + '' + selectedRows[i].patientId+ ',' + selectedRows[i].mob+ ',';
+		} */
+
+		var rowCount = 0;
+		selectedRows.forEach(function(i) {
+			rowCount = rowCount + 1;
+
+		});
+
+		if (rowCount > 0) {
+			$('#approve').attr("disabled", false);
+		} else {
+			$('#approve').attr("disabled", true);
+		}
+
+	}
+	/* 
+	function sendSms(){
+		$(".loader").show();
+		var selectedRows = gridOptions1.api.getSelectedRows();
+		var id="";var date="";var name=""; var mob="";
+		for (var i = 0; i < selectedRows.length; i++) {
+			
+			id = id + '' +window.btoa(selectedRows[i].patientId)+',';
+			date =date + '' +selectedRows[i].date+',';
+			name =name + '' +selectedRows[i].patientName+',';
+			mob =mob + '' +selectedRows[i].mob+',';
+			
+		}
+		id=id.substring(0, id.length-1);
+		date=date.substring(0, date.length-1);
+		name=name.substring(0, name.length-1);
+		mob=mob.substring(0, mob.length-1);
+		$.ajax({
+			type : "GET",
+			url : "test-report-sendSms?name=" + name+ "&mob="+mob+ "&id="+id+ "&date="+date,
+			async: false,
+			success : function(response) {
+				console.log(response)
+			if (response.message == "Success") {
+				/* agGrid.simpleHttpRequest({
+					url : "view-test-details-LabTestReport"
+					}).then(function(data) {
+						gridOptions1.api.setRowData(data);
+					}); 
+					 var pages;
+				 	var pageno=pageserial;
+//				 	var pageno=1;
+				 	agGrid.simpleHttpRequest({
+						url : "view-test-details-LabTestReport?pageno="+pageno,
+					}).then(function(data) {
+						gridOptions1.api.setRowData(data);
+						var len = data.length;
+						$('#totalReq').find('span').html(len);
+						if(data.length > 0) {
+							$('#gotoPage').show();
+							$('#patientId').val(data[0].patientId);
+							$('#totalPageno').val(data[0].totalPageno);
+							pages=data[0].totalPageno;
+							
+						}
+						createPagination(pages, pageno);
+				
+					})
+				$(".loader").hide();
+				$('#approve').attr("disabled", true);
+			  }
+			},
+			error : function(data) {
+			
+			}
+			
+	 });
+		
+	} */
+//function foe Approve 
+function approve(){
+	$(".loader").show();
+	var selectedRows = gridOptions1.api.getSelectedRows();
+	var id="";var date="";
+	for (var i = 0; i < selectedRows.length; i++) {
+		
+		id = id + '\'' +selectedRows[i].patientId+'\',';
+		date =date + '\'' +selectedRows[i].date+'\',';
+		
+		
+	}
+	id=id.substring(0, id.length-1);
+	date=date.substring(0, date.length-1);
+	
+	$.ajax({
+		type : "GET",
+		url : "view-test-details-approve?id="+id+ "&date="+date,
+		contentType : 'application/json',
+		success : function(response) {
+			console.log(response)
+		if (response.message == "Success") {
+				 var pages;
+			 	var pageno=pageserial;
+//			 	var pageno=1;
+			 	agGrid.simpleHttpRequest({
+					url : "view-test-details-LabTestReport?pageno="+pageno,
+				}).then(function(data) {
+					gridOptions1.api.setRowData(data);
+					var len = data.length;
+					$('#totalReq').find('span').html(len);
+					if(data.length > 0) {
+						$('#gotoPage').show();
+						$('#patientId').val(data[0].patientId);
+						$('#totalPageno').val(data[0].totalPageno);
+						pages=data[0].totalPageno;
+						
+					}
+					createPagination(pages, pageno);
+			
+				})
+			$(".loader").hide();
+			$('#approve').attr("disabled", true);
+		  }
+		},
+		error : function(data) {
+		
+		}
+		
+ });
+}
+
+//function for pdf download	
+
+function pdfGatePass(id1,id2) {	
+	var id = window.btoa(id1);
+	window.open("/user/view-patient-test-report-merge?id=" +id+'&id2='+id2 , '_blank');
+	//window.open("/user/view-patient-test-report-pdf-download-pdf?id=" +id , '_blank');
+}
+	//Edit Operation
+	function addTestReport(id) {
+		$("#tab11").show();
+		$("#tab21").show();
+		$("#tab22").hide();
+		$("#tab23").show();
+		$("#myGrid").hide();
+		$("#hideTbl").hide();
+		$("#pagination").hide();
+		$("#reqTable").hide();
+		$("#selectDiv").show();
+		$('#gtpage').hide();
+		$('#pageno').hide();
+		
+		
+		var selectedNodes = gridOptions1.api.getRowNode(id);
+		
+		$('#patientId').val(selectedNodes.data.patientId);
+		$('#patientName').val(selectedNodes.data.patientName);
+		$('#age').val(selectedNodes.data.age);
+		$('#gender').val(selectedNodes.data.gender);
+		$('#height').val(selectedNodes.data.height);
+		$('#weight').val(selectedNodes.data.weight);
+		$('#mob').val(selectedNodes.data.mob);
+		$('#phc').val(selectedNodes.data.phc);
+		
+		
+
+	}
+	
+	/* -------------------function for cancel------------------------ */
+	function cancel(){
+		$("#myGrid").show();
+		$("#hideTbl").show();
+		$("#reqTable").show();
+		$("#tab21").hide();
+		$("#tab22").hide();
+		$("#tab23").hide();
+		$("#new").attr("disabled", true);
+		$("#tab11").hide();
+		$("#pdf").hide();
+		$("#selectDiv").hide();
+		 var pages;
+		 	var pageno=1;
+		 	agGrid.simpleHttpRequest({
+				url : "view-test-details-LabTestReport?pageno="+pageno,
+			}).then(function(data) {
+				gridOptions1.api.setRowData(data);
+				var len = data.length;
+				$('#totalReq').find('span').html(len);
+				if(data.length > 0) {
+					$('#gotoPage').show();
+					$('#patientId').val(data[0].patientId);
+					$('#totalPageno').val(data[0].totalPageno);
+					pages=data[0].totalPageno;
+					
+				}
+				createPagination(pages, pageno);
+		
+			});
+	}
+
+/* -------------------function for row select------------------------ */
+	var pId = " ";
+	function rowSelectId() {
+
+		$('#approve').attr("disabled", false);
+		var selectedRows = gridOptions1.api.getSelectedRows();
+		pId = "";
+		for (var i = 0; i < selectedRows.length; i++) {
+
+			pId = pId + '"' + selectedRows[i].patientId + '",';
+		}
+		pId = pId.substring(0, pId.length - 1);
+	}
+/* -------------------function for show TestName------------------------ */
+function showTestName(dataset){
+	var macineType = $("#macineType").val();
+	  $.ajax({
+          type: 'GET',
+          url: 'test-report-get-reportType?id=' + dataset +"&macineType="+macineType,
+          contentType: false,
+          success: function(response) {
+              if (response.message == "success") {
+            	  
+            	  console.log(response.body)
+            	 
+                  $("#tab22").show();
+                  for(i=0;i<dataset.length;i++){
+                	  
+                	  var div='<table class="table table-bordered table-responsive" id="myTbl_'+i+'" cellspacing="0" cellpadding="0" style="display:none">'+
+            		  '<thead><tr><th style="color: #8ed8c9;">Group Name</th><th style="color: #8ed8c9;">Test Name</th>'+
+            		  '<th style="color: #8ed8c9;">Unit</th><th style="color: #8ed8c9;" id="monDate">Actual Value</th>'+
+            		  '<th style="color: #8ed8c9;">Range</th></tr></thead><tbody id="testNameList_'+i+'"></tbody>'+
+            		  '</table></div><div class="pdiv" id="proceeddiv_'+i+'">';
+            		  $('#tab22').append(div);
+                	  for(j=0;j<response.body[i].obj.length;j++){
+                		  
+                		var tbl = '<tr><td bgcolor="#F6f8f8" align="center" id="groupName_'+i+'-'+j+'">' + response.body[i].obj[0].grpName
+      					+ '</td><td bgcolor="#F6f8f8" align="center" id="testName_'+i+'-'+j+'">' + response.body[i].obj[j].testName
+      					+ '</td><td bgcolor="#F6f8f8" align="center" id="testUnit_'+i+'-'+j+'">'
+      					+ response.body[i].obj[j].testUnit
+      					+ '</td><td bgcolor="#F6f8f8" width="150" align="right" class="tdwhite monCls"><input type="text" align="right" class="bgwhite_field" id="actualValue_'+i+'-'+j+'">'
+      					+ '</td><td bgcolor="#F6f8f8" width="150" align="right" id="range_'+i+'-'+j+'" >'
+      					+ response.body[i].obj[j].range
+      					+ '</td></tr>';
+                         $('#testNameList_'+i).append(tbl);  
+                         
+                	  }  
+                	  
+                  }
+                  
+                  var len = dataset.length;
+                  for(i=0;i<dataset.length;i++){
+                	  if(len > 1) {
+                		  
+                		  $("#proceeddiv_"+i).append('<button class="btn1" id="proceed_'+i+'" onclick="proceed('+i+','+len+');Submit('+i+');" style="display:block">Proceed</button>');
+  		              }else{
+                		  $("#proceeddiv_"+i).append('<button class="btn1" id="submit_'+i+'" onclick="finalSubmit('+i+')" style="display:block">Submit</button>');
+                	  }
+                	    disableCheckbox(i);
+                  }
+                  
+                  $("#sltBtn").hide();
+                  $(".pdiv").hide();
+                  $("#myTbl_0").show();
+                 
+                  
+                  $("#proceeddiv_0").show();
+              
+              }else{
+            	  $("#tab22").hide();
+              }
+          },
+          error: function(e) {
+              alert("error");
+          }
+      });
+}
+function disableCheckbox(i) {
+	$(".groupCls").disabled = true;
+	}
+/* -------------------function for proceed------------------------ */
+function proceed(a,len){
+	b=a+1;	
+	finalData=len-2;
+	idLen=len-1;
+	  if(a==finalData){			  
+		  $("#myTbl_"+a).hide();	 
+		  $("#myTbl_"+b).show();		
+		$("#proceeddiv_"+a).empty();
+	    $("#proceeddiv_"+a).append('<button class="btn1" id="submit_'+b+'" onclick="Submit('+b+','+len+')" style="display:block">Submit</button>');
+	  
+	  }else{		  
+		  
+		  $("#myTbl_"+a).hide();		 
+		 $("#myTbl_"+b).show();		
+		  $("#proceeddiv_"+a).hide();
+		$("#proceeddiv_"+b).show();
+	  }
+	
+     
+}
+/* -------------------function for submit(Proceed)------------------------ */
+ 	var datas=[];
+ function Submit(i,len){	
+		
+	 var testDataset=[];
+		$("#testNameList_"+i+" > tr").each(function(j){
+		item={};
+		item['patientId']= $("#patientId").val();
+		item['patientName']= $("#patientName").val();
+		item['patientAge']= $("#age").val();
+		item['gender']= $("#gender").val();
+		item['height']= $("#height").val();
+		item['weight']= $("#weight").val();
+		item['mob']= $("#mob").val();
+		item['phc']= $("#phc").val();
+		item['testDate']= $("#testDate").val();
+		
+		item['grpName']=	$("#groupName_"+i+"-"+j).text();
+        item['testName']=	$("#testName_"+i+"-"+j).text();
+        item['testUnit']=	$("#testUnit_"+i+"-"+j).text();
+        item['actualValue']=$("#actualValue_"+i+"-"+j).val();
+        item['range']=		$("#range_"+i+"-"+j).text();
+        datas.push(item);
+	}); 
+		// datas.push(testDataset);
+	var finalLen=len-1;
+		if(i==finalLen){
+			saveLabTest(datas);
+		}else{
+		}
+		
+}; 
+
+/* -------------------function for single table submit------------------------ */
+function finalSubmit(i){
+	var datas = [];
+
+	$("#testNameList_"+i+" > tr").each(function(j){
+		item={};
+		item['patientId']= $("#patientId").val();
+		item['patientName']= $("#patientName").val();
+		item['patientAge']= $("#age").val();
+		item['gender']= $("#gender").val();
+		item['height']= $("#height").val();
+		item['weight']= $("#weight").val();
+		item['mob']= $("#mob").val();
+		item['phc']= $("#phc").val();
+		item['macineType']= $("#macineType").val();
+		item['testDate']= $("#testDate").val();
+		
+		item['grpName']=	$("#groupName_"+i+"-"+j).text();
+        item['testName']=	$("#testName_"+i+"-"+j).text();
+        item['testUnit']=	$("#testUnit_"+i+"-"+j).text();
+        item['actualValue']=	$("#actualValue_"+i+"-"+j).val();
+        item['range']=		$("#range_"+i+"-"+j).text();
+        datas.push(item);
+        
+        console.log("itemOOOO"+item)
+       
+	});
+	saveLabTest(datas);
+	
+	console.log(datas)
+	
+}
+/* -------------------function for All Multiple Data Submit------------------------ */
+function saveLabTest(datas) {
+	
+		$.ajax({
+			type : "POST",
+			url : "test-report-addLabTestReport",
+			contentType : "application/json",
+			data : JSON.stringify(datas),
+			success : function(response) {
+				if (response.message == "Success") {
+
+					$("#myGrid").show();
+					$("#hideTbl").show();
+					$("#reqTable").show();
+					$("#tab21").hide();
+					$("#tab22").hide();
+					$("#tab23").hide();
+					$("#new").attr("disabled", true);
+					$("#tab11").hide();
+					$("#pdf").hide();
+					$("#selectDiv").hide();
+					//report-view
+					 var pages;
+					 	var pageno=1;
+					 	agGrid.simpleHttpRequest({
+							url : "view-test-details-LabTestReport?pageno="+pageno,
+						}).then(function(data) {
+							gridOptions1.api.setRowData(data);
+							var len = data.length;
+							$('#totalReq').find('span').html(len);
+							if(data.length > 0) {
+								$('#gotoPage').show();
+								$('#patientId').val(data[0].patientId);
+								$('#totalPageno').val(data[0].totalPageno);
+								pages=data[0].totalPageno;
+								
+							}
+							createPagination(pages, pageno);
+					
+						});
+				}
+			},
+			error : function(datas) {
+			}
+		})
+}
+function searchPatient() {
+	var searchValue = $("#search1").val();
+	 var validation =true;
+	 if (searchValue == null || searchValue == "") {
+			validation = validationUpdated("Patients UHID No/ First Name/ Mobile No Required", "search1");
+		} 
+	if (validation) {
+		 var pages;
+		 var pageno=1;
+		agGrid.simpleHttpRequest({
+			url : "view-test-details-LabTestReport-search?searchValue="+searchValue+"&pageno="+pageno,
+		}).then(function(data) {
+			gridOptions1.api.setRowData(data);
+			var len = data.length;
+			$('#totalReq').find('span').html(len);
+			if(data.length > 0) {
+				$('#gotoPage').show();
+				
+				$('#patientId').val(data[0].patientId);
+				$('#totalPageno').val(data[0].totalPageno);
+				pages=data[0].totalPageno;
+			$(".formValidation").remove();
+			}
+		//createPagination(pages, pageno);
+	});
+ }
+}
+</script>
+<style>
+/* $border-color: #3D315B;
+$background-color: #266DD3;
+$list-background-color: #444B6E;
+$active-list-background-color: #9AB87A;
+$border-radius: 5px; */
+#pagination {
+	margin-top: 15px;
+    display: flex;
+    /* align-items: center; */
+    /* justify-content: center; */
+    flex-direction: column;
+    /* float: right; */
+    margin-left: 10px;
+}
+
+#pagination ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+}
+
+#pagination ul li {
+	color: #fff;
+	display: flex;
+}
+
+#pagination ul li a {
+	background-color: #444B6E;
+	padding: 0px 10px;
+	border: 2px solid border-color;
+	border-right: 0;
+}
+
+#pagination ul li.active a {
+	background-color: #fff;
+	color: #444B6E;
+	border: 1px solid #444B6E;
+}
+
+#pagination ul li:first-child a {
+	border-radius: border-radius 0 0 border-radius;
+}
+
+li:last-child a {
+	border-radius: 0 border-radius border-radius 0;
+	border-right: 2px solid border-color;
+}
+</style>
+<script>
+var pages;
+
+function createPagination(pages, page) {
+	if($("#totalPageno").val()==''){
+		var pages=25;
+	}else{
+		var pages=$("#totalPageno").val();
+	}
+	
+  var str = '<ul>';
+  var active;
+  var pageCutLow = page - 1;
+  var pageCutHigh = page + 1;
+  // Show the Previous button only if you are on a page other than the first
+  if (page > 1) {
+    str += '<li class="page-item previous no"><a onclick="createPagination(pages, '+(page-1)+')">Previous</a></li>';
+  }
+  // Show all the pagination elements if there are less than 6 pages total
+  if (pages < 6) {
+    for (let p = 1; p <= pages; p++) {
+      active = page == p ? "active" : "no";
+      str += '<li class="'+active+'"><a onclick="createPagination(pages, '+p+')">'+ p +'</a></li>';
+    }
+  }
+  // Use "..." to collapse pages outside of a certain range
+  else {
+    // Show the very first page followed by a "..." at the beginning of the
+    // pagination section (after the Previous button)
+    if (page > 2) {
+      str += '<li class="no page-item"><a onclick="createPagination(pages, 1)">1</a></li>';
+      if (page > 3) {
+          str += '<li class="out-of-range"><a onclick="createPagination(pages,'+(page-2)+')">...</a></li>';
+      }
+    }
+    // Determine how many pages to show after the current page index
+    if (page === 1) {
+      pageCutHigh += 2;
+    } else if (page === 2) {
+      pageCutHigh += 1;
+    }
+    // Determine how many pages to show before the current page index
+    if (page === pages) {
+      pageCutLow -= 2;
+    } else if (page === pages-1) {
+      pageCutLow -= 1;
+    }
+    // Output the indexes for pages that fall inside the range of pageCutLow
+    // and pageCutHigh
+    for (let p = pageCutLow; p <= pageCutHigh; p++) {
+      if (p === 0) {
+        p += 1;
+      }
+      if (p > pages) {
+        continue
+      }
+  
+      active = page == p ? "active" : "no";
+      str += '<li class="page-item '+active+'"><a onclick="createPagination(pages, '+p+')">'+ p +'</a></li>';
+      
+    }
+    // Show the very last page preceded by a "..." at the end of the pagination
+    // section (before the Next button)
+    if (page < pages-1) {
+      if (page < pages-2) {
+        str += '<li class="out-of-range"><a onclick="createPagination(pages,'+(page+2)+')">...</a></li>';
+      }
+      str += '<li class="page-item no"><a onclick="createPagination(pages, pages)">'+pages+'</a></li>';
+    }
+  }
+  // Show the Next button only if you are on a page other than the last
+  if (page < pages) {
+    str += '<li class="page-item next no"><a onclick="createPagination(pages, '+(page+1)+')">Next</a></li>';
+	  //changePagination(page);
+  }
+  changePagination(page);
+  str += '</ul>';
+  // Return the pagination string to be outputted in the pug templates
+  document.getElementById('pagination').innerHTML = str;
+  return str;
+
+}
+ function changePagination(page){
+	 $('.loader').show();
+	 pageserial = page;
+		var pageno=page;
+		
+		agGrid.simpleHttpRequest({
+			url : "view-test-details-LabTestReport?pageno="+pageno,
+		}).then(function(data) {
+			gridOptions1.api.setRowData(data);
+			var len = data.length;
+			$('#totalReq').find('span').html(len);
+			if(data.length > 0) {
+				$('#gotoPage').show();
+				$('#patientId').val(data[0].patientId);
+				$('#totalPageno').val(data[0].totalPageno);
+			}
+			$('.loader').hide();
+		 	/* var countpage = page;
+			var str = createPagination(pages, countpage);
+			$("#pagination").html(str); */
+		});
+} 
+ 
+ function goToPage(){
+	 var page=$("#pageno").val();
+	 pagenoVal();
+	 if(pagenoValid){
+		 createPagination(pages, page); 
+	 }
+	 
+ }
+ 
+
+	//Page Number validation
+	var pagenoValid;
+
+	function pagenoVal() {
+	    var page = $('#pageno').val();
+	    var totalpage =$('#totalPageno').val();
+	    if (page != '') {
+	        if ('page'<= 'totalpage') {
+	            $("#error1").hide();
+	            pagenoValid = true;
+	            return true;
+	        } else {
+	            $("#error1").html(
+	                "please enter valid page no");
+	            pagenoValid = false;
+	            return false;
+	        }
+	    } else {
+	        $("#error1").html(" Page No Required");
+	        pagenoValid = false;
+	        return false;
+	    }
+
+	}
+	function checkNum1(fieldId) {
+		var tempVal = $("#" + fieldId).val().replace(/[^0-9]/g, '');
+		$("#" + fieldId).val(tempVal);
+	}
+	
+	function getestGroupMachineTypeLists(){
+		var macineType = $("#macineType").val();
+		
+		if(macineType) {
+			
+			$.ajax({
+				type : 'GET',
+				url : 'test-report-getmachineTypeList?macineType=' + macineType,
+				contentType : false,
+				success : function(response) {
+					if (response.message == "success") {
+
+						console.log(response.body)
+						
+						$("#tab21").hide();
+						$("#tab23").show();
+						for (var i = 0; i < response.body.length; i++) {
+							
+							var groupnm='<div class="col-md-6" id="a">'
+									    +'<div  class="multiselecttxxt" id="groupMachineTypeDiv" style="color: #929292;">'
+									   +' <input type="checkbox" id="grp_groupMachineTypeDiv"'
+									   +' value = "'+response.body[i].key +'"name="groupName" class="groupCls" onchange="activateButtonMachineType(this);">'
+									   +response.body[i].key 
+										+'</div>'
+										+'</div>'
+										
+										$("#tab23").append(groupnm);	
+										
+						
+						}
+						
+					
+							
+						
+					}
+				},
+				error : function(e) {
+					alert("error");
+				}
+			});
+		}
+	}
+</script>
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<!-- 	<div class="maincontentsec"> -->
+		<div class="row margin_topbot" id="hideTbl">
+			
+				<div class="col-md-6">
+
+					<input class="form-control" type="text" id="search1" value=""
+						placeholder="Search Patients(UHID/Name/Mobile No)">
+				</div>
+				<div class="buttonsec">
+					<button class="btn2" id="searchButton1" onclick="searchPatient();">Search</button>
+				</div>
+			
+		</div>
+
+		<div class="row" id="reqTable">
+
+			<div class="col-md-6 btn-hs">
+				<div class="font-design" id="totalReq">
+					LABS TEST REPORT LIST(<span></span>)
+				</div>
+			</div>
+			<div class="col-md-6 buttonsec btn-hs" id="dBtn">
+
+				 <button class="btn1" id="approve" onclick="approve()">Approve</button> 
+
+			</div>
+
+		</div>
+		<div id="tab11">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="butttonsec">
+						<button class="btn4" id=Cancel onclick="cancel()">Cancel</button>
+
+					</div>
+				</div>
+
+			</div>
+			<div class="row">
+				<input type="hidden" id="patientIdHid">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Patient Id</label> <input type="text" id="patientId"
+							placeholder="Patient Id" class="form-control" readonly>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Patient Name</label> <input type="text"
+							class="form-control" id="patientName" readonly>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Age</label> <input type="text" id="age" placeholder="Age"
+							class="form-control"  onkeyup="checkNum1('age')"
+										 maxLength="2">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Gender</label> <input type="text" id="gender"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Height</label> <input type="text" id="height"
+							placeholder="Height" class="form-control">
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Weight</label> <input type="text" id="weight"
+							placeholder="Weight" class="form-control">
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Mob Number</label> <input type="text" id="mob"
+							placeholder="Alternate Mobile Number" class="form-control"
+							readonly>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>PHC</label> <input type="text" id="phc" placeholder="PHC"
+							class="form-control">
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="form-group">
+						<label> Date</label> <input type="text" id="testDate"
+							class="form-control" placeholder="Date"
+							onblur="removeValid(event)"
+							th:attr="onkeyup=|formatDate('testDate','${session.DATEFORMAT_JS}')|">
+						<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+					</div>
+				</div>
+				
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Machine Type</label>
+						<div class="select">
+							<select id="macineType" onchange ="getestGroupMachineTypeLists()">
+								<option value="">--Select--</option>
+								<option th:each="c,iter:${machineTypeList}" th:value="${c.key}"
+									th:text="${c.name}"></option>
+							</select>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+		<input type="hidden" id="totalPageno">
+		<div id="myGrid" style="width: 100%; height: 500px;"
+			class="ag-theme-alpine"></div>
+			<div class="d-flex flex-row-reverse">
+			<div class="d-inline-flex">		       
+			        <div id ="gotoPage" class="d-inline-flex">
+			           <input class="gopageeinput" id="pageno">			           
+			           <button class="gotobtn" id ="gtpage" onclick="goToPage()">Go to page</button>			        
+			           <span id="error1" class="formValidation1"></span>
+		        </div>
+		        <div id="pagination" style="cursor: pointer;"></div>
+		    </div>
+		    </div>
+
+		<div id="tab21">
+			<label>GROUP NAME</label>
+			<div class="col-md-6" id="a">
+				<div th:each="c,iter : ${groupNameList}" class="multiselecttxxt"
+					id="groupDiv" style="color: #929292;">
+					<input type="checkbox" th:id="'grp_'+${iter.index}"
+						name="groupName" class="groupCls" th:value='${c.name}'
+						th:text="${c.name}" onchange="activateButton(this);" />
+				</div>
+			</div>
+		</div>
+		
+		<div id="tab23">
+			 <label>GROUP NAME</label> 
+			<!-- <div class="col-md-6" id="a">
+				<div th:each="c,iter : ${groupNameMachineTypeList}" class="multiselecttxxt"
+					id="groupMachineTypeDiv" style="color: #929292;">
+					<input type="checkbox" th:id="'grp_'+${iter.index}"
+						name="groupName" class="groupCls" th:value='${c.name}'
+						th:text="${c.name}" onchange="activateButtonMachineType(this);" />
+				</div>
+			</div> -->
+		</div>
+		
+		
+		
+		<div class="row" id="selectDiv">
+			<div class="col-md-12">
+				<div class="butttonsec">
+					<button id="sltBtn" class="btn1">Select</button>
+				</div>
+			</div>
+
+		</div>
+		<div class="mrt_20" id="tab22">
+
+			<!-- <table class="table table-bordered table-responsive" id="myTbl"
+						cellspacing="0" cellpadding="0">
+						<thead>
+							<tr>
+								<th style="color: #8ed8c9;">Test Name</th>
+								<th style="color: #8ed8c9;">Unit</th>
+								<th style="color: #8ed8c9;" id="monDate">Actual Value</th>
+								<th style="color: #8ed8c9;">Range</th>
+							</tr>
+						</thead>
+						<tbody id="testNameList"></tbody>
+					</table> -->
+
+		</div>
+
+	</div>
+</body>
+</html>

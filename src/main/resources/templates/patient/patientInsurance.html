@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+
+<!-- <link rel="stylesheet" href="../assets/css/extend/style-extend.css"> -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+
+//Document Ready For Page load
+$(document).ready(function() {
+	
+	
+	$('#docTbl').on('click', '.rmv1', function() {
+	openDeleteConfirm();
+    var value = $(this).parent("div").attr("id");
+$("#dltValue").val(value);});
+	
+	
+		$("#fromDateCalendar").datetimepicker({
+			format : 'd-m-Y',
+			closeOnDateSelect : true,
+			timepicker : false,
+			minDate:0,
+		}).on("change", function() {
+			$('#policyStartDate').val($(this).val());
+		})
+
+		$('#policyStartDate').blur(function() {
+			$("#fromDateCalendar").val($(this).val());
+		})
+		
+	$("#fromDateCalendar1").datetimepicker({
+	format : 'd-m-Y',
+	closeOnDateSelect : true,
+	timepicker : false,
+	minDate:0,
+}).on("change", function() {
+	$('#policyEndDate').val($(this).val());
+})
+
+$('#policyEndDate').blur(function() {
+	$("#fromDateCalendar1").val($(this).val());
+})
+
+	$("#fromDateCalendar2").datetimepicker({
+	format : 'd-m-Y',
+	closeOnDateSelect : true,
+	timepicker : false,
+	minDate:0,
+}).on("change", function() {
+	$('#premiumDueDate').val($(this).val());
+})
+
+$('#premiumDueDate').blur(function() {
+	$("#fromDateCalendar2").val($(this).val());
+})
+
+$("#fromDateCalendar22").datetimepicker({
+			format : 'd-m-Y',
+			closeOnDateSelect : true,
+			timepicker : false,
+		}).on("change", function() {
+			$('#dobNominee').val($(this).val());
+		})
+
+		$('#dobNominee').blur(function() {
+			$("#fromDateCalendar22").val($(this).val());
+		})
+		$("#totalEmp1").hide();
+		$("#totalEmp").show();
+});
+$(document).ready(function() {
+	$("#add").show();
+	$("#tab11").hide();
+	$("#edit").hide();
+	$("#deletes").hide();
+	$("#add").hide();
+	$("#totalEmp1").hide();
+	$("#totalEmp").show();
+	var gridDiv2 = document.querySelector('#myGrid');
+	new agGrid.Grid(gridDiv2, gridOptions2);
+	
+    var gridDiv1 = document.querySelector('#myGrid123');
+	new agGrid.Grid(gridDiv1, gridOptions22);
+});
+
+function add(){
+	$("#tab11").show();
+	$("#deletes").show();
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#add1").hide();
+	$("#insuranceId").val("");
+	$("#insuranceCompany").val("");
+	$("#insuranceType").val("")
+	$("#healthInsuranceType").val("");
+	$("#thirdPartyAdmin").val("");
+	$("#policyNo").val("");
+	$("#premiumAmount").val("");
+	$("#policyStartDate").val("");
+	$("#policyEndDate").val("");
+	$("#totalInsuranceAmount").val("");
+	$("#sumAssuredAmount").val("");
+	$("#premiumDueDate").val("");
+	$("#docname_").val("");
+	
+	 gridOptions22.api.setRowData('');
+	    $('#dltProduct').attr('disabled', true);
+	    $("#doctbodyData").empty();
+		var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+				+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+				+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+				+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+				+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+				+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" ></div><input type="hidden" id="editId_0></td>'
+				+ '</tr>';
+		$("#doctbodyData").append(tbl);
+		$("#totalEmp").hide();
+		$("#totalEmp1").show();
+}
+function editInsurance(id) {
+	
+	$("#add").show();
+	$("#myGrid").hide();
+	$("#tab11").show();
+	$("#submit").show();
+	$("#demo").show();
+	$("#deletes").show();
+	$("#add1").hide();
+	$("#totalEmp").hide();
+	$("#totalEmp1").show();
+	
+	 $('#dltProduct').attr('disabled', true);
+	    $("#doctbodyData").empty();
+		var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+				+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+				+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+				+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+				+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+				+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" ></div><input type="hidden" id="editId_0></td>'
+				+ '</tr>';
+		//$("#doctbodyData").append(tbl);
+	agGrid.simpleHttpRequest(
+			{
+				url : 'view-patient-insurance-edit?id='+ id
+			}).then(function(data) {
+				
+				var jsonData = JSON.parse(data.body);
+				console.log("DAAA"+JSON.stringify(jsonData))
+				let dataaa = JSON.stringify(jsonData);
+				var allData=jsonData[0].parent_data;
+				console.log("Parent",JSON.parse(allData).insuranceType)
+				var allData1=jsonData[0].child_data;
+				var allData2=jsonData[0].doc_data;
+				gridOptions22.api.setRowData(JSON.parse(allData1));
+				
+				$("#insuranceId").val(JSON.parse(allData).insuranceId);
+				$("#insuranceCompany").val(JSON.parse(allData).insuranceCompany);
+				$("#insuranceType").val(JSON.parse(allData).insuranceType)
+				$("#healthInsuranceType").val(JSON.parse(allData).healthInsuranceType);
+				$("#thirdPartyAdmin").val(JSON.parse(allData).thirdPartyAdmin);
+				$("#policyNo").val(JSON.parse(allData).policyNo);
+				$("#premiumAmount").val(JSON.parse(allData).premiumAmount);
+				$("#policyStartDate").val(JSON.parse(allData).policyStartDate);
+				$("#policyEndDate").val(JSON.parse(allData).policyEndDate);
+				$("#totalInsuranceAmount").val(JSON.parse(allData).totalInsuranceAmount);
+				$("#sumAssuredAmount").val(JSON.parse(allData).sumAssuredAmount);
+				$("#premiumDueDate").val(JSON.parse(allData).premiumDueDate);
+				
+				
+				//$("#doctbodyData").empty();
+				 $("#docname_").val(JSON.parse(allData2).documnentName);
+						$("#doctbodyData").empty();
+					if (JSON.parse(allData2) != null
+							&& JSON.parse(allData2) != "") {
+
+						for (var i = 0; i < JSON.parse(allData2).length; i++) {
+
+
+							var tbl = '<tr>'
+									+ '<td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+									+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option>  </select> </div></td>'
+									+ '<td><div class="form-group"> <input type="text" value="'+(JSON.parse(allData2)[i]).documnentName+'" class="form-control docNoclss" id="docnoid_'+i+'"> </div></td>'
+									+ '<td><div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_'+i+'" id="uploadFor_'+i+'"> <i class="ti-pencil" id="clickImg_'+i+'"></i> </label>'
+									+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_'
+									+ i
+									+ '"name="userImage" onchange="saveMultiFile(event)" /> </div>'
+									+ '</div> <input type="hidden" id="uploadHidden_'+i+'" value="'+(JSON.parse(allData2)[i]).fileName+'" class="uploadHidCls">'
+									+ '<div id="uploadedBillDiv_'+i+'" align="center" class="uploadedBillCls"><div class="uploadicon position-l">'
+									/* + (JSON.parse(allData2)[i]).action */
+									+ '</div></div>'
+									+ '<div id="imageName_'+i+'" class="imageName">'
+									+ (JSON.parse(allData2)[i]).fileName
+									+ '</div>'
+									+ '<input type="hidden" id="editId_'+i+'" value="'+ (JSON.parse(allData2)[i]).insuranceId+'">'
+									+ '<div id="dltImage_'+i+'" class="custom-file-delete"><i class="ti-close position-l rmv1" onclick="openDeleteConfirm()"></i></div> </td>'
+									+ '</tr>';
+
+							$("#doctbodyData").append(tbl);
+						}
+					} else {
+						var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+								+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+								+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+								+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+								+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+								+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0" ></div><input type="hidden" id="editId_0></td>'
+								+ '</tr>';
+						$("#doctbodyData").append(tbl);
+					}
+				
+			});
+
+} 
+
+function openDeleteConfirm() {
+	var lengthOfTableRow1 = 0;
+	$("#docTbl > #doctbodyData > tr").each(function() {
+		lengthOfTableRow1 = lengthOfTableRow1 + 1;
+	})
+	var id = $("#dltValue").val();
+	$("#" + id).closest('tr').remove();
+	if (lengthOfTableRow1 == 1) {
+		var tbl = '<tr> <td style="display:none" align="center" class="pdb-24"><input class="checkCls" type="checkbox" id="check2"><label for="check2"></label></td>'
+				+ '<td style="display:none"><div class="form-group"> <select class="form-control documentclss" id="docid_0" onblur="removeValid(event);"> <option value="">Select</option> </select> </div></td>'
+				+ '<td><div class="form-group"> <input type="text" value="" class="form-control docNoclss" id="docnoid_"></div></td>'
+				+ '<td> <div class="control-group position-r"> <label class="custom-file-upload" for="uploadDoc_0" id="uploadFor_0"> <i class="ti-plus" id="clickImg_0"></i> </label>'
+				+ '<div class="controls"> <input type="file" class="document" id="uploadDoc_0" name="userImage" onchange="saveMultiFile(event)" /></div> </div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">'
+				+ '<div id="uploadedBillDiv_0" align="center" class="uploadedBillCls"></div> <div id="imageName_0" class="imageName"></div><div id="dltImage_0"></div> </td>'
+				+ '</tr>';
+		$("#doctbodyData").append(tbl);
+	}
+}
+function checkForDuplicateEntry(event) {
+	var document = event.currentTarget.value;
+	var currentFldId = event.currentTarget.getAttribute('id');
+	var l = currentFldId.split("_");
+	var counter = l[1];
+	var count = 0;
+	$(".docNoclss").each(function() {
+		if (document == $(this).val()) {
+			count++;
+		}
+	})
+	if (count >= 2) {
+		$("#messageParagraph").text("Document Name Already Entered");
+		$("#msgOkModal").removeClass("btn3");
+		$("#msgOkModal").addClass("btn1");
+		$("#msgModal").modal('show');
+
+		return false;
+	} else {
+		return true;
+	}
+}
+/* document check*/
+ function checkFileDetails() {
+			var fileName = $('#fileUpload').val();
+			var fileExtension = fileName.replace(/^.*\./, '');
+			if (fileExtension == 'png' || fileExtension == 'jpg' || fileExtension == 'jpeg') {
+				// readImageFile(fi.files.item(i));
+				// GET IMAGE INFO USING fileReader().
+				saveMultiFile(event);
+			} else {
+			swal({
+			title: "Insert Image With Extensions 'JPG'/'PNG'/'JPEG'",
+			type: "warning",
+			//return false;
+			})
+			$("#fileUpload").val("");
+		}
+	}
+	/*Document Upload save*/
+
+	function saveMultiFile(event) {
+		var AssignItemQty = event.currentTarget.value;
+		var currentFldId = event.currentTarget.getAttribute('id');
+		var l = currentFldId.split("_");
+		var counter = l[1];
+		var currentFldId = "#" + currentFldId;
+
+		var uFile = $(currentFldId)[0].files[0];
+		var fileName = event.currentTarget.value;
+		var lastIndex = fileName.lastIndexOf("\\");
+		if (lastIndex >= 0) {
+			fileName = fileName.substring(lastIndex + 1);
+		}
+		var extension = fileName.split(".");
+
+		var iURL = URL.createObjectURL(uFile);
+		$("#uploadedBillDiv_" + counter).html("");
+		if (extension[1] != null && extension[1] != "") {
+			$("#uploadHidden_" + counter).val('');
+		}
+		if (extension[1] == "jpg" || extension[1] == "png"
+				|| extension[1] == "jpeg") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-picture-o'>VIEW</i></a></span>";
+			//var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\"  href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-picture-o'>VIEW</i></a></span>";
+			
+		} else if (extension[1] == "pdf") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\" href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-pdf-o'>VIEW</i> </a></span>";
+		} else if (extension[1] == "xls" || extension[1] == "xlsx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\" href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-excel-o'>VIEW</i></a></span>";
+		} else if (extension[1] == "doc" || extension[1] == "dox"
+				|| extension[1] == "docx") {
+			var LightImg = "<span class='uploadicon position-l'><a class='example-image-link btn btn-primary' style=\"color:#FFF!important;\" href='" + iURL + "' title='" + fileName + "' target='_balnk'><i class='fa fa-file-word-o'>VIEW</i></a></span>";
+		} else {
+			swal({
+			title: "Insert Image With Extensions 'JPG'/'PNG'/'JPEG'",
+			type: "warning",
+			//return false;
+			})
+			var LightImg = "<span class='uploadicon position-l '> </div>";
+			fileName = "";
+		}
+		var dltImg = "<i class='ti-close position-l rmv1' onclick='openDeleteConfirm()'></i>";
+		$("#uploadedBillDiv_" + counter).html(LightImg);
+		$("#imageName_" + counter).html(fileName);
+		$("#dltImage_" + counter).html(dltImg);
+		$("#dltImage_" + counter).addClass("custom-file-delete");
+
+		$("#clickImg_" + counter).removeClass("ti-plus");
+		$("#clickImg_" + counter).addClass("ti-pencil");
+
+	}
+	function checkEmpty() {
+		var infofileName = true;
+		$(".formValidation").remove();
+		$('.docNoclss').each(function() {
+			if ($(this).val() == null || $(this).val() == "") {
+				infofileName = false;
+				validationModal("Document Name Required", $(this).attr('id'));
+			}
+		});
+
+		var mulDocInfo = true;
+		if (infofileName) {
+			$('#doctbodyData > tr').each(function() {
+				if ($(this).closest('tr').find('.imageName').text()) {
+					mulDocInfo = true;
+				} else {
+					mulDocInfo = false;
+					$("#messageParagraph").text("Please Choose a File ");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					return false;
+				}
+
+			});
+		}
+		if (infofileName && mulDocInfo) {
+			addMore1()
+		}
+	}
+	function addMore1() {
+
+		var lengthOfTableRow = $("#doctbodyData").children('tr').length;
+		var cloneHtml = $("#docTbl tbody tr:first").clone();
+
+		$("#docTbl tbody").append($("#docTbl tbody tr:first").clone());
+		$("#myTable tbody tr td:last").html("");
+		//var addMore = '<button type="button" class="btn btn-primary tr_clone_add" name="add" onclick="addMore1();"><span class="ti-plus"></span></button>&nbsp;'
+
+		$("#docTbl tbody tr:last").find(".documentclss").val("");
+		$("#docTbl tbody tr:last").find(".docNoclss").val("");
+		$("#docTbl tbody tr:last").find(".documentclssup").val("");
+		$("#docTbl tbody tr:last").find(".uploadedBillCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadHidCls").empty();
+		$("#docTbl tbody tr:last").find(".uploadHidCls").val('');
+		$("#docTbl tbody tr:last").find(".imageName").empty();
+		var j = 0;
+		$("#docTbl > #doctbodyData > tr").each(function(i) {
+
+			var selectInput = $(this).find('select');
+			var textInput = $(this).find('input');
+			var fileInput = $(this).find('file');
+			var divInput = $(this).find('div');
+			var label = $(this).find('label');
+			var iInput = $(this).find('i');
+			selectInput.eq(0).attr('id', "docid_" + i);
+
+			textInput.eq(1).attr('id', "docnoid_" + i);
+			textInput.eq(2).attr('id', "uploadDoc_" + i);
+			label.eq(1).attr('for', "uploadDoc_" + i);
+			textInput.eq(3).attr('id', "uploadHidden_" + i);
+			divInput.eq(4).attr('id', "uploadedBillDiv_" + i);
+			divInput.eq(5).attr('id', "imageName_" + i);
+			divInput.eq(6).attr('id', "dltImage_" + i);
+			iInput.eq(0).attr('id', "clickImg_" + i);
+			j++;
+		})
+		$("#clickImg_" + (j - 1)).removeClass("ti-pencil");
+		$("#clickImg_" + (j - 1)).addClass("ti-plus");
+
+	}
+	/*
+	 * save Multiple Document Upload
+	 */
+
+
+	/* Function For Save
+
+	 */
+
+	
+	function addDetails() {
+		$(".formValidation").remove();
+		var validation= true;
+		var datas = [];
+		var rowCount = gridOptions22.api.getDisplayedRowCount();
+		var uploadList = [];
+		
+		var obj = {};
+		var itemW ={};
+		var itemI ={};
+		var itemObj = [];
+
+		 obj.insuranceId = $("#insuranceId").val();
+		 obj.insuranceCompany = $("#insuranceCompany").val();		
+		 obj.insuranceType = $("#insuranceType").val();	
+		 obj.healthInsuranceType = $("#healthInsuranceType").val();	
+		 obj.thirdPartyAdmin = $("#thirdPartyAdmin").val();	
+		 obj.policyNo = $("#policyNo").val();	
+		 obj.premiumAmount = $("#premiumAmount").val();	
+		 obj.policyStartDate = $("#policyStartDate").val();	
+		 obj.policyEndDate = $("#policyEndDate").val();	
+		 obj.totalInsuranceAmount = $("#totalInsuranceAmount").val();	
+		 obj.sumAssuredAmount = $("#sumAssuredAmount").val();	
+		 obj.premiumDueDate = $("#premiumDueDate").val();
+		
+	
+		if(obj.insuranceCompany==null || obj.insuranceCompany==""){
+			validation=validationUpdated("Insurance Company Required","insuranceCompany");
+		}
+		if(obj.insuranceType==null || obj.insuranceType==""){
+			validation=validationUpdated("Insurance Type Required","insuranceType");
+		}
+		if(obj.healthInsuranceType==null || obj.healthInsuranceType==""){
+			validation=validationUpdated("Health Insurance Type Required","healthInsuranceType");
+		}
+		if(obj.thirdPartyAdmin==null || obj.thirdPartyAdmin==""){
+			validation=validationUpdated("Third Party Admin Required","thirdPartyAdmin");
+		}
+		if(obj.policyNo==null || obj.policyNo==""){
+			validation=validationUpdated("Policy No Required","policyNo");
+		}
+		if(obj.premiumAmount==null || obj.premiumAmount==""){
+			validation=validationUpdated("Premium Amount Required","premiumAmount");
+		}
+		
+		if(obj.policyStartDate==null || obj.policyStartDate==""){
+			validation=validationUpdated("Policy Start Date Required","policyStartDate");
+		}
+		if(obj.policyEndDate==null || obj.policyEndDate==""){
+			validation=validationUpdated("Policy End Date Required","policyEndDate");
+		}
+		if(obj.totalInsuranceAmount==null || obj.totalInsuranceAmount==""){
+			validation=validationUpdated("Total Insurance Amount Required","totalInsuranceAmount");
+		}
+		if(obj.sumAssuredAmount==null || obj.sumAssuredAmount==""){
+			validation=validationUpdated("Sum Assuered Amount Required","sumAssuredAmount");
+		}
+		
+		if(obj.premiumDueDate==null || obj.premiumDueDate==""){
+			validation=validationUpdated("Premium Due Date Required","premiumDueDate");
+		}
+		/* if(obj.docname_==null || obj.premiumDueDate==""){
+			validation=validationUpdated("Document Required","docname_");
+		} */
+		
+		if (validation) {
+			$("#doctbodyData > tr").each(function(i) {
+				var uFile = $(this).find(".document")[0].files[0];
+				var fileName = $(this).find(".document").val();
+				var data = [];
+				var x = [];
+				if (fileName != '' && fileName != 'undefined' && fileName != null) {
+					var lastIndex = fileName.lastIndexOf("\\");
+					if (lastIndex >= 0) {
+						fileName = fileName.substring(lastIndex + 1);
+					}
+					var reader = new FileReader();
+					reader.readAsDataURL(uFile);
+
+					reader.onload = function() {
+						data = reader.result.split(",");
+						x.push(data[1]);
+					};
+				} else {
+					if ($("#medicationId").val()) {
+						fileName = $(this).find(".uploadHidCls").val();
+					} else {
+						x = [];
+					}
+				}
+
+				uploadData = {};
+				uploadData['documnentName'] = $(this).find('.docNoclss').val();
+				uploadData['documentFile'] = x;
+				uploadData['fileName'] = fileName;
+				uploadData['imageNameEdit'] = $(this).find(".uploadHidCls").val();
+
+				uploadList.push(uploadData);
+			});
+
+		}
+		
+		if(validation){
+			gridOptions22.api.forEachNode(function(rowNode, index) {
+
+			itemW = rowNode.data;
+			itemObj.push(itemW);
+		});
+			obj.documentList = uploadList;
+			obj.itemList = itemObj;
+		}
+	
+		if (validation) {
+			datas.push(obj);
+			saveAllInsurance(datas);
+			}
+	}
+	
+	function saveAllInsurance(datas) {
+		$('.loader').show();
+		setTimeout(function() {
+		$.ajax({
+			type : "POST",
+			url : "view-patient-insurance-add",
+			dataType : "json",
+			contentType : "application/json",
+			data : JSON.stringify(datas),
+			success : function(response) {
+				$('.loader').hide();
+				if (response.code == "success") {
+					$("body").removeClass("overlay");
+					$("#messageParagraph").text("Data Saved Successfully");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+					//$(".btn-hs").show();
+					cancelEmp();
+					
+				} else {
+					$('.loader').hide();
+					$("#messageParagraph").text("Something Went Wrong");
+					$("#msgOkModal").removeClass("btn3");
+					$("#msgOkModal").addClass("btn1");
+					$("#msgModal").modal('show');
+				
+					gridOptions22.api.setRowData();
+				}
+			},
+			error : function(data) {
+				$('.loader').hide();
+			}
+		
+		})
+		}, 1000)
+
+	}	
+	
+$(document).ready(function() {
+	
+	 agGrid.simpleHttpRequest({
+			url : "view-patient-insurance-through-ajax"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions2.api.setRowData(data);
+		}); 
+	 
+	 
+});
+
+
+
+
+var columnDefs2 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Insurance ID",
+		field : "insuranceId",
+		cellRenderer : function(params) {
+			return '<a  onclick=editInsurance("' + params.data.insuranceId
+					+ '") href="javascript:void(0)">'
+					+ params.data.insuranceId + '</a>';
+		}
+	}, {
+		headerName : "Insurance Company",
+		field : "insuranceCompany"
+	},  {
+		headerName : 'Health Insurance Type',
+		field : "healthInsuranceType"
+	}, {
+		headerName : "Total Insurance Amount",
+		field : "totalInsuranceAmount"
+	}, {
+		headerName : 'Sum Assured Amount',
+		field : "sumAssuredAmount",
+		hide : true
+	}, {
+		headerName : "Premium Due Date",
+		field : "premiumDueDate"
+	},{
+		headerName : "Attachment",
+		field : "profileImg",
+		cellRenderer : function(params) {
+			var dataimg = params.data.profileImg.split(",");
+			var div = "";
+			for(var i = 0; i < dataimg.length; i++) {
+				var ext = dataimg[i].split(".");
+				if(ext[1] == "pdf") {
+					div = div+" "+'<div class ="fa fa-file-pdf-o"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				} else {
+					div = div+" "+'<div class ="fa fa-image"   style="cursor:pointer" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Taken"  style="cursor:pointer" onclick=editView("'
+					+ dataimg[i] + '")  > </div>';
+				}
+				
+			}
+			return div;
+	
+		}
+	}];
+	
+	function editView(id) {
+		window.open("/document/insurance/"+id, '_blank');
+	}
+
+var gridOptions2 = {
+	columnDefs : columnDefs2,
+	defaultColDef : {
+		sortable : true,
+		filter : true,
+		resizable : true,
+		width : 300,
+		height : 10
+	},
+	rowSelection : 'multiple',
+	suppressRowClickSelection : true,	
+
+};
+
+var columnDefs22 = [
+	{
+		headerCheckboxSelection : true,
+		headerCheckboxSelectionFilteredOnly : true,
+		checkboxSelection : true,
+		width : 10,
+		sortable : false,
+		filter : false,
+		resizable : true
+
+	},
+	{
+		headerName : "Sl No",
+		field : "slNo",
+		width : 80,
+		cellRenderer : function(params) {
+			return '<a  onclick=editNominee("' + params.data.slNo
+					+ '") href="javascript:void(0)">'
+					+ params.data.slNo + '</a>';
+		},
+	}, {
+		headerName : "Member No",
+		field : "memeberno",
+		width : 150,
+	}, {
+		headerName : 'titleNominee',
+		field : "titleNominee",
+		hide : true,
+	}, {
+		headerName : 'fNameNominee',
+		field : "fNameNominee",
+		hide : true,
+	}, {
+		headerName : 'mNameNominee',
+		field : "mNameNominee",
+		hide : true,
+	}, {
+		headerName : 'lNameNominee',
+		field : "lNameNominee",
+		hide : true,
+	}, {
+		headerName : 'Name',
+		field : "name"
+	}, {
+		headerName : "DOB",
+		field : "dobNominee",
+		width : 170,
+	}, {
+		headerName : 'Relation',
+		field : "relationNominee",
+		hide : true,
+	}, {
+		headerName : "Relation",
+		field : "relationNomineeName",
+		width : 190,
+	//hide : true
+	}, {
+		headerName : "MARITAL STATUS",
+		field : "maritalStatus",
+		hide : true
+	}, {
+		headerName : "MARITAL STATUS",
+		field : "maritalStatusNomineeName",
+		width : 210,
+	}, {
+		headerName : "Height",
+		field : "height",
+		width : 190,
+	}, {
+		headerName : "Weight",
+		field : "weight",
+		width : 190,
+	}, {
+		headerName : "Occupation",
+		field : "occupationNominee",
+		hide : true
+	}, {
+		headerName : "Occupation",
+		field : "occupationNomineeName",
+
+	}, {
+		headerName : "Primary Member",
+		field : "primaryMember",
+		width : 210,
+	} ];
+var gridOptions22 = {
+columnDefs : columnDefs22,
+defaultColDef : {
+	sortable : true,
+	filter : true,
+	resizable : true,
+	width : 300,
+	height : 10
+},
+rowSelection : 'single',
+suppressRowClickSelection : true,
+//onSelectionChanged : onSelectionChangedItem,
+ getRowNodeId : function(data) {
+	return data.slNo;
+} 
+
+};
+
+function cancelEmp(){
+	$("#tab11").hide();
+	$("#myGrid").show();
+	$("#add1").show();
+	$("#add").hide();
+	$("#deletes").hide();
+	
+	 agGrid.simpleHttpRequest({
+			url : "view-patient-insurance-through-ajax"
+		}).then(function(data) {
+			var len = data.length;
+			$('#totalCandidate').find('span').html(len);
+			gridOptions2.api.setRowData(data);
+		}); 
+	 $("#totalEmp1").hide();
+	$("#totalEmp").show();
+}	
+
+function checkNum(fieldId) {
+	var tempVal = $("#" + fieldId).val().replace(/[^0-9.]/g, '');
+	$("#" + fieldId).val(tempVal);
+}
+
+function addNominee() {
+	$("#myModalAddNoinee").modal('show');
+}
+function CancelNominee() {
+	$("#myModalAddNoinee").modal('hide');
+	$(".formValidation").remove();
+	$("#memeberno").val('');
+	$("#titleNominee").val('');
+	$("#fNameNominee").val('');
+	$("#mNameNominee").val('');
+	$("#lNameNominee").val('');
+	$("#dobNominee").val('');
+	$("#relationNominee").val('');
+	$("#maritalStatusNominee").val('');
+	$("#height").val('');
+	$("#weight").val('');
+	$("#occupationNominee").val('');
+	$("#primaryMember").val('');
+	$("#editProduct").val('');
+}
+function editNominee(slNo) {
+	var insuranceId = $("#insuranceId").val();
+	var rowNode = gridOptions22.api.getRowNode(slNo);
+
+	$("#myModalAddNoinee").modal('show');
+	$("#memeberno").val(rowNode.data.memeberno);
+	$("#titleNominee").val(rowNode.data.titleNominee);
+	$("#fNameNominee").val(rowNode.data.fNameNominee);
+	$("#mNameNominee").val(rowNode.data.mNameNominee);
+	$("#lNameNominee").val(rowNode.data.lNameNominee);
+	$("#editProduct").val(slNo);
+	$("#dobNominee").val(rowNode.data.dobNominee);
+	$("#relationNominee").val(rowNode.data.relationNominee);
+	$("#maritalStatusNominee").val(rowNode.data.maritalStatusNominee);
+	$("#height").val(rowNode.data.height);
+	$("#weight").val(rowNode.data.weight);
+	$("#occupationNominee").val(rowNode.data.occupationNominee);
+	$("#primaryMember").val(rowNode.data.primaryMember);
+	//	CancelNominee();	
+}
+function SaveNominee() {
+	var item = {};
+	var data = 1;
+	var validation = true;
+	var editProduct = $("#editProduct").val();
+	var fNameNominee = $("#fNameNominee").val();
+	var mNameNominee = $("#mNameNominee").val();
+	var lNameNominee = $("#lNameNominee").val();
+	var titleNominee = $("#titleNominee option:selected").text();
+	var name = titleNominee + ' ' + fNameNominee + ' ' + mNameNominee + ' '
+			+ lNameNominee;
+	if (item.titleNominee == null || item.titleNominee == "") {
+		validation = validationUpdated("Title  Required", 'titleNominee');
+	}
+	if (item.memeberno == null || item.memeberno == "") {
+		validation = validationUpdated("Member No Required", 'memeberno');
+	}
+	if (item.fNameNominee == null || item.fNameNominee == "") {
+		validation = validationUpdated("First Name Required",
+				'fNameNominee');
+	}
+
+	/* if (item.mNameNominee == null || item.mNameNominee == "") {
+		validation = validationUpdated("Middle Name Required",
+				'mNameNominee');
+	} */
+
+	if (item.lNameNominee == null || item.lNameNominee == "") {
+		validation = validationUpdated("Last Name Required", 'lNameNominee');
+	}
+
+	if (item.dobNominee == null || item.dobNominee == "") {
+		validation = validationUpdated("DOB Required", 'dobNominee');
+	}
+	if (item.relationNominee == null || item.relationNominee == "") {
+		validation = validationUpdated("Reation Required", 'relationNominee');
+	}
+	if (item.maritalStatusNominee == null || item.maritalStatusNominee == "") {
+		validation = validationUpdated("Marital Status Required", 'maritalStatusNominee');
+	}
+	if (item.height == null || item.height == "") {
+		validation = validationUpdated("Height Status Required", 'height');
+	}
+	if (item.weight == null || item.weight == "") {
+		validation = validationUpdated("Weight Status Required", 'weight');
+	}
+	if (item.occupationNominee == null || item.occupationNominee == "") {
+		validation = validationUpdated("Occupation Status Required", 'occupationNominee');
+	}
+
+	if (validation) {
+		item.slNo = data;
+		gridOptions22.api.forEachNode(function(rowNode, index) {
+			if (!editProduct) {
+				data = data + 1;
+				item.slNo = data;
+			} else {
+				item.slNo = editProduct;
+			}
+
+		});
+
+		item.memeberno = $("#memeberno").val();
+		item.fNameNominee = $("#fNameNominee").val();
+		item.mNameNominee = $("#mNameNominee").val();
+		item.lNameNominee = $("#lNameNominee").val();
+		item.titleNominee = $("#titleNominee").val();
+		item.dobNominee = $("#dobNominee").val();
+		item.relationNominee = $("#relationNominee").val();
+		item.relationNomineeName = $("#relationNominee option:selected")
+				.text();
+		item.maritalStatusNominee = $("#maritalStatusNominee").val();
+		item.maritalStatusNomineeName = $(
+				"#maritalStatusNominee option:selected").text();
+		item.height = $("#height").val();
+		item.weight = $("#weight").val();
+		item.occupationNominee = $("#occupationNominee").val();
+		item.occupationNomineeName = $("#occupationNominee option:selected")
+				.text();
+		item.primaryMember = $("#primaryMember").val();
+		item.name = name;
+
+		var datas = [];
+		if (editProduct) {
+			var rowNode = gridOptions22.api.getRowNode(editProduct);
+			rowNode.setData(item);
+		} else {
+			gridOptions22.api.forEachNode(function(rowNode, index) {
+				datas.push(rowNode.data);
+			});
+			datas.push(item)
+			gridOptions22.api.setRowData(datas);
+		}
+		CancelNominee();
+		$("#memeberno").val('');
+		$("#titleNominee").val('');
+		$("#fNameNominee").val('');
+		$("#mNameNominee").val('');
+		$("#lNameNominee").val();
+		$("#dobNominee").val('');
+		$("#relationNominee").val('');
+		$("#maritalStatusNominee").val('');
+		$("#height").val('');
+		$("#weight").val('');
+		$("#occupationNominee").val('');
+		$("#primaryMember").val('');
+	}
+
+}
+</script>
+
+</head>
+<body>
+	<div layout:fragment="content" class="maincontent">
+
+	
+		<div class="row">
+
+			<div class="col-md-6  btn-hs">
+				<div class="font-design" id="totalEmp">MY INSURANCE</div>
+				<div class="font-design" id="totalEmp1">INSURANCE DETAILS</div>
+			</div>
+			
+	
+			<div class="col-md-6 buttonsec btn-hs">
+				<button id="add" class="btn1" onclick="addDetails()">SAVE</button>
+				<button id="deletes" class="btn4" onclick="cancelEmp()">CANCEL</button>
+				<button id="add1" class="btn1" onclick="add()">NEW</button>
+			</div>
+		</div>
+		<div id="myGrid" style="width: 100%; height: 500px;"
+			class="ag-theme-alpine"></div>
+
+
+
+		<div id="adityaTab11">
+			<div id="tab11">
+
+				<div class="row" id="addData">
+					<input type="hidden" id="insuranceId"> <input type="hidden"
+						id="patientId">
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Insurance Company</label> <input type="text" name="pets"
+								value="" placeholder="Insurance Company" class="form-control"
+								id="insuranceCompany">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Insurance Type</label> <input type="text"
+								id="insuranceType" placeholder="Insurance Type"
+								class="form-control">
+						</div>
+					</div>
+
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Health Insurance Type</label> <input type="text"
+								id="healthInsuranceType" placeholder="Health Insurance Type"
+								class="form-control">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Third Party Administrator</label> <input type="text"
+								id="thirdPartyAdmin" placeholder="Third Party Administrator"
+								class="form-control">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Policy No</label> <input type="text" id="policyNo"
+								placeholder="Policy No" class="form-control">
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Premium Amount</label> <input type="text"
+								id="premiumAmount" placeholder="Premium Amount"
+								class="form-control" onkeyup="checkNum('premiumAmount')">
+						</div>
+					</div>
+
+
+
+					<div class="col-md-6">
+						<div class="form-group">
+
+							<label>Policy Start Date</label> <input type="text"
+								id="policyStartDate" class="form-control"
+								placeholder="Policy Start Date" onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('policyStartDate','${session.DATEFORMAT_JS}')|">
+							<i class="ti-calendar picker_calendar" id="fromDateCalendar"></i>
+
+						</div>
+					</div>
+
+
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Policy End Date</label> <input type="text"
+								id="policyEndDate" class="form-control"
+								placeholder="Policy End Date" onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('policyEndDate','${session.DATEFORMAT_JS}')|">
+							<i class="ti-calendar picker_calendar" id="fromDateCalendar1"></i>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Total Insurance Amount</label> <input type="text"
+								id="totalInsuranceAmount" placeholder="Total Insurance Amount"
+								class="form-control" onkeyup="checkNum('totalInsuranceAmount')">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Sum Assured Amount</label> <input type="text"
+								id="sumAssuredAmount" placeholder="Sum Assured Amount"
+								class="form-control" onkeyup="checkNum('sumAssuredAmount')">
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Premium Due Date</label> <input type="text"
+								id="premiumDueDate" class="form-control"
+								placeholder="Premium Due Date" onblur="removeValid(event)"
+								th:attr="onkeyup=|formatDate('premiumDueDate','${session.DATEFORMAT_JS}')|">
+							<i class="ti-calendar picker_calendar" id="fromDateCalendar2"></i>
+						</div>
+					</div>
+
+				</div>
+
+		<!-- 		<div class="row">
+					<div class="col-md-12">
+						<table id="docTbl">
+							<thead>
+								<tr class="tr_clone">
+									<th></th>
+									<th style="padding-left: 20px;"></th>
+								</tr>
+							</thead>
+							<tbody id="doctbodyData">
+								<tr>
+									<td width="50%">
+										<div class="form-group">
+											<input type="text" value="" placeholder="Enter Document Name"
+												class="form-control docNoclss" id="docname_"
+												autocomplete="off">
+										</div>
+									</td>
+									<td>
+										<div class="control-group position-r">
+											<label class="custom-file-upload" for="uploadDoc_0"
+												id="uploadFor_0"> <a style="color: #FFF !important;"
+												class="btn btn-primary"><i class="ti-plus"
+													id="clickImg_0"></i>Add</a>
+											</label>
+											<div class="controls">
+												<input type="file" class="document" id="uploadDoc_0"
+													name="userImage" onchange="saveMultiFile(event)" />
+											</div>
+										</div>
+									</td>
+
+									<td><SPAN id="imageName_0" class="imageName"></SPAN> <SPAN
+										id="dltImage_0" class="dltImage "></SPAN></td>
+
+									<td><input type="hidden" id="uploadHiddenDoc_0"
+										class="uploadHidCls">
+										<div id="uploadedDocDiv_0" align="center"
+											class="uploadedDocCls"></div></td>
+									<td>
+										<button class="btn1" id="addAttchmentBtn"
+											onclick="checkEmpty();">New</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div> -->
+
+
+				<div class="row">
+					<div class="col-md-12 btn-hs1">
+						<div class="font-design"></div>
+					</div>
+					<div class="col-md-12 butttonsec">
+						<!--   <button class="download-btn" onclick="rfqCSV()">Download</button> -->
+						<button class="btn1" id="saveAttachmentBtn"
+							onclick="checkEmpty();">Add Document</button>
+
+					</div>
+				</div>
+
+				<table id="docTbl" cellspacing="7" cellpadding="7">
+					<thead>
+						<tr class="tr_clone">
+							<!-- <th align="center"></th> -->
+
+							<th width="620">Document Name</th>
+							<th width="480">Attachment</th>
+
+
+						</tr>
+					</thead>
+					<tbody id="doctbodyData">
+						<tr>
+							<td style="display: none" align="center" class="pdb-24"><input
+								class="checkCls" type="checkbox" id="check2"><label
+								for="check2"></label></td>
+							<td style="display: none"><div class="form-group">
+
+
+									<select class="form-control documentclss" id="docid_0"
+										onblur="removeValid(event);">
+										<option value="">--Select--</option>
+										<option th:each="c,iter:${documentTypeList}"
+											th:value="${c.key}" th:text="${c.name}"></option>
+									</select>
+								</div></td>
+							<td><div class="form-group">
+									<input type="text" value="" class="form-control docNoclss"
+										onblur="checkForDuplicateEntry(event)" id="docnoid_">
+								</div></td>
+
+							<td>
+								<div class="control-group position-r">
+									<label class="custom-file-upload" for="uploadDoc_0"
+										id="uploadFor_0"> <i id="clickImg_0" class="ti-plus"></i>
+									</label>
+									<div class="controls">
+
+										<input type="file" class="document" id="uploadDoc_0"
+											name="userImage" accept="image/*"
+											onchange="saveMultiFile(event)" />
+
+									</div>
+								</div> <input type="hidden" id="uploadHidden_0" class="uploadHidCls">
+								<div id="uploadedBillDiv_0" align="center"
+									class="uploadedBillCls"></div>
+								<div id="imageName_0" class="imageName"></div>
+								<div id="dltImage_0"></div>
+							</td>
+
+						</tr>
+
+
+					</tbody>
+				</table>
+				<div class="row">
+
+					<div class="col-md-12">
+
+						<button id="addNominee" class="btn1" onclick="addNominee()">Add
+							Nominee</button>
+
+
+					</div>
+
+					<div class="col-md-12">
+						<div id="myGrid123" style="width: 100%; height: 200px;"
+							class="ag-theme-alpine"></div>
+					</div>
+
+				</div>
+
+
+			</div>
+
+
+
+
+			<div id="myModalAddNoinee" class="modal fade show" aria-modal="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content-md">
+						<input type="hidden" id="editProduct">
+						<div class="row">
+							<div class="col-md-6  btn-hs">
+								<div class="font-design" id="totalEmp">ADD Nominee</div>
+
+							</div>
+							<div class="col-md-6  btn-hs">
+								<button id="addNominee" class="btn1" onclick="SaveNominee()">Save</button>
+								<button id="addNominee" class="btn4" onclick="CancelNominee()">Cancel</button>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Member No</label> <input type="text" name="pets"
+										value="" placeholder="Memeber No" class="form-control"
+										id="memeberno">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Title</label> <select id="titleNominee">
+										<option value="">Select</option>
+										<option th:each="c,iter:${getAvsTitleList}"
+											th:value="${c.key}" th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>First Name</label> <input type="text" id="fNameNominee"
+										placeholder="First Name" class="form-control">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Middle Name</label> <input type="text" id="mNameNominee"
+										placeholder="Middle name" class="form-control">
+								</div>
+							</div>
+
+
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Last Name</label> <input type="text" id="lNameNominee"
+										placeholder="Last Name" class="form-control">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+
+									<label>Date Of Birth</label> <input type="text" id="dobNominee"
+										class="form-control" placeholder="DOB"
+										onblur="removeValid(event)"
+										th:attr="onkeyup=|formatDate('dob','${session.DATEFORMAT_JS}')|">
+									<i class="ti-calendar picker_calendar" id="fromDateCalendar22"></i>
+
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Relation Code</label> <select id="relationNominee">
+										<option value="">Select</option>
+										<option th:each="c,iter:${getrelationCodeList}"
+											th:value="${c.key}" th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Marital Status</label> <select id="maritalStatusNominee">
+										<option value="">Select</option>
+										<option th:each="c,iter:${getMaritalstatusList}"
+											th:value="${c.key}" th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Height</label> <input type="text" id="height"
+										placeholder="Height" class="form-control">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Weight</label> <input type="text" id="weight"
+										placeholder="Weight" class="form-control">
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Occupation</label> <select id="occupationNominee">
+										<option value="">Select</option>
+										<option th:each="c,iter:${getOcuupationList}"
+											th:value="${c.key}" th:text="${c.name}"></option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Primary Member</label> <input type="text"
+										id="primaryMember" placeholder="Primary Member"
+										class="form-control">
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+
+</body>
+</html>

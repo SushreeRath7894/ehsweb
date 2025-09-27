@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/master}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+.databasebox {
+	width: 100%;
+	/* box-shadow: 2px 3px 3px #d7d7d7; */
+	background: #fff;
+	background-image: url("../assets/eHealth/images/folder1.png");
+	background-repeat: no-repeat;
+	background-size: contain;
+	height: 245px;
+	display: block;
+	margin-bottom: 0px;
+	color: #81aedf;
+	font-size: 18px;
+	padding: 97px 20px;
+	font-weight: 500;
+	text-align: center;
+	cursor: pointer;
+	background-position: center;
+}
+
+.databasebox img {
+	height: 50px;
+}
+
+
+.medi_pdf {
+font-size:12px;
+
+}
+
+.fa {
+	display: inline-block;
+	font: normal normal normal 14px/1 FontAwesome;
+	font-size: inherit;
+	text-rendering: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+.padding_0
+{
+	padding:0px;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+
+<body>
+	<div layout:fragment="content" class="maincontent">
+		<div class="col-md-12">
+							<div id="PatHistory" class="tableLeft">
+								<div class="row">
+									<div class="col-md-3" id="bttn" style="padding-bottom: 10px;">
+										Medical Data pdf <span id="noticeIdSpan"></span>
+									</div>
+									<br>
+								</div>
+
+								<!-- 	folder View -->
+                              <div class="col-md-12">
+								<div class="row innersticky_contentgap" id=folderView>
+									<div class="col-md-3 padding_0">
+											<input type="hidden" id="medUpldId">
+											<a href="../assets/eHealth/disease/acne.pdf">
+											<div class="databasebox">
+												<input type="hidden" id="medId">
+												 <img src="../assets/eHealth/images/pdf.png" >
+												 <div class="medi_pdf">Acne</div>
+												 </div>
+											</a>
+									</div>
+									<div class="col-md-3 padding_0">
+								  	  <a href="../assets/eHealth/disease/advance_lipid_testing.pdf"  >
+									  <div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Advance Lipid Testing</div>
+												
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+									 <a href="../assets/eHealth/disease/alcoholic_liver_disease.pdf"  >
+								    <div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Alcoholi Liver Disease</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+							         <a href="../assets/eHealth/disease/atherosclerosis.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Atherosclerosis</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+										 <a href="../assets/eHealth/disease/benign_prostatic_hyperplasia.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Benign Prostatic Hyperplasia</div>
+										    </div>
+										    </a>
+										</div>
+									<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/blood_pressure_and_its_regulation.pdf"  >
+									
+											<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Blood Pressure Regulation</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/cataract.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Cataract</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/cholesterol.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Cholesterol</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/chronic_asthma.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Chronic Asthma</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+							<a href="../assets/eHealth/disease/chronic_obstructive_pulmonary_disease.pdf"  >
+							<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Chronic Obstructive Pulmonary</div>
+											</div>
+											</a>
+										</div>
+									<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/coronary_artery_bypass_graft.pdf"  >
+								    <div class="databasebox">
+											 	<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Coronary Artery Bypass</div>
+											</div>
+											</a>
+										</div>
+										
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/dandruff.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Dandruff</div>
+											</div>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/depression.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Depression</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/diabetes.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Diabetes</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/diabetic_retnopathy.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Diabetic Retnopathy</div>
+											</div>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/dislipidemia.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Dislipidemia</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/epilepsy.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Epilepsy</div>											
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/gastro_esophageal_reflux_disease.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Gastro Esophageal Reflux</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/glaucoma.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Glaucoma</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/hepatology.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Hepatology</div>												
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/hiv.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">HIV</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/hypertension.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Hypertension</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/infectious_diseases.pdf"  >
+						<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Infectious Diseases</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/inflammatory_bowel_disease.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Inflammatory Bowel Diseases</div>	
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/insulin_resistance.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Insulin Resistance</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/irritable_bowel_syndrome.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Irritable Bowel Syndrome</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/menopause.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Menopause</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/metabolic_syndrome.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Metabolic Syndrome</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/migraine.pdf"  >
+								<div class="databasebox">
+												<img src=../assets/eHealth/images/pdf.png>
+												<div class="medi_pdf">Migraine</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/myocardial_infarction.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Myocardial Infarction</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/neuropathic_pain.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Neuropathic Pain</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/obesity.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Obesity</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/otitis_media.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Otitis Media</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/parkinsons.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Parkinsons</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/pneumococcal_meningitis.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Pneumococcal Meningitis</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/polycystic_ovary_syndrome.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Polycystic Ovary Syndrome</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/postmenopausal.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Postmenopausal</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/prostrate_cancer.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Prostrate Cancer</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/psoriasis.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Psoriasis</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									<a href="../assets/eHealth/disease/psoriathic_arthritis.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Psoriathic Arthritis</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/respiratory_diseases.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Respiratory Diseases</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+												<a href="../assets/eHealth/disease/rheumatoid_arthritis.pdf"  >
+											<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Rheumatoid Arthritis</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/schizophrenia.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Schizophrenia</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/sinusitis.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Sinusitis</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/spasticity.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Spasticity</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+											<a href="../assets/eHealth/disease/stable_angina.pdf"  >
+								<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Stable Angina</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+												<a href="../assets/eHealth/disease/stroke.pdf"  >
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Stroke</div>
+											</div>
+											</a>
+										</div>
+										<div class="col-md-3 padding_0">
+									          <a href="../assets/eHealth/disease/type_2_Diabetes.pdf">
+										<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Type2 Diabetes</div>
+											</div>
+										</div>
+										<div class="col-md-3 padding_0">
+										<a href="../assets/eHealth/disease/upper_respiratory_tract_infection.pdf"  >
+									<div class="databasebox">
+												<img src="../assets/eHealth/images/pdf.png">
+												<div class="medi_pdf">Upper Respiratory Tract Infection</div>
+											</div>
+											</a>
+										</div>
+								</div>
+						
+							</div>
+							
+						</div>
+					</div>
+					</div>
+</body>
+</html>
